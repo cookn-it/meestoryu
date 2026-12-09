@@ -170,7 +170,7 @@
     if (!check(S, !!(window.pl && window.pl.create), 'Tau Prolog engine loaded', 'Tau Prolog not loaded (web\\vendor\\tau-prolog missing)')) return;
     if (!check(S, MSU.prolog.ready, 'rules.pl loads (' + MSU.prolog.clauseCount + ' clauses, ' + MSU.prolog.rulesSource + ')', 'Prolog not ready: ' + MSU.prolog.lastError)) return;
     const langs = await MSU.prolog.query('language(X)');
-    const nB = MSU.langs ? MSU.langs.builtIn().length : 6; // v21: 6 built-in languages (+ Tagalog)
+    const nB = MSU.langs ? MSU.langs.builtIn().length : 7; // v21: 6 built-in languages (+ Tagalog); v22: 7 (+ Classical Nahuatl)
     check(S, langs.length === nB, 'auto-made facts: ' + nB + ' languages', 'auto-made facts: ' + langs.length + ' languages (want ' + nB + ', the built-in ones)');
     const t0 = performance.now();
     const yes = await MSU.prolog.ask('same_family(hausa, hebrew)');
@@ -738,6 +738,7 @@
       japanese: function (w) { return w.script === '目'; }, hebrew: function (w) { return w.script === 'עין'; },
       yoruba: function (w) { return bare(w.form) === 'oju'; }, igbo: function (w) { return /ɲ/.test(w.ipa); }, hausa: function (w) { return bare(w.form) === 'idoo' || bare(w.form) === 'ido'; },
       tagalog: function (w) { return bare(w.form) === 'mata'; }, // v21: built in (ABVD matá, ASJP mata)
+      nahuatl: function (w) { return /telolo/.test(bare(w.form)) || w.ipa === 'iʃ'; }, // v22: built in (Uto-Aztecan iiš-telolo-tl, ASJP iS)
     };
     const found = [], bad = [];
     Object.keys(want).forEach(function (l) {
@@ -3454,7 +3455,7 @@
       const data = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
       for (let i = 3; i < data.length; i += 4 * 97) if (data[i] > 0) lit++;
     } catch (e) { lit = -1; }
-    const wantWords = MSU.langs ? MSU.langs.builtIn().length * 3 : 18; // v21: 3 words per built-in language (6 x 3)
+    const wantWords = MSU.langs ? MSU.langs.builtIn().length * 3 : 21; // v21: 3 words per built-in language (v22: 7 x 3)
     check(S, lit > 50 && st.hasMap && st.words === wantWords, 'reduced-motion still picture draws (map, ' + st.parts + ' people + words, ' + Math.round(st.ms) + ' ms)',
       'reduced-motion still picture is empty or incomplete (lit=' + lit + ', map=' + st.hasMap + ', words=' + st.words + ')');
     check(S, MSU.splash.STILL_MS === 2000, 'reduced-motion still shows for 2.0 s', 'still shows for ' + MSU.splash.STILL_MS + ' ms');
@@ -3549,7 +3550,7 @@
     const tw = m ? m.words.filter(function (w) { return w.lang === 'tagalog'; }) : [];
     const abvd = tw.filter(function (w) { return /^abvd/.test(w.source); }).length, asjp = tw.filter(function (w) { return /^asjp/.test(w.source); }).length;
     check(S, !!tg && LG.isBuiltIn('tagalog') && !LG.isInstalled('tagalog') && !inCat && abvd >= 150 && asjp >= 20 && MSU.scope.defaults().languages.indexOf('tagalog') >= 0,
-      'Tagalog is built in (the ' + LG.builtIn().length + 'th language): ' + nf(tw.length) + ' words in words.json (ABVD ' + abvd + ' + ASJP ' + asjp + '), not in the download list, in a new scope',
+      'Tagalog is built in (the 6th of ' + LG.builtIn().length + ' built-in languages): ' + nf(tw.length) + ' words in words.json (ABVD ' + abvd + ' + ASJP ' + asjp + '), not in the download list, in a new scope',
       'Tagalog: description ' + !!tg + ', built in ' + LG.isBuiltIn('tagalog') + ', a pack ' + LG.isInstalled('tagalog') + ', in the download list ' + inCat + ', words ABVD ' + abvd + ' / ASJP ' + asjp +
         (abvd ? '' : ' - words.json is older than v21: run build-EXE.bat (SOURCES_VERSION 4 fetches the word lists again)'));
     const TYPED = [['tubig', 'tubig'], ['ngipin', 'ŋipin'], ["bata'", 'bataʔ'], ['batà', 'batà'], ['bahay', 'bahaj'], ['aqaw', 'aʔaw']];
@@ -3582,9 +3583,56 @@
       MSU.scope.set({ languages: ['japanese'] });
       const again = LG.joinNewBuiltIns();
       const sc2 = MSU.scope.get().languages.slice();
-      check(S, fresh.join() === 'tagalog' && sc1.join() === 'japanese,hebrew,tagalog' && seen.indexOf('tagalog') >= 0 && !again.length && sc2.join() === 'japanese',
-        'a scope saved before v21 gets Tagalog once (japanese,hebrew -> ' + sc1.join(',') + '); taking it out again is kept',
+      // v22: a scope from before v21 gets every language built in since then: Tagalog and Classical Nahuatl
+      const later = LG.builtIn().map(function (d) { return d.id; }).filter(function (id) { return ['japanese', 'hebrew', 'yoruba', 'igbo', 'hausa'].indexOf(id) < 0; });
+      check(S, fresh.join() === later.join() && later[0] === 'tagalog' && sc1.join() === ['japanese', 'hebrew'].concat(later).join() && seen.indexOf('tagalog') >= 0 && !again.length && sc2.join() === 'japanese',
+        'a scope saved before v21 gets Tagalog (and the later built-in ones) once (japanese,hebrew -> ' + sc1.join(',') + '); taking it out again is kept',
         'scope join: new ' + fresh.join(',') + ', scope ' + sc1.join(',') + ', seen ' + seen.join(',') + ', second time ' + again.join(',') + ' / ' + sc2.join(','));
+    } finally {
+      MSU.settings.set('languages', langsBefore === undefined ? null : langsBefore);
+      MSU.scope.set(scopeBefore);
+    }
+  }
+
+  // ---------------- v22: Classical Nahuatl built in (the 7th built-in language) ----------------
+  async function testNahuatlBuiltIn(S, LG, WD, cat) {
+    const d = LG.get('nahuatl');
+    const inCat = cat.languages.some(function (c) { return c.id === 'nahuatl'; });
+    const m = WD.model();
+    const nw = m ? m.words.filter(function (w) { return w.lang === 'nahuatl'; }) : [];
+    const ut = nw.filter(function (w) { return /^utoaztecan/.test(w.source); }).length, asjp = nw.filter(function (w) { return /^asjp/.test(w.source); }).length;
+    const B = LG.builtIn().map(function (x) { return x.id; });
+    check(S, !!d && LG.isBuiltIn('nahuatl') && !LG.isInstalled('nahuatl') && !inCat && B[B.length - 1] === 'nahuatl' && ut >= 100 && asjp >= 20 && MSU.scope.defaults().languages.indexOf('nahuatl') >= 0 &&
+        d.family === 'Uto-Aztecan' && d.glottocode === 'clas1250' && !!d.splash && /oldest written/.test(d.oldest || ''),
+      'Classical Nahuatl is built in (the ' + B.length + 'th language, Uto-Aztecan): ' + nf(nw.length) + ' words in words.json (Uto-Aztecan list ' + ut + ' + ASJP ' + asjp + '), not in the download list, in a new scope',
+      'Classical Nahuatl: description ' + !!d + ', built in ' + LG.isBuiltIn('nahuatl') + ', a pack ' + LG.isInstalled('nahuatl') + ', in the download list ' + inCat + ', words Uto-Aztecan ' + ut + ' / ASJP ' + asjp +
+        (ut ? '' : ' - words.json is older than v22: run build-EXE.bat (SOURCES_VERSION 5 fetches the word lists again)'));
+    // the list writes linguists' letters (c = ts, š = ʃ, aa = ā): the sounds come from its IPA (Segments), not from its spelling
+    const water = nw.find(function (w) { return w.concepticon === '948' && /^utoaztecan/.test(w.source); });
+    const short = nw.find(function (w) { return /^utoaztecan/.test(w.source) && w.form === 'cicikicin'; });
+    check(S, !!water && water.form === 'aa-tl' && /^aː ?tl$/.test(water.sounds) && !!short && short.sounds === 'tsitsikitsin' && short.classes === 'SVSVKVSVN',
+      'its sounds come from the list\'s IPA, not its spelling: water aa-tl = ' + (water ? water.sounds : '?') + ', short cicikicin = ' + (short ? short.sounds + ' (' + short.classes + ')' : '?'),
+      'Nahuatl sounds: water ' + (water ? water.form + ' = ' + water.sounds : 'missing') + ', cicikicin ' + (short ? short.sounds + ' ' + short.classes : 'missing') + ' (want tsitsikitsin SVSVKVSVN)');
+    // typing in the usual spelling of the 1500s
+    const TYPED = [['tlācatl', 'tɬaːkatɬ'], ['cuauhtli', 'kʷawtɬi'], ['tēuctli', 'teːkʷtɬi'], ['xōchitl', 'ʃoːtʃitɬ'], ['huēhuētl', 'weːweːtɬ'], ['quetzalli', 'ketsalli'],
+      ['mahtlactli', 'maʔtɬaktɬi'], ['cē', 'seː'], ['zāzanilli', 'saːsanilli'], ['yōllōtl', 'joːlloːtɬ'], ['āhuiac', 'aːwiak']];
+    const bad = TYPED.filter(function (x) { return WD.soundsOf('nahuatl', x[0]) !== x[1]; }).map(function (x) { return x[0] + ' -> ' + WD.soundsOf('nahuatl', x[0]) + ' (want ' + x[1] + ')'; });
+    const cl = WD.classify('nahuatl', 'tlācatl');
+    check(S, !bad.length && cl.classes === 'TRVKVTR', 'Classical Nahuatl typing rules: tl = tɬ, tz = ts, ch = tʃ, x = ʃ, hu / uh = w, cu / uc = kʷ, qu = k, c before e i = s, h = ʔ, ā = aː (' + TYPED.length + ' words); tlācatl = TRVKVTR',
+      'Nahuatl typing: ' + bad.slice(0, 4).join('; ') + ' - tlācatl ' + cl.classes);
+    // a scope saved by v21 (six built-in languages seen) gets Classical Nahuatl once
+    const scopeBefore = MSU.scope.get(), langsBefore = MSU.settings.get('languages');
+    try {
+      const o = Object.assign({}, langsBefore || {});
+      o.builtInSeen = ['japanese', 'hebrew', 'yoruba', 'igbo', 'hausa', 'tagalog'];
+      MSU.settings.set('languages', o);
+      MSU.scope.set({ languages: ['japanese', 'tagalog'] });
+      const fresh = LG.joinNewBuiltIns();
+      const sc1 = MSU.scope.get().languages.slice();
+      const again = LG.joinNewBuiltIns();
+      check(S, fresh.join() === 'nahuatl' && sc1.join() === 'japanese,tagalog,nahuatl' && !again.length,
+        'a scope saved by v21 gets Classical Nahuatl once (japanese,tagalog -> ' + sc1.join(',') + ')',
+        'v21 scope join: new ' + fresh.join(',') + ', scope ' + sc1.join(',') + ', second time ' + again.join(','));
     } finally {
       MSU.settings.set('languages', langsBefore === undefined ? null : langsBefore);
       MSU.scope.set(scopeBefore);
@@ -3620,8 +3668,8 @@
         return s.replace(/sh/g, 'ʃ').replace(/c/g, 'tʃ').replace(/j/g, 'dʒ').replace(/['’]y|ƴ/g, 'ʔj').replace(/y/g, 'j').replace(/r̃/g, 'r');
       },
     };
-    // 1. the built-in descriptions (v21: the five Phase 1 languages + Tagalog)
-    const want = ['japanese', 'hebrew', 'yoruba', 'igbo', 'hausa', 'tagalog'];
+    // 1. the built-in descriptions (v21: the five Phase 1 languages + Tagalog; v22: + Classical Nahuatl)
+    const want = ['japanese', 'hebrew', 'yoruba', 'igbo', 'hausa', 'tagalog', 'nahuatl'];
     const V15 = ['japanese', 'hebrew', 'yoruba', 'igbo', 'hausa']; // the languages v15's typing rules knew
     const B = LG.builtIn();
     const NB = B.length;
@@ -3636,6 +3684,8 @@
 
     // 1b. v21: Tagalog is built in - not a pack any more, its words ship in words.json (ABVD + ASJP), an old pack is taken over
     await testTagalogBuiltIn(S, LG, WD, cat);
+    // 1c. v22: Classical Nahuatl is built in (the 7th) - its Uto-Aztecan + ASJP words ship in words.json
+    await testNahuatlBuiltIn(S, LG, WD, cat);
 
     // 2. typing rules = v15's, for typed words and for every word of the lists
     const TYPED = [['japanese', 'kuchi'], ['japanese', 'shinjū'], ['japanese', 'くち'], ['japanese', 'きょう'], ['japanese', "kin'en"], ['japanese', 'fuyu'],
@@ -4264,6 +4314,220 @@
     }
   }
 
+  // ================================================================ v22: Native American languages (+ Ket to compare)
+  // A sample of the 27 real packs (tools\testpacks\americas_sample.json: ASJP, Uto-Aztecan, TuLeD whole; WOLD cut) is put
+  // in memory only - nothing is written to disk and your own packs stay set aside.
+  async function testAmericas() {
+    const S = 'Americas';
+    const LG = MSU.langs, WD = MSU.words, C = MSU.chance, LV = MSU.langsview;
+    const NA = 'Native North America', ME = 'Mesoamerica', SA = 'South America';
+    const SUBS = {};
+    SUBS[NA] = { 'Southeast + Woodlands': ['cherokee', 'seneca', 'choctaw', 'ojibwe'], 'Plains': ['lakota', 'plainscree', 'comanche'], 'Southwest': ['navajo', 'hopi', 'yaqui'],
+      'Arctic + Northwest Coast': ['inuktitut', 'tlingit'], 'Dene-Yeniseian (to compare)': ['ket'] };
+    SUBS[ME] = { 'Maya': ['yucatec', 'kiche', 'chorti', 'qeqchi', 'tzotzil'], 'Otomanguean': ['otomi'] };
+    SUBS[SA] = { 'Andes': ['quechua', 'imbabura', 'aymara', 'mapudungun'], 'Amazon + Chaco': ['guarani', 'kalina', 'hup', 'wichi'] };
+    const REG = [NA, ME, SA];
+    const idsOf = function (r) { return Object.keys(SUBS[r]).reduce(function (a, k) { return a.concat(SUBS[r][k]); }, []); };
+    const IDS = REG.reduce(function (a, r) { return a.concat(idsOf(r)); }, []);
+    const WOLD = ['yaqui', 'qeqchi', 'tzotzil', 'otomi', 'imbabura', 'mapudungun', 'kalina', 'hup', 'wichi'];
+    const text = (window.MSU_TESTPACKS || {})['americas_sample.json'];
+    const AR = MSU.map && MSU.map.AREAS;
+    if (!check(S, !!text && !!LG.useTemp && !!C.cantTell && !!(AR && AR.north_america && AR.mesoamerica && AR.south_america && MSU.map.areaSamples) && !!(LV && LV.test.groupsOf && LV.test.splitGroup),
+      'Americas sample + modules ready (tools\\testpacks\\americas_sample.json, real ASJP, Uto-Aztecan, TuLeD + WOLD words)',
+      'americas_sample.json missing (scripts\\generated\\testpacks.js) or map.js / langsview.js too old')) return;
+
+    // 1. the catalog: 27 packs in three regions with sub-groups, each by its own language name; Ket to compare
+    const cat = LG.catalog();
+    const entry = function (id) { return cat.languages.find(function (c) { return c.id === id; }); };
+    const bad = [];
+    REG.forEach(function (r) {
+      Object.keys(SUBS[r]).forEach(function (sg) {
+        SUBS[r][sg].forEach(function (id) {
+          const c = entry(id);
+          if (!c || (c.groups || []).indexOf(r + ' › ' + sg) < 0 || !c.people || !c.from || !c.from.length || !(c.typing && (c.typing.replace || []).length) || !c.place) bad.push(id);
+          else if (WOLD.indexOf(id) >= 0 && !c.from.some(function (f) { return f.part === 'wold' && f.primary && f.borrowings && f.ipa === 'segments'; })) bad.push(id + ' (WOLD)');
+        });
+      });
+    });
+    const ket = entry('ket') || {};
+    const notes = cat.groupNotes || {};
+    const parts = cat.parts || {};
+    const partsOk = ['utoaztecan', 'tuled'].every(function (k) { return parts[k] && parts[k].licence === 'CC BY 4.0' && parts[k].citation; });
+    const ute = ['hopi', 'comanche'].every(function (id) { const c = entry(id); return c && c.from[0].part === 'utoaztecan' && c.family === 'Uto-Aztecan'; });
+    const names = IDS.map(function (id) { return (entry(id) || {}).name || ''; }).join(' ');
+    check(S, !bad.length && IDS.length === 27 && ket.compare === true && ket.family === 'Yeniseian' && REG.every(function (r) { return !!notes[r]; }) &&
+        /proposal/.test(notes[NA + ' › Dene-Yeniseian (to compare)'] || '') && partsOk && ute && (entry('guarani') || {}).from[0].part === 'tuled' && !/Indian/.test(names),
+      'catalog: 27 packs in 3 regions (Native North America 13, Mesoamerica 6, South America 8) with their sub-groups, each by its own language name; Ket (Yeniseian) to compare; new lists Uto-Aztecan + TuLeD (CC BY 4.0)',
+      'catalog: wrong ' + bad.join(', ') + (ket.compare ? '' : ' - Ket not compare') + (partsOk ? '' : ' - parts utoaztecan / tuled') + (ute ? '' : ' - Hopi / Comanche lists'));
+
+    // 2. Get languages: one box per region, "Download all of <region>" + a button per sub-group; Classical Nahuatl "here already"
+    const tabBefore = MSU.settings.get('sourcesTab'), foldBefore = MSU.settings.get('langFold');
+    try {
+      LV.open();
+      await frames(2);
+      const groups = LV.test.groupsOf(LV.test.entries());
+      const sp = LV.test.splitGroup(NA + ' › Plains');
+      const probs = [];
+      const btnTexts = [];
+      REG.forEach(function (r) {
+        const G = groups.find(function (g) { return g.name === r; });
+        const box = document.querySelector('.gl-group[data-group="' + r + '"]');
+        const want = idsOf(r);
+        const nAvail = want.filter(function (id) { return !LG.isInstalled(id); }).length;
+        const btn = box ? box.querySelector('[data-act="line"]') : null;
+        const subEls = box ? box.querySelectorAll('.gl-sub') : [];
+        if (!G || G.subs.map(function (x) { return x.name; }).join('|') !== Object.keys(SUBS[r]).join('|')) probs.push(r + ': sub-groups ' + (G ? G.subs.map(function (x) { return x.name; }).join(', ') : 'none'));
+        if (G && want.some(function (id) { return !G.list.some(function (e) { return e.id === id; }); })) probs.push(r + ': languages missing');
+        if (!box || subEls.length !== Object.keys(SUBS[r]).length) probs.push(r + ': box ' + !!box + ', sub rows ' + subEls.length);
+        if (nAvail >= 2 && !(btn && new RegExp('\\(' + nAvail + '\\)').test(btn.textContent))) probs.push(r + ': button ' + (btn ? btn.textContent : 'none') + ' (want ' + nAvail + ')');
+        if (btn) btnTexts.push(btn.textContent);
+      });
+      const meBox = document.querySelector('.gl-group[data-group="' + ME + '"]');
+      const ketBtn = document.querySelector('.gl-sub[data-sub="' + NA + ' › Dene-Yeniseian (to compare)"]');
+      check(S, !probs.length && sp[0] === NA && sp[1] === 'Plains' && !!meBox && /here already: Classical Nahuatl/.test(meBox.textContent) && !!ketBtn && /proposal/.test(ketBtn.textContent),
+        'Get languages: ' + btnTexts.join(', ') + ' + a button per sub-group (5, 2, 2); Mesoamerica says "here already: Classical Nahuatl"; Ket\'s sub-group says it is a proposal',
+        'Get languages: ' + (probs.join('; ') || 'Classical Nahuatl / Ket note missing'));
+    } finally { MSU.settings.set('sourcesTab', tabBefore || 'datasets'); MSU.settings.set('langFold', foldBefore || null); MSU.shell.open('map'); }
+
+    // 3. the 27 packs, in memory
+    let packs;
+    try { packs = JSON.parse(text).packs; } catch (e) { packs = null; }
+    if (!check(S, Array.isArray(packs) && packs.length === 27, 'sample read: ' + (packs ? packs.length : 0) + ' packs', 'americas_sample.json is broken')) return;
+    packs.forEach(function (p) { const c = entry(p.id); if (c) p.language = MSU.convert.packDescription(c); }); // today's descriptions
+    const problems = packs.map(function (p) { const e = MSU.convert.checkPack(p, p.id); return e ? p.id + ': ' + e : ''; }).filter(Boolean);
+    const scopeBefore = MSU.scope.get(), wordsBefore = MSU.wordsview.test.options(), mapBefore = MSU.settings.get('map'), helpBefore = MSU.settings.get('help');
+    try {
+      LG.useTemp(packs);
+      MSU.scope.reset();
+      const m = WD.model();
+      check(S, !problems.length && m && IDS.every(function (id) { return !!LG.get(id) && m.words.some(function (w) { return w.lang === id; }); }) &&
+        MSU.scope.get().languages.filter(function (l) { return IDS.indexOf(l) >= 0; }).length === 27,
+        '27 packs load and join the word model + the scope (' + IDS.map(function (id) { return LG.name(id) + ' ' + nf(LG.stats(id).words); }).join(', ') + ')',
+        '27 packs: ' + (problems.join('; ') || IDS.filter(function (id) { return !LG.get(id); }).join(', ') + ' missing'));
+      // a known word in each: WATER (every one of the 27 lists has it; ASJP's own spelling where it is ASJP)
+      const WATER = { cherokee: 'ama', seneca: 'hnekano', choctaw: 'oka', ojibwe: 'nebe', lakota: 'mni', plainscree: 'nipiy', comanche: 'paa', navajo: 'to', hopi: 'páahɨ', yaqui: 'ba’am',
+        inuktitut: 'imaq', tlingit: 'hen', ket: 'uL', yucatec: 'ha7', kiche: 'xa7', chorti: 'ha7', qeqchi: 'ha’', tzotzil: "vo'", otomi: 'dehe', quechua: 'unu', imbabura: 'yaku', aymara: 'uma',
+        mapudungun: 'ko', guarani: 'ɨ', kalina: 'tuna', hup: 'děh', wichi: 'inot' };
+      const wc = m.byKey.get('c948');
+      const got = IDS.map(function (id) { const w = wc && wc.byLang[id] && wc.byLang[id][0]; return w ? String(w.form).normalize('NFC') : '-'; });
+      const wrongW = IDS.filter(function (id, i) { return got[i] !== WATER[id].normalize('NFC'); });
+      const nah = wc && wc.byLang.nahuatl && wc.byLang.nahuatl[0];
+      check(S, !wrongW.length && !!nah, 'a known word in each: water = ' + got.join(', ') + ' (+ Classical Nahuatl ' + (nah ? nah.form : '?') + ', built in)',
+        'water: ' + wrongW.map(function (id) { return id + ' ' + got[IDS.indexOf(id)] + ' (want ' + WATER[id] + ')'; }).join(', ') + (nah ? '' : ' - no Nahuatl water'));
+      // typing -> sounds + sound classes (Lakota, Navajo, Tlingit, the Maya languages, Quechua / Aymara, Guaraní, Mapudungun, Ojibwe, Cree, Hopi)
+      const TYPED = [['lakota', 'čhaŋ', 'tʃʰaŋ'], ['lakota', "k'ó", 'kʼó'], ['lakota', "wa'a", 'waʔa'], ['navajo', 'łid', 'ɬid'], ['navajo', 'jí', 'dʒí'], ['tlingit', 'x̱áat', 'χáat'],
+        ['yucatec', "ja'", 'haʔ'], ['yucatec', "b'aalam", 'ɓaalam'], ['kiche', 'jun', 'χun'], ['qeqchi', "tz'i'", 'tsʼiʔ'], ['quechua', 'chhaka', 'tʃʰaka'], ['quechua', "q'ara", 'qʼara'],
+        ['quechua', 'llaqta', 'ʎaqta'], ['aymara', 'jäqi', 'haːqi'], ['guarani', 'ỹ', 'ɨ̃'], ['guarani', "ka'a", 'kaʔa'], ['guarani', 'mbokaja', 'mbokadʒa'], ['mapudungun', 'trülke', 'ʈʂɨlke'],
+        ['ojibwe', 'zhaawan', 'ʒaawan'], ['plainscree', 'nîpiy', 'niːpij'], ['hopi', 'kööng', 'køøŋ'], ['seneca', "o'gä", 'oʔgæ']];
+      const tw = TYPED.filter(function (x) { return WD.soundsOf(x[0], x[1]) !== x[2].normalize('NFC'); }).map(function (x) { return x[0] + ' ' + x[1] + ' -> ' + WD.soundsOf(x[0], x[1]) + ' (want ' + x[2] + ')'; });
+      const CL = [['yucatec', "k'iin", 'KVN'], ['quechua', 'unu', 'VNV'], ['navajo', 'łid', 'RVT'], ['guarani', "ka'a", 'KVHV']];
+      const cw = CL.filter(function (x) { return WD.classify(x[0], x[1]).classes !== x[2]; }).map(function (x) { return x[1] + ' = ' + WD.classify(x[0], x[1]).classes + ' (want ' + x[2] + ')'; });
+      check(S, !tw.length && !cw.length, 'typing -> sounds for ' + TYPED.length + ' words (Lakota č ȟ + ejectives, Navajo ł j, Tlingit x̱, Maya j b\' tz\', Quechua q\' chh ll, Aymara ä, Guaraní ỹ + the puso, Mapudungun tr ü) + sound classes (k\'iin KVN, ka\'a KVHV)',
+        'typing: ' + tw.concat(cw).slice(0, 5).join('; '));
+
+      // 4. short lists + the honest verdicts: Navajo ⇄ Ket can't tell; Classical Nahuatl ⇄ Hopi on the same 121-meaning list
+      const ASJPONLY = ['cherokee', 'seneca', 'choctaw', 'ojibwe', 'lakota', 'plainscree', 'navajo', 'inuktitut', 'tlingit', 'ket', 'yucatec', 'quechua', 'aymara'];
+      const shortOk = ASJPONLY.every(function (id) { return LG.isShort(id); }) && WOLD.every(function (id) { return !LG.isShort(id); }) && !LG.isShort('hopi') && !LG.isShort('guarani');
+      const nk = C.checkPair('navajo', 'ket', { runs: 1000, seed: 1 });
+      const plain = !!nk.short && (nk.verdict.level === 'high' || (!!nk.verdict.cantTell && /^Can't tell/.test(nk.verdict.text)));
+      const nh = C.checkPair('nahuatl', 'hopi', { runs: 1000, seed: 1 });
+      check(S, shortOk && plain && !nh.short && nh.n >= 100,
+        'short lists: the 13 ASJP-only packs (not the WOLD, Uto-Aztecan or TuLeD ones); Navajo ⇄ Ket: ' + nk.observed + ' of ' + nk.n + ' meanings, chance about ' + nk.mean.toFixed(1) + ' - "' + nk.verdict.text.slice(0, 40) + '…"; Classical Nahuatl ⇄ Hopi compares ' + nh.n + ' meanings (no short-list warning)',
+        'short lists: ' + ASJPONLY.concat(WOLD).filter(function (id) { return LG.isShort(id) !== (ASJPONLY.indexOf(id) >= 0); }).join(', ') + '; Navajo - Ket "' + nk.verdict.text.slice(0, 60) + '" (short ' + !!nk.short + '); Nahuatl - Hopi ' + nh.n + ' meanings, short ' + !!nh.short);
+      [['nahuatl', 'hopi'], ['nahuatl', 'comanche'], ['hopi', 'comanche'], ['navajo', 'ket'], ['tlingit', 'ket'], ['navajo', 'tlingit'], ['quechua', 'aymara'], ['yucatec', 'kiche']].forEach(function (p) {
+        const r = C.checkPair(p[0], p[1], { runs: 1000, seed: 1 });
+        info(S, LG.name(p[0]) + ' ⇄ ' + LG.name(p[1]) + ': ' + r.observed + ' of ' + nf(r.n) + ' meanings match, chance about ' + r.mean.toFixed(1) + ' (' + Math.round(r.p * 1000) / 10 + '% of shuffles as good)' + (r.verdict.cantTell ? ' - can\'t tell (short list)' : ''));
+      });
+      MSU.shell.open('words');
+      await frames(2);
+      MSU.wordsview.test.setPair('navajo', 'ket');
+      await frames(3);
+      const vEl = document.querySelector('.ck-verdict');
+      const swEl = document.querySelector('.ck-card .short-warn');
+      check(S, !!vEl && /^(Can't tell|Well above chance)/.test(vEl.textContent) && !!swEl,
+        'Words → Check: Navajo ⇄ Ket shows the short-list warning and "' + (vEl ? vEl.textContent.slice(0, 30) : '') + '…"', 'Words → Check: verdict "' + (vEl ? vEl.textContent.slice(0, 60) : 'none') + '", warning ' + !!swEl);
+
+      // 5. WOLD's loanword labels: the Spanish loans (Q'eqchi' b'aak "cow" from vaca) and the others
+      const qw = m.words.filter(function (w) { return w.lang === 'qeqchi'; });
+      const qSp = qw.filter(function (w) { return WD.isBorrowed(w) && /^Spanish\b/.test(String(w.borrowedFrom || '')); });
+      const cow = qw.find(function (w) { return (w.concepticon === '1007' || /^cow$/i.test(String(w.concept || ''))) && /vaca/.test(String(w.borrowedFrom || '')); });
+      const spBy = WOLD.map(function (id) { return id + ' ' + m.words.filter(function (w) { return w.lang === id && /^Spanish\b/.test(String(w.borrowedFrom || '')); }).length; });
+      check(S, qSp.length >= 20 && !!cow && /^Spanish: vaca/.test(cow.borrowedFrom) && WD.isBorrowed(cow),
+        'WOLD loanword labels: Q\'eqchi\' has ' + qSp.length + ' words borrowed from Spanish in the sample, e.g. ' + (cow ? cow.form + ' (cow) from "' + cow.borrowedFrom + '"' : '-') + ' (Spanish loans per WOLD list: ' + spBy.join(', ') + ')',
+        'Q\'eqchi\' Spanish loans: ' + qSp.length + ', cow ' + (cow ? cow.form + ' / ' + cow.borrowedFrom + ' / borrowed ' + WD.isBorrowed(cow) : 'missing'));
+
+      // 6. the map: each region zoomed, its languages as ringed dots on screen (Ket is in Siberia: listed, not on screen), the DNA line
+      MSU.settings.set('map', Object.assign({}, mapBefore || {}, { languages: true, hex: false }));
+      MSU.shell.open('map');
+      await frames(3);
+      const areaOut = [], areaBad = [];
+      for (const A of [['north_america', NA, 13], ['mesoamerica', ME, 7], ['south_america', SA, 8]]) {
+        MSU.map.test.reset();
+        MSU.map.test.ready();
+        const zoomed = MSU.map.showArea(A[0], false);
+        MSU.map.test.drawNow();
+        await frames(2);
+        const ms = MSU.map.state();
+        const lis = MSU.$$('#map-area-list li');
+        const listIds = lis.map(function (li) { return li.dataset.lang; });
+        const onMapIds = listIds.filter(function (id) { const d = LG.get(id) || entry(id) || {}; return !d.compare; });
+        const onScreen = onMapIds.filter(function (id) { const p = MSU.map.test.languageXY(id); return p && p[0] >= 0 && p[0] <= ms.w && p[1] >= 0 && p[1] <= ms.h; });
+        const dnaEl = MSU.$('#map-area-dna');
+        const ok = zoomed && ms.area === A[0] && ms.k > 1.5 && lis.length === A[2] && onScreen.length === onMapIds.length && !!dnaEl && (A[0] !== 'mesoamerica' || listIds.indexOf('nahuatl') >= 0) &&
+          (A[0] !== 'north_america' || (listIds.indexOf('ket') >= 0 && onMapIds.indexOf('ket') < 0));
+        areaOut.push(A[1] + ' ×' + ms.k.toFixed(1) + ' ' + lis.length + ' languages');
+        if (!ok) areaBad.push(A[1] + ': zoomed ' + zoomed + ' ×' + ms.k.toFixed(1) + ', list ' + lis.length + ' (want ' + A[2] + '), on screen ' + onScreen.length + ' of ' + onMapIds.length + ', DNA line ' + !!dnaEl);
+        // the DNA line = a plain count of the ancient DNA list inside the box (checked again here, another way)
+        const x = MSU.map.areaSamples(A[0]);
+        const set = MSU.data.get('aadr');
+        if (x && set) {
+          const box = MSU.map.AREAS[A[0]].box, ci = function (c) { return set.columns.indexOf(c); };
+          let inside = 0;
+          set.rows.forEach(function (r) { const la = r[ci('lat')], lo = r[ci('lon')]; if (la !== null && lo !== null && la !== '' && lo !== '' && +lo >= box[0] && +lo <= box[2] && +la >= box[1] && +la <= box[3]) inside++; });
+          const sum = function (h) { return Object.keys(h).reduce(function (t, k) { return t + h[k]; }, 0); };
+          const fine = x.ancient.n + x.modern.n + x.noDate === inside && sum(x.ancient.y) === x.ancient.ny && x.ancient.ny <= x.ancient.n && sum(x.modern.mt) === x.modern.nmt &&
+            dnaEl && dnaEl.textContent.indexOf(nf(x.ancient.n) + ' ancient samples') >= 0;
+          if (!fine) areaBad.push(A[1] + ' DNA: ' + (x.ancient.n + x.modern.n + x.noDate) + ' counted vs ' + inside + ' in the box; line "' + (dnaEl ? dnaEl.textContent.slice(0, 80) : '') + '"');
+          info(S, A[1] + ' - ' + MSU.map.areaDnaText(A[0]).replace(/^DNA in this box \([^)]*\): /, '').replace(/\. Genes and languages.*$/, ''));
+        } else info(S, A[1] + ': the ancient DNA samples are not downloaded on this PC - DNA line not checked');
+        MSU.map.closeArea();
+      }
+      check(S, !areaBad.length, 'the three region maps: ' + areaOut.join('; ') + ' - every language a ringed dot on screen (Ket listed, in Siberia), the DNA line = a count of the ancient DNA list in the box',
+        'region maps: ' + areaBad.join('; '));
+
+      // 7. Prolog knows them
+      await Promise.race([LG.prologSettled(), MSU.sleep(5000)]);
+      if (MSU.prolog && MSU.prolog.ready) {
+        const a1 = await MSU.prolog.query('family(navajo, F)', 3000);
+        const a2 = await MSU.prolog.query('same_family(nahuatl, hopi)', 3000);
+        const a3 = await MSU.prolog.query('spoken_in(ket, russia)', 3000);
+        const a4 = await MSU.prolog.query('same_family(navajo, ket)', 3000);
+        check(S, a1.length === 1 && MSU.trees.unquote(a1[0].F) === 'athabaskan_eyak_tlingit' && a2.length >= 1 && a3.length >= 1 && a4.length === 0,
+          'Prolog: family(navajo, athabaskan_eyak_tlingit), same_family(nahuatl, hopi), spoken_in(ket, russia); same_family(navajo, ket) = no (a proposal is not a family)',
+          'Prolog: family(navajo) ' + JSON.stringify(a1) + ', same_family(nahuatl, hopi) ' + a2.length + ', spoken_in(ket, russia) ' + a3.length + ', same_family(navajo, ket) ' + a4.length);
+      } else info(S, 'Prolog not ready - the Native American facts not checked');
+
+      // 8. Help says it plainly: "oldest written with a word list" (never "the oldest language"), the three regions, Dene-Yeniseian, the loanwords
+      MSU.shell.open('help');
+      MSU.help.tab('help');
+      await frames(1);
+      const helpText = MSU.$('#help-body').textContent;
+      check(S, /oldest written Native American language with a real word list/.test(helpText) && /no living language is older than another/.test(helpText) && !/Nahuatl is the oldest language/.test(helpText) &&
+          REG.every(function (r) { return helpText.indexOf(r) >= 0; }) && /Dene-Yeniseian/.test(helpText) && /proposal/.test(helpText) && /from Spanish/.test(helpText) && /Can't tell/.test(helpText),
+        'Help: the three regions, "the oldest written Native American language with a real word list" (not "the oldest language"), short lists say "Can\'t tell", WOLD\'s Spanish loans, Dene-Yeniseian is a proposal',
+        'Help text is missing part of the Native American languages');
+    } finally {
+      LG.dropTemp();
+      MSU.scope.set(scopeBefore);
+      MSU.wordsview.test.restore(wordsBefore);
+      MSU.settings.set('map', mapBefore);
+      MSU.settings.set('help', helpBefore || null);
+      if (MSU.map && MSU.map.test) { try { MSU.map.closeArea(); MSU.map.test.reset(); } catch (e) { /* not important */ } }
+      MSU.shell.open('map');
+      await Promise.race([LG.prologSettled(), MSU.sleep(5000)]);
+    }
+  }
+
   // ================================================================ v20: the website address (Cook'N-IT team on GitHub) + "movedTo"
   async function testSiteAddress() {
     const S = 'Website address';
@@ -4858,6 +5122,7 @@
         await step('Asia', testAsia); // v18
         await step('Nigeria', testNigeria); // v19
         await step('Forest peoples', testForest); // v21
+        await step('Americas', testAmericas); // v22
         await step('Website address', testSiteAddress); // v20
         await step('Language lists', testLangPick); // v18
         await step('Y-DNA vs mtDNA', testYvsMt); // v18

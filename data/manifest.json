@@ -1,8 +1,8 @@
 {
   "format": "meestory-manifest",
   "formatVersion": 1,
-  "sourcesVersion": 4,
-  "made": "2026-12-09T17:33:52.450Z",
+  "sourcesVersion": 5,
+  "made": "2026-12-09T18:04:04.412Z",
   "by": "tools/fetch_sources.js",
   "languages": [
     {
@@ -40,6 +40,12 @@
       "name": "Tagalog",
       "glottocode": "taga1270",
       "iso": "tgl"
+    },
+    {
+      "id": "nahuatl",
+      "name": "Classical Nahuatl",
+      "glottocode": "clas1250",
+      "iso": "nci"
     }
   ],
   "datasets": [
@@ -61,7 +67,7 @@
       "version": "glottolog/glottolog: Glottolog database 5.4 as CLDF",
       "date": "2026-11-10",
       "sourceUrl": "https://github.com/glottolog/glottolog-cldf/releases/tag/v5.4",
-      "sha256": "0145a58ab2321ba083116923ca9217d9193cce70a6f70e0f5c389a9e424a78ee",
+      "sha256": "00b965be9a375a1df0d21e4319c31d4dde924a00b211fd267af2b60071bebfb8",
       "bytes": 2421995,
       "rows": 27275,
       "skipped": 0,
@@ -70,24 +76,24 @@
     {
       "id": "words",
       "name": "Word lists",
-      "what": "Words for Japanese, Hebrew, Yoruba, Igbo, Hausa and Tagalog, each with its concept (Concepticon), form, sounds and source.",
+      "what": "Words for Japanese, Hebrew, Yoruba, Igbo, Hausa, Tagalog and Classical Nahuatl, each with its concept (Concepticon), form, sounds and source.",
       "kind": "table",
       "file": "words.json",
       "shipped": true,
       "licence": "CC BY 4.0 (each list)",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "homepage": "https://lexibank.clld.org",
-      "citation": "Dellert, J., Daneyko, T., Münch, A. et al (2020). NorthEuraLex (Version 0.9). Lang Resources and Evaluation. https://doi.org/10.1007/s10579-019-09480-6 | Haspelmath, Martin & Tadmor, Uri (eds.) 2009. World Loanword Database. Leipzig: Max Planck Institute for Evolutionary Anthropology. (Available online at http://wold.clld.org) | Greenhill, S.J., Blust. R, & Gray, R.D. (2008). The Austronesian Basic Vocabulary Database: From Bioinformatics to Lexomics. Evolutionary Bioinformatics, 4:271-283. | Wichmann, Søren, Eric W. Holman, Cecil H. Brown, Matthew S. Dryer, and Qibin Ran (eds.). 2025. The ASJP Database (version 21).",
+      "citation": "Dellert, J., Daneyko, T., Münch, A. et al (2020). NorthEuraLex (Version 0.9). Lang Resources and Evaluation. https://doi.org/10.1007/s10579-019-09480-6 | Haspelmath, Martin & Tadmor, Uri (eds.) 2009. World Loanword Database. Leipzig: Max Planck Institute for Evolutionary Anthropology. (Available online at http://wold.clld.org) | Greenhill, S.J., Blust. R, & Gray, R.D. (2008). The Austronesian Basic Vocabulary Database: From Bioinformatics to Lexomics. Evolutionary Bioinformatics, 4:271-283. | Greenhill, Simon J., Hannah J. Haynie, Robert M. Ross, Angela M. Chira, List, Johann-Mattis, Lyle Campbell, Carlos A. Botero, and Russell D. Gray (2022): A recent northern origin for the Uto-Aztecan family. Leipzig: Max Planck Institute for Evolutionary Anthropology. | Wichmann, Søren, Eric W. Holman, Cecil H. Brown, Matthew S. Dryer, and Qibin Ran (eds.). 2025. The ASJP Database (version 21).",
       "expect": {
         "min": 1500,
         "max": 20000
       },
-      "version": "NorthEuraLex v4.1; World Loanword Database (WOLD) v4.2; Austronesian Basic Vocabulary Database (ABVD) v1.0; ASJP Database v21.1",
+      "version": "NorthEuraLex v4.1; World Loanword Database (WOLD) v4.2; Austronesian Basic Vocabulary Database (ABVD) v1.0; Uto-Aztecan (Greenhill et al. 2022) v1.4; ASJP Database v21.1",
       "date": "2026-12-09",
-      "sourceUrl": "https://github.com/lexibank/northeuralex https://github.com/lexibank/wold https://github.com/lexibank/abvd https://github.com/lexibank/asjp",
-      "sha256": "b6e8b33872c289019a3177ddad0e1e4135f4491b3a9c3f1832b84265eb9e2953",
-      "bytes": 603802,
-      "rows": 4927,
+      "sourceUrl": "https://github.com/lexibank/northeuralex https://github.com/lexibank/wold https://github.com/lexibank/abvd https://github.com/lexibank/utoaztecan https://github.com/lexibank/asjp",
+      "sha256": "f8726547c41aed286a4bcbff29c9654235f6ea287df68c5510783421ff5487f6",
+      "bytes": 624930,
+      "rows": 5109,
       "skipped": 0,
       "fetched": "2026-12-09"
     },
@@ -109,7 +115,7 @@
       "version": "PhyloTree 17.2 - mtDNA tree Build 17 including 5,435 haplogroups (18 Feb 2016)",
       "date": "2016-02-18",
       "sourceUrl": "https://github.com/genepi/phylotree-rsrs-17/releases/download/17.2/phylotree-rsrs-17.2.zip",
-      "sha256": "7281368c5ec5dfa7263a6369cbbd80d2acc286666ef7ebebbfbb1e70b0dbbb9a",
+      "sha256": "72c357e077c731559a5e57b98b6afeb9ea3b6247172c8c9133b23657b9a980a7",
       "bytes": 196024,
       "rows": 5435,
       "skipped": 0,
@@ -133,7 +139,7 @@
       "version": "world-atlas 2.0.2 (Natural Earth 1:110m)",
       "date": "2026-12-09",
       "sourceUrl": "https://github.com/topojson/world-atlas",
-      "sha256": "97e9b39a11b8c7a8db914e42bf5c5c218d538c48197082f7e38cbd19bfc0f723",
+      "sha256": "f5b931aa575af4acddf24e992bc7d4eed21cc5dcca7e4828cbd1eb28be9cec6e",
       "bytes": 111352,
       "rows": 177,
       "skipped": 0,
@@ -205,7 +211,7 @@
       "version": "225 events (source 4232c0d5739c)",
       "date": "2026-12-09",
       "sourceUrl": "",
-      "sha256": "99296849c5169194cf0dac7f396518303a216ceee3dba96dc5cce0420025c098",
+      "sha256": "ca79bb7ed902807b8bc0e1a4bc73533b35e25e3f7c7e468c39a5f62d8933f1da",
       "bytes": 64266,
       "rows": 225,
       "skipped": 0,

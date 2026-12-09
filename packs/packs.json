@@ -1,9 +1,9 @@
 {
  "format": "meestory-packs",
  "formatVersion": 1,
- "made": "2026-12-09T17:41:59.513Z",
- "app": "MeeStory U v21 (1.21.0)",
- "catalogSha": "980c4c53dc00e36ef6254f5036c5db6bf36d644eed60be380964afb24976e664",
+ "made": "2026-12-09T18:08:56.978Z",
+ "app": "MeeStory U v22 (1.22.0)",
+ "catalogSha": "e7658ef8e075025e362f989bcccec7203ed1a1fe25d966c305ab7a9c7d57f96f",
  "note": "Language packs for MeeStory U \"Get languages\". Word lists: Lexibank CLDF releases, CC BY 4.0 - each pack names its sources.",
  "packs": [
   {
@@ -13,7 +13,7 @@
    "glottocode": "stan1293",
    "file": "english.json",
    "bytes": 132255,
-   "sha256": "415d80b19c528768aee0abf9429e8d8cda7957370750ace440e4aa1e44a14d94",
+   "sha256": "a4e9f9c9d8992ca0cc6b9cb5839dd1eee2de198242a7bcb2b602694fbf8af348",
    "words": 1021,
    "concepts": 1012,
    "short": false,
@@ -22,7 +22,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "NorthEuraLex master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:43.354Z"
+   "made": "2026-12-09T18:07:56.126Z"
   },
   {
    "id": "arabic",
@@ -31,7 +31,7 @@
    "glottocode": "stan1318",
    "file": "arabic.json",
    "bytes": 223963,
-   "sha256": "ff203dee88c159b62718580b413527401fcf7749c4e822420ba093b797ead52a",
+   "sha256": "cb8597ac1f74aaaf4f3abeed40afabb439312c7c744346397ea81b4802ba9297",
    "words": 1142,
    "concepts": 1012,
    "short": false,
@@ -40,7 +40,7 @@
    ],
    "licence": "CC BY 4.0 (font: OFL-1.1)",
    "version": "NorthEuraLex master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:43.432Z"
+   "made": "2026-12-09T18:07:56.351Z"
   },
   {
    "id": "turkish",
@@ -49,7 +49,7 @@
    "glottocode": "nucl1301",
    "file": "turkish.json",
    "bytes": 163780,
-   "sha256": "f1bae5756410245402ff5c317bc94b4a1f90039583d7780771767102b049344e",
+   "sha256": "4efdab12c9b091de212e57275cbc191fb5853b31d830e122c234dc3e48c78e3b",
    "words": 1249,
    "concepts": 1012,
    "short": false,
@@ -58,7 +58,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "NorthEuraLex master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:43.495Z"
+   "made": "2026-12-09T18:07:56.566Z"
   },
   {
    "id": "swahili",
@@ -67,7 +67,7 @@
    "glottocode": "swah1253",
    "file": "swahili.json",
    "bytes": 291702,
-   "sha256": "e74cfcb2a701bf85a4bee8c5899b221ea1d19e7900f5eeda4f0c284095f7b158",
+   "sha256": "5f361a4e173d5b632532e09216eccd3701ba731d35d7c79b901580d3fd05cafd",
    "words": 1830,
    "concepts": 1414,
    "short": false,
@@ -76,7 +76,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "World Loanword Database (WOLD) master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:45.963Z"
+   "made": "2026-12-09T18:08:00.246Z"
   },
   {
    "id": "ewe",
@@ -85,7 +85,7 @@
    "glottocode": "ewee1241",
    "file": "ewe.json",
    "bytes": 6077,
-   "sha256": "9035c59d934e8913fa108563f3e04f6e765c11d90f1f3b79afd0587c41575b1c",
+   "sha256": "ccc2dbb60bd879c99cfd505c0d376576120eeeea2e7f2a7ade4de7327721214a",
    "words": 42,
    "concepts": 40,
    "short": true,
@@ -94,7 +94,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "ASJP Database master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:52.196Z"
+   "made": "2026-12-09T18:08:37.179Z"
   },
   {
    "id": "latin",
@@ -103,7 +103,7 @@
    "glottocode": "lati1261",
    "file": "latin.json",
    "bytes": 144470,
-   "sha256": "940b8dd2cc0942d8b047e60ebbf3f658ba35cbd1c953b6f2826eb17b1336e2d1",
+   "sha256": "af1023d068239a21289a4541f80b11b5e709819f894e43470635bbb3e5947a89",
    "words": 1095,
    "concepts": 1011,
    "short": false,
@@ -112,7 +112,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "NorthEuraLex master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:52.309Z"
+   "made": "2026-12-09T18:08:37.250Z"
   },
   {
    "id": "spanish",
@@ -121,7 +121,7 @@
    "glottocode": "stan1288",
    "file": "spanish.json",
    "bytes": 158631,
-   "sha256": "40ff6ff7981709f6ac5da33fb8dc053138390899bd41df7b52c43e5e38087f6a",
+   "sha256": "a2492839035738d2330f5f6a3624d0d161d3010f625f9915fe6300f65f7601ba",
    "words": 1210,
    "concepts": 1012,
    "short": false,
@@ -130,7 +130,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "NorthEuraLex master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:52.356Z"
+   "made": "2026-12-09T18:08:37.330Z"
   },
   {
    "id": "portuguese",
@@ -139,7 +139,7 @@
    "glottocode": "port1283",
    "file": "portuguese.json",
    "bytes": 168500,
-   "sha256": "bf57819ed262ebc38e700b087eef71c5bf15bc96b8214810018c7c8476322402",
+   "sha256": "cc8f958a7aa7600117a5c6b677edc72741f43719ddaca9e47dd8c7dedff23261",
    "words": 1245,
    "concepts": 1012,
    "short": false,
@@ -148,7 +148,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "NorthEuraLex master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:52.406Z"
+   "made": "2026-12-09T18:08:37.391Z"
   },
   {
    "id": "french",
@@ -157,7 +157,7 @@
    "glottocode": "stan1290",
    "file": "french.json",
    "bytes": 161155,
-   "sha256": "1fa6ebb7a8c098c9619fb2f10cdb0afce583b29195a6503d461874f4ce915932",
+   "sha256": "e324ae5e64b4f06e76b3f2bd236f5edb3ab24246a0954703fb3abba3938ea106",
    "words": 1224,
    "concepts": 1012,
    "short": false,
@@ -166,7 +166,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "NorthEuraLex master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:52.453Z"
+   "made": "2026-12-09T18:08:37.450Z"
   },
   {
    "id": "italian",
@@ -175,7 +175,7 @@
    "glottocode": "ital1282",
    "file": "italian.json",
    "bytes": 165657,
-   "sha256": "1c3b8d80c45676d6bfda9fd06ccc573da33a75f90b4d9b07443905c8234853c3",
+   "sha256": "9caf98c0d3ea2c111b36bff52933138e240ad1df5f48f179465e117b3d404656",
    "words": 1256,
    "concepts": 1012,
    "short": false,
@@ -184,7 +184,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "NorthEuraLex master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:52.501Z"
+   "made": "2026-12-09T18:08:37.515Z"
   },
   {
    "id": "romanian",
@@ -193,7 +193,7 @@
    "glottocode": "roma1327",
    "file": "romanian.json",
    "bytes": 568859,
-   "sha256": "e225bb3e9eaaad187806ab50f3f202c487df5958f07e51f0b61539324e4009ae",
+   "sha256": "5547f4a14a48571a482a0a78c9ca2ebdf31c8fba62820811bb65bba6e122e633",
    "words": 3552,
    "concepts": 1861,
    "short": false,
@@ -203,7 +203,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "NorthEuraLex master branch (2026-12-09); World Loanword Database (WOLD) master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:52.914Z"
+   "made": "2026-12-09T18:08:38.187Z"
   },
   {
    "id": "mandarin",
@@ -212,7 +212,7 @@
    "glottocode": "mand1415",
    "file": "mandarin.json",
    "bytes": 3734814,
-   "sha256": "795cdb5783301c02e2b0735feb30153edc0736874f842182809817f0c6a153b8",
+   "sha256": "71f0305d83ea615e325390a8e4220fd81b4abd964ab5a6387a30c990ee5ccbce",
    "words": 3140,
    "concepts": 1840,
    "short": false,
@@ -222,7 +222,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "NorthEuraLex master branch (2026-12-09); World Loanword Database (WOLD) master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:53.096Z"
+   "made": "2026-12-09T18:08:38.368Z"
   },
   {
    "id": "korean",
@@ -231,7 +231,7 @@
    "glottocode": "kore1280",
    "file": "korean.json",
    "bytes": 799062,
-   "sha256": "53e6fc8a6938f6b2f8d84109871d27d0a2680f74454a19ce0d25458cc6376a61",
+   "sha256": "86c69e53e9f89a58997733d1a515ec647090a36d9bccf7b601a311bc8efb8184",
    "words": 1031,
    "concepts": 1000,
    "short": false,
@@ -240,7 +240,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "NorthEuraLex master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:53.225Z"
+   "made": "2026-12-09T18:08:38.530Z"
   },
   {
    "id": "ainu",
@@ -249,7 +249,7 @@
    "glottocode": "ainu1240",
    "file": "ainu.json",
    "bytes": 122978,
-   "sha256": "013ee68c9e908c849259eba634d2ce80dd4fda0df4fedd363eaef20c2bbc63aa",
+   "sha256": "ca87a84ca90725c85847892320ec3322ce48fccb81401ecd6806f3f72d11768a",
    "words": 971,
    "concepts": 920,
    "short": false,
@@ -258,7 +258,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "NorthEuraLex master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:53.305Z"
+   "made": "2026-12-09T18:08:38.613Z"
   },
   {
    "id": "okinawan",
@@ -267,7 +267,7 @@
    "glottocode": "cent2126",
    "file": "okinawan.json",
    "bytes": 27049,
-   "sha256": "83c304f23afebef1e78dcd1e7563b56bf4062708e35021fe31918bcf0280faee",
+   "sha256": "a25db44c376e94063f615f6577be916d8fb026dcb9030988dafc21ce5f58bd17",
    "words": 190,
    "concepts": 189,
    "short": false,
@@ -276,7 +276,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "Lee & Hasegawa Japonic master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:53.787Z"
+   "made": "2026-12-09T18:08:39.342Z"
   },
   {
    "id": "amami",
@@ -285,7 +285,7 @@
    "glottocode": "nort2935",
    "file": "amami.json",
    "bytes": 26144,
-   "sha256": "beb219d94f2d45f5b97d0c782f70c2cd40ccacbb696372631691dc8c3e538429",
+   "sha256": "39c8023ac81d516f2eb8b13f9b67a9806f66f85893a96855820c6bbc6ed3cf79",
    "words": 192,
    "concepts": 191,
    "short": false,
@@ -294,7 +294,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "Lee & Hasegawa Japonic master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:53.792Z"
+   "made": "2026-12-09T18:08:39.350Z"
   },
   {
    "id": "miyako",
@@ -303,7 +303,7 @@
    "glottocode": "miya1259",
    "file": "miyako.json",
    "bytes": 26605,
-   "sha256": "9e41bc9eed016758e9c01b0d8b1f36c593ed091eba449420d6a7585304880ee8",
+   "sha256": "14bfa0045fbd30a5efa3753a721be65f74366b778e41c4b7310d74c887dcca19",
    "words": 193,
    "concepts": 192,
    "short": false,
@@ -312,7 +312,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "Lee & Hasegawa Japonic master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:53.797Z"
+   "made": "2026-12-09T18:08:39.360Z"
   },
   {
    "id": "yaeyama",
@@ -321,7 +321,7 @@
    "glottocode": "yaey1239",
    "file": "yaeyama.json",
    "bytes": 26680,
-   "sha256": "856091a78c814bdff49d750712418161a3d006feddfcb9dfacd23c4d94333585",
+   "sha256": "940e5fec429b4b0fc114b6ec582bbbf4219c1f8d0aac3cef2acc7a8d518cab7b",
    "words": 187,
    "concepts": 186,
    "short": false,
@@ -330,7 +330,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "Lee & Hasegawa Japonic master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:53.803Z"
+   "made": "2026-12-09T18:08:39.368Z"
   },
   {
    "id": "yonaguni",
@@ -339,7 +339,7 @@
    "glottocode": "yona1241",
    "file": "yonaguni.json",
    "bytes": 25654,
-   "sha256": "90a582390ba0c39beeb14cec6d4a061c383c9968d67c746f977b6d2d3b2050cd",
+   "sha256": "9b03b5770a74f223b31ff36128a86feed72e9f891e1700307ac648e6e95d8cc2",
    "words": 181,
    "concepts": 181,
    "short": false,
@@ -348,7 +348,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "Lee & Hasegawa Japonic master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:53.808Z"
+   "made": "2026-12-09T18:08:39.376Z"
   },
   {
    "id": "indonesian",
@@ -357,7 +357,7 @@
    "glottocode": "indo1316",
    "file": "indonesian.json",
    "bytes": 30422,
-   "sha256": "64dc11c9daac3f4dcc6eef7f761f8f908e107e75cc4fd94e40d8f8e4a402bb0c",
+   "sha256": "3488dd5d80968a2abf254d44ce7b9e0e79dda50b7ebb3e3d5174bd96761dc4a5",
    "words": 234,
    "concepts": 210,
    "short": false,
@@ -366,7 +366,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "Austronesian Basic Vocabulary Database (ABVD) master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:56.794Z"
+   "made": "2026-12-09T18:08:46.468Z"
   },
   {
    "id": "malagasy",
@@ -375,7 +375,7 @@
    "glottocode": "plat1254",
    "file": "malagasy.json",
    "bytes": 30708,
-   "sha256": "607fb6f018c9871544ca572956f056f281150e840b65c7dd167499d177d5dd13",
+   "sha256": "b31cf630c0b6de1115533fcb2398b0cd020b05eb634a06ef3a16c457d1e8d50c",
    "words": 237,
    "concepts": 210,
    "short": false,
@@ -384,7 +384,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "Austronesian Basic Vocabulary Database (ABVD) master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:56.909Z"
+   "made": "2026-12-09T18:08:46.672Z"
   },
   {
    "id": "hawaiian",
@@ -393,7 +393,7 @@
    "glottocode": "hawa1245",
    "file": "hawaiian.json",
    "bytes": 30624,
-   "sha256": "283ef2b372648a43d825c46735d458185f9992a845ec4abac52fc8c09cf4251f",
+   "sha256": "182af96b99e0c26a8acc024d4aaed54a3d45ad5a44258628ecd79a3d2cf55913",
    "words": 246,
    "concepts": 210,
    "short": false,
@@ -402,7 +402,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "Austronesian Basic Vocabulary Database (ABVD) master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:57.025Z"
+   "made": "2026-12-09T18:08:46.877Z"
   },
   {
    "id": "maori",
@@ -411,7 +411,7 @@
    "glottocode": "maor1246",
    "file": "maori.json",
    "bytes": 28198,
-   "sha256": "8bafd445ba6e277dd351bfcf692717c4a40b1edee63257c5b0cc10fd1141dce8",
+   "sha256": "76fa19acc50cf48f0a88d5320bea521d03a6b29accdfba1c8339ec11d6d2b664",
    "words": 230,
    "concepts": 210,
    "short": false,
@@ -420,7 +420,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "Austronesian Basic Vocabulary Database (ABVD) master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:57.140Z"
+   "made": "2026-12-09T18:08:47.080Z"
   },
   {
    "id": "amis",
@@ -429,7 +429,7 @@
    "glottocode": "amis1246",
    "file": "amis.json",
    "bytes": 41468,
-   "sha256": "3c2a9bf061b3213d2f7a15b52664b85e8f6dbe4f1519665ebec6a4f6c30c44cd",
+   "sha256": "9da4bc486ffac6623791308fc85f952419ed20e33e4aff4301bbdff148f387c5",
    "words": 338,
    "concepts": 207,
    "short": false,
@@ -438,7 +438,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "Austronesian Basic Vocabulary Database (ABVD) master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:57.257Z"
+   "made": "2026-12-09T18:08:47.276Z"
   },
   {
    "id": "kanuri",
@@ -447,7 +447,7 @@
    "glottocode": "cent2050",
    "file": "kanuri.json",
    "bytes": 276815,
-   "sha256": "196733a6611d2e6dfe8e2a647056162412c60719cab32ea59ce67b46523c5912",
+   "sha256": "d1fcaf2af0ca6aa16af2ee297c48737decf3e703d37bf37d045b75c4f44ea46e",
    "words": 1591,
    "concepts": 1349,
    "short": false,
@@ -456,7 +456,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "World Loanword Database (WOLD) master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:57.341Z"
+   "made": "2026-12-09T18:08:47.400Z"
   },
   {
    "id": "efik",
@@ -465,7 +465,7 @@
    "glottocode": "efik1245",
    "file": "efik.json",
    "bytes": 12275,
-   "sha256": "8e72bb3d38774b18d670395962d26bba8519dd58a153a1d7201f4411984be104",
+   "sha256": "a5732c50bef91826724518721e19ebeccc9366f4c48b5c2aae807f8dd2d19b6c",
    "words": 90,
    "concepts": 84,
    "short": true,
@@ -474,7 +474,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "ASJP Database master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:57.564Z"
+   "made": "2026-12-09T18:08:47.656Z"
   },
   {
    "id": "tiv",
@@ -483,7 +483,7 @@
    "glottocode": "tivv1240",
    "file": "tiv.json",
    "bytes": 11030,
-   "sha256": "364722f262c3f3b942c76682a24d0a9210a551ba16e013d3d20b98d13581211b",
+   "sha256": "968ee9554edc6feaeac4bc35d7f51eb0054e1dab92982df2411e3953a1a02d12",
    "words": 82,
    "concepts": 52,
    "short": true,
@@ -492,7 +492,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "ASJP Database master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:57.775Z"
+   "made": "2026-12-09T18:08:47.867Z"
   },
   {
    "id": "izon",
@@ -501,7 +501,7 @@
    "glottocode": "izon1238",
    "file": "izon.json",
    "bytes": 8162,
-   "sha256": "6d9b8d1fed303230d8cf18ebb76a1b5b11b23b726b9d1c6f466ef933bbc98146",
+   "sha256": "d0fc78451059e70f2892849fc3dfa232061c9e154f770a9ee997ad00eee673a9",
    "words": 54,
    "concepts": 52,
    "short": true,
@@ -510,7 +510,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "ASJP Database master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:58.001Z"
+   "made": "2026-12-09T18:08:48.077Z"
   },
   {
    "id": "fulfulde",
@@ -519,7 +519,7 @@
    "glottocode": "nige1253",
    "file": "fulfulde.json",
    "bytes": 14037,
-   "sha256": "df0d854b163a6d3b67357bd45e517bc5186531b49f2fdab8181dbc1368d39ba1",
+   "sha256": "5d8664fe67d9f4081e9b0d4cb150e1d1ee1283d90b6bc0e1ed771985cbd104f3",
    "words": 96,
    "concepts": 40,
    "short": true,
@@ -528,7 +528,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "ASJP Database master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:58.217Z"
+   "made": "2026-12-09T18:08:48.304Z"
   },
   {
    "id": "edo",
@@ -537,7 +537,7 @@
    "glottocode": "bini1246",
    "file": "edo.json",
    "bytes": 9258,
-   "sha256": "29d33e62c978eed28531cd4865967d68201eb76069b7ebf2bcdca955d5d887e4",
+   "sha256": "7787534527fca85b99056b66f986a6fe4c0b49ba3903eab9a27594ab611deec4",
    "words": 63,
    "concepts": 52,
    "short": true,
@@ -546,7 +546,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "ASJP Database master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:58.433Z"
+   "made": "2026-12-09T18:08:48.521Z"
   },
   {
    "id": "baka",
@@ -555,7 +555,7 @@
    "glottocode": "baka1272",
    "file": "baka.json",
    "bytes": 12285,
-   "sha256": "3af7563ea5c583727f02e37d46ee27087dfe4641e9da05d08255104712d34485",
+   "sha256": "6ec33784651efc39421ce0ac378d7a40de281809091b718037730fa5de63c86c",
    "words": 90,
    "concepts": 73,
    "short": true,
@@ -564,7 +564,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "ASJP Database master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:58.648Z"
+   "made": "2026-12-09T18:08:48.739Z"
   },
   {
    "id": "efe",
@@ -573,7 +573,7 @@
    "glottocode": "efee1239",
    "file": "efe.json",
    "bytes": 4788,
-   "sha256": "4f971a9db2840073e6f9f30e9928976dfb5ff8863980477b5a03cfa1335f4883",
+   "sha256": "ffa49ced1619bbd87f1a14d32565adfb442755e5f037d6e9e2d8535837d77b55",
    "words": 26,
    "concepts": 26,
    "short": true,
@@ -582,7 +582,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "ASJP Database master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:58.872Z"
+   "made": "2026-12-09T18:08:48.966Z"
   },
   {
    "id": "bila",
@@ -591,7 +591,7 @@
    "glottocode": "bila1255",
    "file": "bila.json",
    "bytes": 7006,
-   "sha256": "26d067e5aff0fb20002f506b57c8c069a4e8a7d06200440f5a56c59e7523bf44",
+   "sha256": "bb77cdd46fe9e1fc4e412ebef00d38da177352959d509121e2a5f15bde12a65e",
    "words": 45,
    "concepts": 29,
    "short": true,
@@ -600,7 +600,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "ASJP Database master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:59.083Z"
+   "made": "2026-12-09T18:08:49.182Z"
   },
   {
    "id": "gyele",
@@ -609,7 +609,7 @@
    "glottocode": "gyel1242",
    "file": "gyele.json",
    "bytes": 5772,
-   "sha256": "eeb7af6af1bf1378cba4a7ff22368962329e03e25fdba11c9bb199da2ae9f94a",
+   "sha256": "5fedc042f5e76021b20dca08c498288e7a37e54368ff5846e9553d3ad56d89fc",
    "words": 36,
    "concepts": 36,
    "short": true,
@@ -618,7 +618,7 @@
    ],
    "licence": "CC BY 4.0",
    "version": "ASJP Database master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:59.301Z"
+   "made": "2026-12-09T18:08:49.401Z"
   },
   {
    "id": "lese",
@@ -627,7 +627,7 @@
    "glottocode": "lese1243",
    "file": "lese.json",
    "bytes": 14614,
-   "sha256": "7f5f773220e3aa8bc16979cf2808ebf691c41dfc4b8c57adb43fa8afb0ff0d1b",
+   "sha256": "ee0e74b210d1492d3ff1957976a017a3a61d24345a73b8bde0b7d98eb935d05f",
    "words": 109,
    "concepts": 92,
    "short": true,
@@ -636,7 +636,496 @@
    ],
    "licence": "CC BY 4.0",
    "version": "ASJP Database master branch (2026-12-09)",
-   "made": "2026-12-09T17:41:59.512Z"
+   "made": "2026-12-09T18:08:49.617Z"
+  },
+  {
+   "id": "cherokee",
+   "name": "Cherokee",
+   "family": "Iroquoian",
+   "glottocode": "cher1273",
+   "file": "cherokee.json",
+   "bytes": 7410,
+   "sha256": "e7e61b92482fd23630ad4d745d59c3c36fedba473202dd2688c6c981f2c6c8f0",
+   "words": 43,
+   "concepts": 40,
+   "short": true,
+   "sources": [
+    "ASJP Database"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "ASJP Database master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:49.836Z"
+  },
+  {
+   "id": "seneca",
+   "name": "Seneca",
+   "family": "Iroquoian",
+   "glottocode": "sene1264",
+   "file": "seneca.json",
+   "bytes": 7882,
+   "sha256": "f4cb7eab2dc50681981ca2bf03f7c03404451eb58c40be2fedd67d6c44da5408",
+   "words": 51,
+   "concepts": 40,
+   "short": true,
+   "sources": [
+    "ASJP Database"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "ASJP Database master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:50.053Z"
+  },
+  {
+   "id": "choctaw",
+   "name": "Choctaw",
+   "family": "Muskogean",
+   "glottocode": "choc1276",
+   "file": "choctaw.json",
+   "bytes": 13834,
+   "sha256": "d5774295a60736c5e9c3ecea4bfd5dafe4bbdbf0a606985a96d4f78547f124e7",
+   "words": 97,
+   "concepts": 96,
+   "short": true,
+   "sources": [
+    "ASJP Database"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "ASJP Database master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:50.270Z"
+  },
+  {
+   "id": "ojibwe",
+   "name": "Ojibwe (Chippewa)",
+   "family": "Algic",
+   "glottocode": "chip1241",
+   "file": "ojibwe.json",
+   "bytes": 6101,
+   "sha256": "298a9716060f26546caa1bb2222f13931d73ddbd8032008d19a6b21491d5c000",
+   "words": 33,
+   "concepts": 33,
+   "short": true,
+   "sources": [
+    "ASJP Database"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "ASJP Database master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:50.487Z"
+  },
+  {
+   "id": "lakota",
+   "name": "Lakota",
+   "family": "Siouan",
+   "glottocode": "lako1247",
+   "file": "lakota.json",
+   "bytes": 13285,
+   "sha256": "6fbf83a66fd5ac4b6b233e0344c5ab23ff92bacce5cd10a8059af3deec5e1aab",
+   "words": 92,
+   "concepts": 83,
+   "short": true,
+   "sources": [
+    "ASJP Database"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "ASJP Database master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:50.706Z"
+  },
+  {
+   "id": "plainscree",
+   "name": "Plains Cree",
+   "family": "Algic",
+   "glottocode": "plai1258",
+   "file": "plainscree.json",
+   "bytes": 6964,
+   "sha256": "3e570195abb706731e4a44f82e28dae761a94c88ba6c4a8dff672a02b3f099d3",
+   "words": 39,
+   "concepts": 39,
+   "short": true,
+   "sources": [
+    "ASJP Database"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "ASJP Database master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:50.924Z"
+  },
+  {
+   "id": "comanche",
+   "name": "Comanche",
+   "family": "Uto-Aztecan",
+   "glottocode": "coma1245",
+   "file": "comanche.json",
+   "bytes": 33884,
+   "sha256": "6f48ff82b25f27df2c93b4c382bd9132291e5c9c38eb485b3dbd24f3981ce39f",
+   "words": 243,
+   "concepts": 131,
+   "short": false,
+   "sources": [
+    "Uto-Aztecan (Greenhill et al. 2022)",
+    "ASJP Database"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "Uto-Aztecan (Greenhill et al. 2022) master branch (2026-12-09); ASJP Database master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:52.536Z"
+  },
+  {
+   "id": "navajo",
+   "name": "Navajo",
+   "family": "Athabaskan-Eyak-Tlingit",
+   "glottocode": "nava1243",
+   "file": "navajo.json",
+   "bytes": 14144,
+   "sha256": "71b2ee3b743741e6ec355e3de60e68912a518cae47a0e9e5dd0ca88636709ed1",
+   "words": 99,
+   "concepts": 99,
+   "short": true,
+   "sources": [
+    "ASJP Database"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "ASJP Database master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:52.811Z"
+  },
+  {
+   "id": "hopi",
+   "name": "Hopi",
+   "family": "Uto-Aztecan",
+   "glottocode": "hopi1249",
+   "file": "hopi.json",
+   "bytes": 23157,
+   "sha256": "649f7e82d08ef42c6fc29b76f8d9ce558c40b3d8179f3bc38af91cae13682bc9",
+   "words": 170,
+   "concepts": 123,
+   "short": false,
+   "sources": [
+    "Uto-Aztecan (Greenhill et al. 2022)",
+    "ASJP Database"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "Uto-Aztecan (Greenhill et al. 2022) master branch (2026-12-09); ASJP Database master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:53.038Z"
+  },
+  {
+   "id": "yaqui",
+   "name": "Yaqui",
+   "family": "Uto-Aztecan",
+   "glottocode": "yaqu1251",
+   "file": "yaqui.json",
+   "bytes": 270455,
+   "sha256": "9f21b99792b67924ae3818c1ed02b7ba3adf7b8c50fee2b2d505e6995d384598",
+   "words": 1615,
+   "concepts": 1398,
+   "short": false,
+   "sources": [
+    "World Loanword Database (WOLD)"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "World Loanword Database (WOLD) master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:53.123Z"
+  },
+  {
+   "id": "inuktitut",
+   "name": "Inuktitut (Eastern Canadian)",
+   "family": "Eskimo-Aleut",
+   "glottocode": "east2534",
+   "file": "inuktitut.json",
+   "bytes": 7762,
+   "sha256": "9487a872102f0a707b026f9da2ad2ca3d54d8ebd84e86def6247274be755225b",
+   "words": 41,
+   "concepts": 36,
+   "short": true,
+   "sources": [
+    "ASJP Database"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "ASJP Database master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:53.345Z"
+  },
+  {
+   "id": "tlingit",
+   "name": "Tlingit",
+   "family": "Athabaskan-Eyak-Tlingit",
+   "glottocode": "tlin1245",
+   "file": "tlingit.json",
+   "bytes": 7702,
+   "sha256": "031175b0dd2d47f6ec023ef73e4d0dfe4fed7046c43632c37aa65e6c9433da8b",
+   "words": 47,
+   "concepts": 40,
+   "short": true,
+   "sources": [
+    "ASJP Database"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "ASJP Database master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:53.563Z"
+  },
+  {
+   "id": "ket",
+   "name": "Ket",
+   "family": "Yeniseian",
+   "glottocode": "kett1243",
+   "file": "ket.json",
+   "bytes": 13600,
+   "sha256": "71adbfbe7ca435ce034f474d034a8060dbbe5e88e4d2a719e24830b8c212f118",
+   "words": 101,
+   "concepts": 89,
+   "short": true,
+   "sources": [
+    "ASJP Database"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "ASJP Database master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:53.796Z"
+  },
+  {
+   "id": "yucatec",
+   "name": "Yucatec Maya",
+   "family": "Mayan",
+   "glottocode": "yuca1254",
+   "file": "yucatec.json",
+   "bytes": 16064,
+   "sha256": "510274bcccd7374b6a981d0c1f0235a09497fbc2909b7128ce7fa8ff6168a888",
+   "words": 110,
+   "concepts": 97,
+   "short": true,
+   "sources": [
+    "ASJP Database"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "ASJP Database master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:54.014Z"
+  },
+  {
+   "id": "kiche",
+   "name": "K'iche'",
+   "family": "Mayan",
+   "glottocode": "kich1262",
+   "file": "kiche.json",
+   "bytes": 17456,
+   "sha256": "ccebd10376a66d657d58ecf9de41dc8c54f6f6370795aa01dba9d484ab9e67b0",
+   "words": 109,
+   "concepts": 100,
+   "short": false,
+   "sources": [
+    "ASJP Database"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "ASJP Database master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:54.237Z"
+  },
+  {
+   "id": "chorti",
+   "name": "Ch'orti'",
+   "family": "Mayan",
+   "glottocode": "chor1273",
+   "file": "chorti.json",
+   "bytes": 14098,
+   "sha256": "4e5de6023ab931b9675a03a12b23414e56fe86e36a40cc8d83e281020a99c48b",
+   "words": 101,
+   "concepts": 100,
+   "short": false,
+   "sources": [
+    "ASJP Database"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "ASJP Database master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:54.460Z"
+  },
+  {
+   "id": "qeqchi",
+   "name": "Q'eqchi'",
+   "family": "Mayan",
+   "glottocode": "kekc1242",
+   "file": "qeqchi.json",
+   "bytes": 340839,
+   "sha256": "3eb0acd4110c5439817dd1671ef003cececff671b6f4f7a18776261c325c9306",
+   "words": 1995,
+   "concepts": 1374,
+   "short": false,
+   "sources": [
+    "World Loanword Database (WOLD)"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "World Loanword Database (WOLD) master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:54.548Z"
+  },
+  {
+   "id": "tzotzil",
+   "name": "Tzotzil (Zinacantán)",
+   "family": "Mayan",
+   "glottocode": "tzot1259",
+   "file": "tzotzil.json",
+   "bytes": 249918,
+   "sha256": "c92b0e1c21c906d82ef85574552778d934284c08eed25850c4645644a690d951",
+   "words": 1413,
+   "concepts": 1067,
+   "short": false,
+   "sources": [
+    "World Loanword Database (WOLD)"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "World Loanword Database (WOLD) master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:54.635Z"
+  },
+  {
+   "id": "otomi",
+   "name": "Otomi (Mezquital)",
+   "family": "Otomanguean",
+   "glottocode": "mezq1235",
+   "file": "otomi.json",
+   "bytes": 444937,
+   "sha256": "53b61d61bfd51b1ff1ca0f19d76e380dedb284556202e498416201a73cdd1774",
+   "words": 2558,
+   "concepts": 1414,
+   "short": false,
+   "sources": [
+    "World Loanword Database (WOLD)"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "World Loanword Database (WOLD) master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:54.723Z"
+  },
+  {
+   "id": "quechua",
+   "name": "Quechua (Cusco)",
+   "family": "Quechuan",
+   "glottocode": "cusc1236",
+   "file": "quechua.json",
+   "bytes": 7330,
+   "sha256": "7516f6789c74707f88c510d491c684a136ed2996cf1c8cc430ad8859078a05b2",
+   "words": 44,
+   "concepts": 37,
+   "short": true,
+   "sources": [
+    "ASJP Database"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "ASJP Database master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:54.944Z"
+  },
+  {
+   "id": "imbabura",
+   "name": "Quichua (Imbabura)",
+   "family": "Quechuan",
+   "glottocode": "imba1240",
+   "file": "imbabura.json",
+   "bytes": 236780,
+   "sha256": "522838aa6cb4463fc7f5f5a0efeebd589c026cffdb2b0901f5839431f98ae9ae",
+   "words": 1319,
+   "concepts": 1318,
+   "short": false,
+   "sources": [
+    "World Loanword Database (WOLD)"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "World Loanword Database (WOLD) master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:55.025Z"
+  },
+  {
+   "id": "aymara",
+   "name": "Aymara (Central)",
+   "family": "Aymaran",
+   "glottocode": "cent2142",
+   "file": "aymara.json",
+   "bytes": 8157,
+   "sha256": "ec05d2847e81ac337778371b04c6aa30c49f81cec0e9951edbcd14aa8bdffa3f",
+   "words": 47,
+   "concepts": 40,
+   "short": true,
+   "sources": [
+    "ASJP Database"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "ASJP Database master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:55.244Z"
+  },
+  {
+   "id": "mapudungun",
+   "name": "Mapudungun",
+   "family": "Araucanian",
+   "glottocode": "mapu1245",
+   "file": "mapudungun.json",
+   "bytes": 248052,
+   "sha256": "f0065cdbd4fd32982c1c760d7c80fd15395f66c2233c96bf2880119e8fe75def",
+   "words": 1412,
+   "concepts": 1193,
+   "short": false,
+   "sources": [
+    "World Loanword Database (WOLD)"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "World Loanword Database (WOLD) master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:55.326Z"
+  },
+  {
+   "id": "guarani",
+   "name": "Guaraní (Paraguayan)",
+   "family": "Tupian",
+   "glottocode": "para1311",
+   "file": "guarani.json",
+   "bytes": 83149,
+   "sha256": "9212b436310077e54f8fbb0b9be682432131c5d4e297754c012ecc9bbacb86a3",
+   "words": 626,
+   "concepts": 447,
+   "short": false,
+   "sources": [
+    "TuLeD (Tupían Lexical Database)",
+    "ASJP Database"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "TuLeD (Tupían Lexical Database) master branch (2026-12-09); ASJP Database master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:56.724Z"
+  },
+  {
+   "id": "kalina",
+   "name": "Kali'na (Carib)",
+   "family": "Cariban",
+   "glottocode": "gali1262",
+   "file": "kalina.json",
+   "bytes": 226655,
+   "sha256": "c06c84b8677fbf6dfb9fc3243b5bdb143a97ce8c923633b1239fd9e18b278010",
+   "words": 1373,
+   "concepts": 1269,
+   "short": false,
+   "sources": [
+    "World Loanword Database (WOLD)"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "World Loanword Database (WOLD) master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:56.808Z"
+  },
+  {
+   "id": "hup",
+   "name": "Hup",
+   "family": "Naduhup",
+   "glottocode": "hupd1244",
+   "file": "hup.json",
+   "bytes": 193060,
+   "sha256": "54ce9c4199ca6baf0e55e3be87cec8c30ae786ad33c055d312e8057fafa963b7",
+   "words": 1179,
+   "concepts": 1090,
+   "short": false,
+   "sources": [
+    "World Loanword Database (WOLD)"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "World Loanword Database (WOLD) master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:56.893Z"
+  },
+  {
+   "id": "wichi",
+   "name": "Wichí",
+   "family": "Mataguayan",
+   "glottocode": "wich1264",
+   "file": "wichi.json",
+   "bytes": 231570,
+   "sha256": "62470dde1afd7f3cd6e3b41e4b71f0e1c341cdfba5e3648102542c03a5179fa6",
+   "words": 1361,
+   "concepts": 1264,
+   "short": false,
+   "sources": [
+    "World Loanword Database (WOLD)"
+   ],
+   "licence": "CC BY 4.0",
+   "version": "World Loanword Database (WOLD) master branch (2026-12-09)",
+   "made": "2026-12-09T18:08:56.975Z"
   }
  ]
 }

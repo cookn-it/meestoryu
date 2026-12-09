@@ -16,7 +16,8 @@
   const END = 8.0;
   const STILL_MS = 2000;
 
-  // The word for "story" (key words) plus "water" and "mother" in the built-in languages (v21: + Tagalog salaysay, tubig, ina).
+  // The word for "story" (key words) plus "water" and "mother" in the built-in languages (v21: + Tagalog salaysay, tubig, ina;
+  // v22: + Classical Nahuatl zāzanilli, ātl, nāntli).
   // The arcs in scene 5 join words with the SAME MEANING - they do not claim the words are related.
   // v16: from the built-in languages' descriptions ("splash": key word, two more words, the key word's pixel offset so the
   // three Nigerian words do not sit on top of each other, and the arcs [to, order]) - MSU.langs.builtIn()
@@ -462,7 +463,9 @@
       };
 
       b.title.style.opacity = '0';
-      b.caption.textContent = '‘story’ in Japanese, Hebrew, Hausa, Yoruba and Igbo — arcs join words with the same meaning, not a claimed link';
+      // v22: the caption names the built-in languages (seven now) instead of a fixed five
+      const capNames = MSU.langs ? MSU.langs.builtIn().map(function (d) { return d.name; }) : ['Japanese', 'Hebrew', 'Hausa', 'Yoruba', 'Igbo'];
+      b.caption.textContent = '‘story’ in ' + (capNames.length > 1 ? capNames.slice(0, -1).join(', ') + ' and ' + capNames[capNames.length - 1] : capNames.join('')) + ' — arcs join words with the same meaning, not a claimed link';
       b.caption.style.opacity = '0';
       b.skip.style.display = opts.selftest ? 'none' : '';
       b.box.hidden = false;

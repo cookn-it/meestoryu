@@ -1,4 +1,4 @@
-// MeeStory U - langsview.js (v16; v17: lines + "Download all of Latin → Romance"): "Get languages" - the Sources page's Languages tab (+ the Words page / scope buttons).
+// MeeStory U - langsview.js (v16; v17: lines + "Download all of Latin → Romance"; v22: regions with sub-groups): "Get languages" - the Sources page's Languages tab (+ the Words page / scope buttons).
 //   Every language: built in, on this PC (a pack) or one you can download. Its family, words, word list, licence, size.
 //   Download / Remove / Update; Load a pack file for a PC without internet. Packs stay on this PC (desktop: the data
 //   folder\languages\; website: this browser) and work offline after.
@@ -160,21 +160,35 @@
   // (built in or packs) spoken in the country of that name (Nigeria: Yoruba, Igbo, Hausa)
   function groupNote(g) { const n = (MSU.langs.catalog() || {}).groupNotes; return n && typeof n[g] === 'string' ? n[g] : ''; }
   function groupKey(g) { return String(g || '').toLowerCase().replace(/[^a-z0-9]+/g, '_'); }
+  // v22: a group may have sub-groups - "Native North America › Plains" = region "Native North America", sub-group
+  // "Plains": one box per region ("Download all of <region>") with a button per sub-group under it
+  const SUB = ' › ';
+  function splitGroup(g) { g = String(g || ''); const i = g.indexOf(SUB); return i < 0 ? [g, ''] : [g.slice(0, i), g.slice(i + SUB.length)]; }
   function groupsOf(list) {
-    const by = new Map();
+    const by = new Map(); // region -> { list, subs: Map(sub -> list) }
     list.forEach(function (e) {
       const d = e.cat || e.d || {};
-      (Array.isArray(d.groups) ? d.groups : []).forEach(function (g) { if (!by.has(g)) by.set(g, []); });
-    });
-    by.forEach(function (arr, g) {
-      list.forEach(function (e) {
-        const d = e.cat || e.d || {};
-        const named = Array.isArray(d.groups) && d.groups.indexOf(g) >= 0;
-        const there = Array.isArray(e.d && e.d.countries) && e.d.countries.indexOf(groupKey(g)) >= 0;
-        if (named || there) arr.push(e);
+      (Array.isArray(d.groups) ? d.groups : []).forEach(function (g) {
+        const s = splitGroup(g);
+        if (!s[0]) return;
+        if (!by.has(s[0])) by.set(s[0], { list: [], subs: new Map() });
+        const G = by.get(s[0]);
+        if (G.list.indexOf(e) < 0) G.list.push(e);
+        if (s[1]) { if (!G.subs.has(s[1])) G.subs.set(s[1], []); const arr = G.subs.get(s[1]); if (arr.indexOf(e) < 0) arr.push(e); }
       });
     });
-    return Array.from(by.keys()).sort().map(function (g) { return { name: g, list: by.get(g) }; });
+    // + the languages (built in or packs) spoken in the country of that name (Nigeria: Yoruba, Igbo, Hausa)
+    by.forEach(function (G, g) {
+      list.forEach(function (e) {
+        const there = Array.isArray(e.d && e.d.countries) && e.d.countries.indexOf(groupKey(g)) >= 0;
+        if (there && G.list.indexOf(e) < 0) G.list.push(e);
+      });
+      G.list.sort(function (a, b) { return list.indexOf(a) - list.indexOf(b); }); // the list's own order (as before v22)
+    });
+    return Array.from(by.keys()).sort().map(function (g) {
+      const G = by.get(g);
+      return { name: g, list: G.list, subs: Array.from(G.subs.keys()).map(function (s) { return { name: s, full: g + SUB + s, list: G.subs.get(s) }; }) };
+    });
   }
   // the languages of one line (branch[1], e.g. "Latin → Romance") that you can download
   function lineOf(d) { return Array.isArray(d.branch) && d.branch.length > 1 ? d.branch[1] : ''; }
@@ -253,16 +267,30 @@
     // v19: groups across families (a description's "groups", e.g. "Nigeria" = Kanuri, Efik, Tiv, Izon, Fulfulde, Edo):
     // one button for all of a group's packs, + the built-in languages of that country
     groupsOf(list).forEach(function (G) {
-      const ids = G.list.filter(function (e) { return e.state === 'available' && (e.cat || e.site); }).map(function (e) { return e.id; });
+      const canGet = function (arr) { return arr.filter(function (e) { return e.state === 'available' && (e.cat || e.site); }).map(function (e) { return e.id; }); };
+      const ids = canGet(G.list);
       const have = G.list.filter(function (e) { return e.state !== 'available'; }).map(function (e) { return e.d.name; });
-      card.appendChild(el('div', { class: 'gl-lineall gl-group', 'data-group': G.name },
+      const box = el('div', { class: 'gl-lineall gl-group' + (G.subs.length ? ' gl-region' : ''), 'data-group': G.name },
         ids.length >= 2 ? el('button', { class: 'btn small', 'data-act': 'line', 'data-line': G.name, disabled: ids.some(function (id) { return V.busy[id]; }),
           title: ids.map(MSU.langs.name).join(', '), onclick: function () { getMany(ids).then(render); } }, 'Download all of ' + G.name + ' (' + ids.length + ')')
           : el('strong', null, G.name + ':'),
-        el('span', { class: 'muted', style: 'font-size:12px' }, ' ' + (ids.length ? 'to get: ' + ids.map(MSU.langs.name).join(', ') : 'all of its packs are on this PC') +
+        el('span', { class: 'muted', style: 'font-size:12px' }, ' ' + (ids.length ? (G.subs.length ? ids.length + ' to get' : 'to get: ' + ids.map(MSU.langs.name).join(', ')) : 'all of its packs are on this PC') +
           (have.length ? ' · here already: ' + have.join(', ') : '')),
         // v21: the catalog's "groupNotes" (Central African forest peoples: the name, whose languages, what is missing)
-        groupNote(G.name) ? el('div', { class: 'muted gl-groupnote', style: 'font-size:12px;margin-top:3px' }, groupNote(G.name)) : null));
+        groupNote(G.name) ? el('div', { class: 'muted gl-groupnote', style: 'font-size:12px;margin-top:3px' }, groupNote(G.name)) : null);
+      // v22: the sub-groups of a region (Native North America › Plains …): a button each + who is in it
+      G.subs.forEach(function (sg) {
+        const sIds = canGet(sg.list);
+        const sHave = sg.list.filter(function (e) { return e.state !== 'available'; }).map(function (e) { return e.d.name; });
+        const btn = sIds.length ? el('button', { class: 'btn small', 'data-act': 'subline', 'data-line': sg.full, disabled: sIds.some(function (id) { return V.busy[id]; }),
+          title: sIds.map(MSU.langs.name).join(', '), onclick: function () { getMany(sIds).then(render); } },
+          sIds.length >= 2 ? 'Download all of ' + sg.name + ' (' + sIds.length + ')' : 'Download ' + sg.name + ': ' + MSU.langs.name(sIds[0])) : el('strong', null, sg.name + ':');
+        box.appendChild(el('div', { class: 'gl-sub', 'data-sub': sg.full, style: 'margin:4px 0 0 18px' }, btn,
+          el('span', { class: 'muted', style: 'font-size:12px' }, ' ' + (sIds.length ? sIds.map(MSU.langs.name).join(', ') : 'all on this PC') +
+            (sHave.length ? ' · here already: ' + sHave.join(', ') : '')),
+          groupNote(sg.full) ? el('div', { class: 'muted gl-groupnote', style: 'font-size:12px;margin-top:2px' }, groupNote(sg.full)) : null));
+      });
+      card.appendChild(box);
     });
     famKeys.forEach(function (f) {
       const body = el('div', { class: 'gl-fambody' });
@@ -304,7 +332,7 @@
     getMany: getMany, // v17
     remove: drop,
     checkSite: checkSite,
-    test: { entries: entries, groupsOf: groupsOf, rowEl: function (id) { return V.box && MSU.$('.gl-row[data-lang="' + id + '"]', V.box); }, setIndex: function (x) { V.index = x; } },
+    test: { entries: entries, groupsOf: groupsOf, splitGroup: splitGroup, rowEl: function (id) { return V.box && MSU.$('.gl-row[data-lang="' + id + '"]', V.box); }, setIndex: function (x) { V.index = x; } },
   };
   MSU.on('langs', function (e) { if (e && e.font) return; if (V.box && V.box.isConnected && !Object.keys(V.busy).some(function (k) { return V.busy[k]; })) render(); });
 })();

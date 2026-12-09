@@ -52,7 +52,7 @@
       return scope.get();
     },
     reset: function () { return scope.set(defaults()); },
-    defaults: function () { return defaults(); }, // v21: a new PC's first scope (every built-in language, Tagalog too)
+    defaults: function () { return defaults(); }, // v21: a new PC's first scope (every built-in language, Tagalog too; v22: + Classical Nahuatl)
     isAll: function () { const s = scope.get(), d = defaults(); return JSON.stringify(s) === JSON.stringify(d); },
 
     regionOf: function (lat, lon) {

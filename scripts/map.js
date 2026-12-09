@@ -869,7 +869,50 @@
     nigeria: { id: 'nigeria', name: 'Nigeria', box: [2.5, 4.0, 14.8, 14.0], country: 'nigeria', group: 'Nigeria', genelang: 'west_africa' },
     // v21: the Central African forest peoples (Baka, Efe, Mbuti, Bagyeli + Lese) - the Congo basin forest, Cameroon to the Ituri
     forest: { id: 'forest', name: 'Central African forest peoples', box: [8.5, -4.5, 31.5, 6.5], country: '', group: 'Central African forest peoples', dna: true },
+    // v22: the Native American regions (rough boxes, our own; they do not overlap) - dna: 'haps' = how many ancient and
+    // present-day samples the ancient DNA list has inside the box and their main Y + mt haplogroups, counted when shown
+    north_america: { id: 'north_america', name: 'Native North America', box: [-168, 25, -52, 72], country: '', group: 'Native North America', dna: 'haps' },
+    mesoamerica: { id: 'mesoamerica', name: 'Mesoamerica', box: [-106, 12.5, -86, 23.5], country: '', group: 'Mesoamerica', dna: 'haps' },
+    south_america: { id: 'south_america', name: 'South America', box: [-82, -56, -34, 12.4], country: '', group: 'South America', dna: 'haps' },
   };
+  // v22: a group may be "Region › Sub-group" - it is in the region's area too
+  function inGroup(groups, g) { return Array.isArray(groups) && groups.some(function (x) { return x === g || String(x).indexOf(g + ' › ') === 0; }); }
+  // v22: the samples inside an area's box, ancient (a date before today) and present-day, with their Y and mt haplogroups
+  // by the first letter (Q-M3 -> Q, A2a -> A). Counted from this PC's list every time - nothing assumed. null = not downloaded.
+  function inBox(box, lat, lon) { return lat !== null && lon !== null && lat !== '' && lon !== '' && lon >= box[0] && lon <= box[2] && lat >= box[1] && lat <= box[3]; }
+  function areaSamples(id) {
+    const A = AREAS[id];
+    const set = MSU.data && MSU.data.get('aadr');
+    if (!A || !set) return null;
+    const c = {};
+    ['lat', 'lon', 'bp', 'y', 'mt', 'modern'].forEach(function (k) { c[k] = set.columns.indexOf(k); });
+    const empty = function () { return { n: 0, y: {}, ny: 0, mt: {}, nmt: 0 }; };
+    const out = { ancient: empty(), modern: empty(), noDate: 0 };
+    const top = function (h) { h = String(h || '').trim(); if (/^(n\/?a\b|\.\.|unknown)/i.test(h)) return ''; const m = /^[A-Z]/.exec(h); return m ? m[0] : ''; };
+    set.rows.forEach(function (r) {
+      const lat = r[c.lat], lon = r[c.lon];
+      if (!inBox(A.box, lat === null ? null : Number(lat), lon === null ? null : Number(lon))) return;
+      const bp = r[c.bp];
+      const T = r[c.modern] === true || bp === 0 ? out.modern : bp !== null && bp !== '' && bp > 0 ? out.ancient : null;
+      if (!T) { out.noDate++; return; }
+      T.n++;
+      const y = top(r[c.y]), mt = top(r[c.mt]);
+      if (y) { T.y[y] = (T.y[y] || 0) + 1; T.ny++; }
+      if (mt) { T.mt[mt] = (T.mt[mt] || 0) + 1; T.nmt++; }
+    });
+    return out;
+  }
+  function hapLine(h, n) {
+    const ks = Object.keys(h).sort(function (a, b) { return h[b] - h[a] || (a < b ? -1 : 1); });
+    return n ? ks.slice(0, 5).map(function (k) { return k + ' ' + Math.round(h[k] / n * 100) + '%'; }).join(', ') + (ks.length > 5 ? ' …' : '') + ' (' + fmtNum(n) + ' calls)' : 'none';
+  }
+  function areaDnaText(id) {
+    const x = areaSamples(id);
+    if (!x) return 'DNA: the ancient DNA samples are not downloaded on this PC.';
+    const part = function (T, what) { return fmtNum(T.n) + ' ' + what + (T.n ? ' - Y: ' + hapLine(T.y, T.ny) + '; mt: ' + hapLine(T.mt, T.nmt) : ''); };
+    return 'DNA in this box (counted from this PC\'s ancient DNA list, by first letter): ' + part(x.ancient, 'ancient samples') + '. ' + part(x.modern, 'present-day samples') +
+      '. Genes and languages are separate layers - a haplogroup is not a language.';
+  }
   // v21: present-day reference samples of forest peoples in the ancient DNA list (HGDP / SGDP: Mbuti, Biaka …), if any
   const FOREST_GROUPS = /^(mbuti|biaka|baka|bakola|bedzan|batwa|twa|aka|efe)(?![a-z])/i;
   function forestSamples() {
@@ -887,10 +930,10 @@
     const out = [], seen = new Set();
     const add = function (d, state) {
       if (!d || seen.has(d.id)) return;
-      const inIt = (A.country && Array.isArray(d.countries) && d.countries.indexOf(A.country) >= 0) || (Array.isArray(d.groups) && d.groups.indexOf(A.group) >= 0);
+      const inIt = (A.country && Array.isArray(d.countries) && d.countries.indexOf(A.country) >= 0) || inGroup(d.groups, A.group); // v22: + sub-groups
       if (!inIt) return;
       seen.add(d.id);
-      out.push({ id: d.id, name: d.name, family: d.family || '', state: state, short: state !== 'get' && MSU.langs.isShort(d.id) });
+      out.push({ id: d.id, name: d.name, family: d.family || '', state: state, short: state !== 'get' && MSU.langs.isShort(d.id), compare: !!d.compare });
     };
     MSU.langs.builtIn().forEach(function (d) { add(d, 'built'); });
     MSU.langs.list().forEach(function (d) { add(d, MSU.langs.isBuiltIn(d.id) ? 'built' : 'pack'); });
@@ -949,7 +992,7 @@
     list.forEach(function (l) {
       const on = l.state !== 'get' && sc.languages.indexOf(l.id) >= 0;
       ul.appendChild(el('li', { 'data-lang': l.id, 'data-state': l.state },
-        el('span', { class: 'ml-area-dot' + (on ? ' on' : '') }, on ? '◉' : '○'), ' ' + l.name,
+        el('span', { class: 'ml-area-dot' + (on ? ' on' : '') }, on ? '◉' : '○'), ' ' + l.name + (l.compare ? ' (to compare)' : ''),
         el('span', { class: 'muted' }, ' · ' + (l.state === 'built' ? 'built in' : l.state === 'pack' ? 'on this PC' + (l.short ? ' (short list)' : '') : 'to get') +
           (l.state !== 'get' && !on ? ' - not in the scope' : ''))));
     });
@@ -965,7 +1008,8 @@
     } }, 'Genes vs languages: West Africa'));
     box.appendChild(btns);
     // v21: the DNA side of the forest peoples - only what the ancient DNA list really has (checked here, not assumed)
-    if (A.dna) {
+    if (A.dna === 'haps') box.appendChild(el('div', { class: 'muted', id: 'map-area-dna', style: 'font-size:11.5px' }, areaDnaText(S.area))); // v22
+    else if (A.dna) {
       const fs = forestSamples();
       const keys = fs ? Object.keys(fs).sort() : [];
       box.appendChild(el('div', { class: 'muted', id: 'map-area-dna', style: 'font-size:11.5px' }, !fs ? 'DNA: the ancient DNA samples are not downloaded on this PC.'
@@ -1315,6 +1359,13 @@
       // v21: the Central African forest peoples (the same list box below)
       el('div', { class: 'ml-brow' }, el('span', null, 'Central African forest peoples'),
         el('button', { class: 'btn small', id: 'map-forest', title: 'Zoom to the Congo basin forest with the forest peoples\' languages: Baka, Efe, Bila (Mbuti), Gyele (Bagyeli) and Lese to compare', onclick: function () { showArea('forest'); } }, 'Show')),
+      // v22: the Native American regions - their languages (built in, packs, to get) + what the ancient DNA list has there
+      el('div', { class: 'ml-brow' }, el('span', null, 'Native North America'),
+        el('button', { class: 'btn small', id: 'map-north_america', title: 'Zoom to North America with its Native languages (Cherokee, Lakota, Navajo, Inuktitut …) and the DNA samples counted there', onclick: function () { showArea('north_america'); } }, 'Show')),
+      el('div', { class: 'ml-brow' }, el('span', null, 'Mesoamerica'),
+        el('button', { class: 'btn small', id: 'map-mesoamerica', title: 'Zoom to Mesoamerica with Classical Nahuatl (built in) and the Maya and Otomi packs, and the DNA samples counted there', onclick: function () { showArea('mesoamerica'); } }, 'Show')),
+      el('div', { class: 'ml-brow' }, el('span', null, 'South America'),
+        el('button', { class: 'btn small', id: 'map-south_america', title: 'Zoom to South America with Quechua, Aymara, Mapudungun, Guaraní and the Amazon packs, and the DNA samples counted there', onclick: function () { showArea('south_america'); } }, 'Show')),
       el('div', { class: 'ml-region', id: 'map-area-list', hidden: true })));
 
     const cbP = el('input', { type: 'checkbox', id: 'map-layer-pies', onchange: function () { setOpt('pies', cbP.checked); refilter(); } });
@@ -1869,6 +1920,8 @@
     showArea: showArea,
     closeArea: closeArea,
     forestSamples: forestSamples, // v21: { Mbuti: n, Biaka: n … } from the ancient DNA list (null = not downloaded)
+    areaSamples: areaSamples, // v22: { ancient: { n, y, ny, mt, nmt }, modern: {…}, noDate } inside an area's box (null = not downloaded)
+    areaDnaText: areaDnaText, // v22: the DNA line under a Native American area's list
     redraw: function () { scheduleDraw(); },
     // v12 (notebook + saved views): find / show a sample by its id; take the map's settings again (a saved view put them back)
     findSample: function (id) {

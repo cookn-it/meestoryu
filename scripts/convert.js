@@ -151,7 +151,7 @@
   // true when the text has letters outside the Latin / IPA ranges (Hebrew, kana, kanji ...; v18: + Korean Hangul)
   function hasNonLatinScript(s) { return /[Ͱ-ϿЀ-ӿ֐-׿؀-ۿ぀-ヿ㐀-鿿豈-﫿가-힯ᄀ-ᇿ㄰-㆏]/.test(s || ''); }
 
-  // parts: [{ id, langs: ['japanese', ...], primary, primaryFor, version, languagesCsv, parametersCsv, formsCsv }]
+  // parts: [{ id, langs: ['japanese', ...], primary, primaryFor, version, languagesCsv, parametersCsv, formsCsv, ipa (v22: 'segments' = the IPA is in Segments) }]
   // languages: MSU.sources.LANGUAGES
   // v17: a part may carry borrowingsCsv (WOLD's borrowings.csv): then the words get one more column, borrowed_from =
   // "French: colline" (the language the word was taken from + its word there; "?" when WOLD is not sure).
@@ -209,12 +209,15 @@
         const par = params[r.Parameter_ID] || {};
         const gloss = String(r.gloss_in_source || r.gloss || par.Name || '').replace(/^\*/, '').trim();
         const isAsjp = p.id === 'asjp';
+        // v22: a list whose Form is its own spelling but whose Segments are IPA (Uto-Aztecan: Classical Nahuatl c = ts,
+        // š = ʃ; TuLeD; the WOLD lists of the Americas) - the catalog / sources.js part says ipa: "segments"
+        const segIpa = p.ipa === 'segments' ? segmentsToIpa(r.Segments) : '';
         const script = r.original_script ? String(r.original_script).trim() : (hasNonLatinScript(value) ? value : '');
         const primary = p.primary || (p.primaryFor || []).indexOf(L.id) >= 0;
         const row = [
           L.id, L.glottocode, par.Concepticon_ID || '', par.Concepticon_Gloss || '', gloss,
           value || form,
-          isAsjp ? segmentsToIpa(r.Segments) : (form && !hasNonLatinScript(form) ? form : segmentsToIpa(r.Segments)),
+          isAsjp ? segmentsToIpa(r.Segments) : segIpa || (form && !hasNonLatinScript(form) ? form : segmentsToIpa(r.Segments)),
           isAsjp ? form : '',
           script,
           clean(r.Borrowed),
@@ -495,7 +498,7 @@
     (desc.from || []).forEach(function (f) { if (f && f.part) fromOf[f.part] = f; });
     const ws = words(parts.map(function (p) {
       const f = fromOf[p.id] || {};
-      return Object.assign({}, p, { langs: [desc.id], primary: !!p.primary, primaryFor: [], doculects: p.doculects || f.doculects || null });
+      return Object.assign({}, p, { langs: [desc.id], primary: !!p.primary, primaryFor: [], doculects: p.doculects || f.doculects || null, ipa: p.ipa || f.ipa || '' }); // v22: + ipa
     }), [{ id: desc.id, glottocode: desc.glottocode }], version);
     if (!ws.rows.length) throw new Error('no words for ' + desc.name + ' (Glottocode ' + desc.glottocode + ') in ' + parts.map(function (p) { return p.name; }).join(', '));
     // v18: Mandarin - a roman column (pinyin with tone marks). opts.roman(script) = a better reader (tools\make_packs.js uses

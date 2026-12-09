@@ -1,0 +1,163 @@
+{
+ "format": "meestory-language",
+ "formatVersion": 1,
+ "id": "nahuatl",
+ "name": "Classical Nahuatl",
+ "glottocode": "clas1250",
+ "iso": "nci",
+ "family": "Uto-Aztecan",
+ "familyAtom": "uto_aztecan",
+ "branch": [
+  "Southern Uto-Aztecan",
+  "Aztecan"
+ ],
+ "parent": "",
+ "countries": [
+  "mexico"
+ ],
+ "place": [
+  -99.13,
+  19.43
+ ],
+ "scripts": [
+  "latin"
+ ],
+ "rtl": false,
+ "htmlLang": "nci",
+ "font": "Noto Sans",
+ "transcription": "ipa",
+ "letters": [
+  "ā",
+  "ē",
+  "ī",
+  "ō",
+  "ʔ",
+  "Ā",
+  "Ē",
+  "Ī",
+  "Ō"
+ ],
+ "lettersNote": "Classical Nahuatl in the Spanish-based spelling of the 1500s: tl = tɬ, tz = ts, ch = tʃ, x = ʃ, hu / uh = w, cu / uc = kʷ, qu = k, c before e i (and z, ç) = s, h = the glottal stop (saltillo), ā ē ī ō = long vowels. The Uto-Aztecan word list writes it in linguists' letters (c = ts, č = tʃ, š = ʃ, aa = ā) - its sounds come from the list's IPA.",
+ "editor": {
+  "script": "ātl",
+  "scriptHint": "Nahuatl spelling (tl, tz, ch, x, hu, qu), macrons if you have them",
+  "translit": "atl"
+ },
+ "typing": {
+  "fromKana": false,
+  "scriptLetters": {},
+  "scriptStrip": "",
+  "replace": [
+   [
+    "ā",
+    "aː"
+   ],
+   [
+    "ē",
+    "eː"
+   ],
+   [
+    "ī",
+    "iː"
+   ],
+   [
+    "ō",
+    "oː"
+   ],
+   [
+    "tl",
+    "tɬ"
+   ],
+   [
+    "tz",
+    "ts"
+   ],
+   [
+    "ch",
+    "tʃ"
+   ],
+   [
+    "qu(?=[ei])",
+    "k"
+   ],
+   [
+    "qu",
+    "kʷ"
+   ],
+   [
+    "cu(?=[aeiou])",
+    "kʷ"
+   ],
+   [
+    "uc(?![aeiou])",
+    "kʷ"
+   ],
+   [
+    "hu(?=[aeiou])",
+    "w"
+   ],
+   [
+    "uh",
+    "w"
+   ],
+   [
+    "c(?=[ei])",
+    "s"
+   ],
+   [
+    "ç",
+    "s"
+   ],
+   [
+    "c",
+    "k"
+   ],
+   [
+    "z",
+    "s"
+   ],
+   [
+    "x",
+    "ʃ"
+   ],
+   [
+    "['’h]",
+    "ʔ"
+   ],
+   [
+    "y",
+    "j"
+   ]
+  ]
+ },
+ "soundClasses": {},
+ "words": {
+  "lists": [
+   "Uto-Aztecan",
+   "ASJP"
+  ],
+  "spellingFrom": []
+ },
+ "groups": [
+  "Mesoamerica"
+ ],
+ "people": "The Aztecs (Mexica) and the other Nahua peoples of central Mexico; written in Latin letters from the 1520s. Its descendants, the Nahuatl languages, are spoken today by about 1.7 million people",
+ "oldest": "The oldest written Native American language with a real word list: written in Latin letters from the 1520s (Molina's dictionary 1555/1571). Not \"the oldest language\" - no living language is older than another.",
+ "splash": {
+  "key": "zāzanilli",
+  "words": [
+   "ātl",
+   "nāntli"
+  ],
+  "offset": [
+   0,
+   -24
+  ],
+  "arcs": [
+   [
+    "yoruba",
+    5
+   ]
+  ]
+ }
+}

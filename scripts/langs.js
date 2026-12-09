@@ -1,7 +1,7 @@
 // MeeStory U - langs.js (v16): languages as data.
 //   Every language has a description (web\data\languages\<id>.json: name, Glottocode, ISO, family, scripts, right-to-left,
-//   font, transcription, letter buttons, typing rules, sound classes, word source). Six languages are built in - the five
-//   Phase 1 languages + Tagalog (v21) - their words ship in web\data\words.json; more come as packs ("Get languages", langsview.js).
+//   font, transcription, letter buttons, typing rules, sound classes, word source). Seven languages are built in - the five
+//   Phase 1 languages + Tagalog (v21) + Classical Nahuatl (v22) - their words ship in web\data\words.json; more come as packs ("Get languages", langsview.js).
 //   tools\vendor.js puts the descriptions + the catalog into scripts\generated\languages.js (window.MSU_LANGUAGE_FILES),
 //   so they are there at once (the splash and the scope need them before anything is read from disk).
 //
@@ -24,7 +24,7 @@
   const SOURCE_MODES = ['site', 'lexibank'];
 
   const S = {
-    builtIn: [],          // descriptions, in the catalog's builtIn order (Phase 1 order, then Tagalog)
+    builtIn: [],          // descriptions, in the catalog's builtIn order (Phase 1 order, then Tagalog, then Classical Nahuatl)
     packs: new Map(),     // id -> pack (words + description)
     record: { format: 'meestory-installed-languages', formatVersion: 1, packs: {} },
     errors: {},           // id -> why an installed pack could not be read
@@ -40,7 +40,7 @@
     S.builtIn = (MSU.sources.LANGUAGES || []).map(function (l) { return Object.assign({ family: '', typing: {}, letters: [] }, l); });
   }
   const BUILT_IN_IDS = S.builtIn.map(function (d) { return d.id; });
-  // v21: languages that became built in after v20 (they were packs before). A PC that has one as a pack: the pack is taken
+  // v21: languages that became built in after v20 (Tagalog was a pack before; v22: Classical Nahuatl never was one). A PC that has one as a pack: the pack is taken
   // over quietly at start-up (file + record removed - the built-in words are the same list, ABVD 277), and the language
   // joins your saved scope once (a new PC has every built-in language in its first scope anyway).
   const PHASE1_IDS = ['japanese', 'hebrew', 'yoruba', 'igbo', 'hausa'];

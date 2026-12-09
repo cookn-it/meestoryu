@@ -1004,5 +1004,9 @@ kbd { font: 600 12px/1.3 Consolas, "Cascadia Mono", monospace; background: var(-
 .ml-area-dot { display: inline-block; width: 1.1em; color: var(--muted); }
 .ml-area-dot.on { color: var(--accent); }
 .gl-group { margin: 2px 0 10px; }
+/* v22: a region's sub-groups (Native North America › Plains …) each on its own line under the region's button */
+.gl-group > .gl-groupnote, .gl-group > .gl-sub { flex-basis: 100%; }
+.gl-sub { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.gl-sub > .gl-groupnote { flex-basis: 100%; }
 #map-area-list:not([hidden]) { display: block; }
 #map-area-list .ml-brow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: space-between; margin: 2px 0; }
