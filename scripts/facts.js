@@ -1,5 +1,5 @@
 // MeeStory U - facts.js: the "auto-made facts" the app gives Prolog.
-// The five Phase 1 languages. From MeeStory U v02 their Glottocode, place and word counts come from the datasets
+// The languages (built in: the five Phase 1 languages + Tagalog, v21; + every pack). From MeeStory U v02 their Glottocode, place and word counts come from the datasets
 // (Glottolog + the word lists) - fromData() fills them in before Prolog starts.
 // family/2 keeps the short names (afroasiatic, niger_congo, japonic) that rules.pl uses; glottolog_family/2 is
 // Glottolog's own top family (Yoruba + Igbo: Atlantic-Congo - "Niger-Congo" is a wider, not proven grouping).

@@ -1,0 +1,86 @@
+{
+ "format": "meestory-language",
+ "formatVersion": 1,
+ "id": "tagalog",
+ "name": "Tagalog",
+ "glottocode": "taga1270",
+ "iso": "tgl",
+ "family": "Austronesian",
+ "familyAtom": "austronesian",
+ "branch": [
+  "Malayo-Polynesian",
+  "Philippine"
+ ],
+ "parent": "",
+ "countries": [
+  "philippines"
+ ],
+ "place": [
+  121.0,
+  14.6
+ ],
+ "scripts": [
+  "latin"
+ ],
+ "rtl": false,
+ "htmlLang": "tl",
+ "font": "Noto Sans",
+ "transcription": "ipa",
+ "letters": [],
+ "lettersNote": "ABVD writes Tagalog's glottal stop as q (or '). Typed: ng = ŋ, q and ' = ʔ, y = j; accents are only stress.",
+ "editor": {
+  "script": "matá",
+  "scriptHint": "Tagalog spelling",
+  "translit": "matá"
+ },
+ "typing": {
+  "fromKana": false,
+  "scriptLetters": {},
+  "scriptStrip": "",
+  "replace": [
+   [
+    "ng",
+    "ŋ"
+   ],
+   [
+    "q",
+    "ʔ"
+   ],
+   [
+    "['’-]",
+    "ʔ"
+   ],
+   [
+    "y",
+    "j"
+   ]
+  ]
+ },
+ "soundClasses": {},
+ "words": {
+  "lists": [
+   "ABVD",
+   "ASJP"
+  ],
+  "spellingFrom": [
+   "abvd"
+  ]
+ },
+ "splash": {
+  "key": "salaysay",
+  "words": [
+   "tubig",
+   "ina"
+  ],
+  "offset": [
+   0,
+   -24
+  ],
+  "arcs": [
+   [
+    "japanese",
+    4
+   ]
+  ]
+ }
+}

@@ -252,7 +252,7 @@
     const t0 = performance.now();
     const langs = MSU.sources.LANGUAGES.map(function (l) { return l.id; });
     const words = [], byKey = new Map(), concepts = [], byForm = new Map();
-    // v16: words.json (the five built-in languages) + the words of every language pack on this PC (same columns)
+    // v16: words.json (the built-in languages - six since v21) + the words of every language pack on this PC (same columns)
     const tables = [set].concat(MSU.langs ? MSU.langs.packs() : []);
     let k = 0;
     tables.forEach(function (tb) {

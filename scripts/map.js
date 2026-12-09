@@ -866,8 +866,20 @@
   // ---------------------------------------------------------------- v19: a country's languages (Nigeria's language map)
   // box = [west lon, south lat, east lon, north lat]; country = the id the language descriptions use in "countries"
   const AREAS = {
-    nigeria: { id: 'nigeria', name: 'Nigeria', box: [2.5, 4.0, 14.8, 14.0], country: 'nigeria', group: 'Nigeria' },
+    nigeria: { id: 'nigeria', name: 'Nigeria', box: [2.5, 4.0, 14.8, 14.0], country: 'nigeria', group: 'Nigeria', genelang: 'west_africa' },
+    // v21: the Central African forest peoples (Baka, Efe, Mbuti, Bagyeli + Lese) - the Congo basin forest, Cameroon to the Ituri
+    forest: { id: 'forest', name: 'Central African forest peoples', box: [8.5, -4.5, 31.5, 6.5], country: '', group: 'Central African forest peoples', dna: true },
   };
+  // v21: present-day reference samples of forest peoples in the ancient DNA list (HGDP / SGDP: Mbuti, Biaka …), if any
+  const FOREST_GROUPS = /^(mbuti|biaka|baka|bakola|bedzan|batwa|twa|aka|efe)(?![a-z])/i;
+  function forestSamples() {
+    const set = MSU.data && MSU.data.get('aadr');
+    if (!set) return null;
+    const ig = set.columns.indexOf('group');
+    const by = {};
+    set.rows.forEach(function (r) { const g = String(r[ig] || ''); const m = g.match(FOREST_GROUPS); if (m) { const k = m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase(); by[k] = (by[k] || 0) + 1; } });
+    return by;
+  }
   // the languages of an area: built in, packs on this PC, and the catalog's packs still to get (in that order)
   function areaLanguages(id) {
     const A = AREAS[id];
@@ -875,7 +887,7 @@
     const out = [], seen = new Set();
     const add = function (d, state) {
       if (!d || seen.has(d.id)) return;
-      const inIt = (Array.isArray(d.countries) && d.countries.indexOf(A.country) >= 0) || (Array.isArray(d.groups) && d.groups.indexOf(A.group) >= 0);
+      const inIt = (A.country && Array.isArray(d.countries) && d.countries.indexOf(A.country) >= 0) || (Array.isArray(d.groups) && d.groups.indexOf(A.group) >= 0);
       if (!inIt) return;
       seen.add(d.id);
       out.push({ id: d.id, name: d.name, family: d.family || '', state: state, short: state !== 'get' && MSU.langs.isShort(d.id) });
@@ -944,14 +956,22 @@
     box.appendChild(ul);
     const btns = el('div', { class: 'ml-brow' });
     if (toGet.length) btns.appendChild(el('button', { class: 'btn small', id: 'map-area-get', onclick: function () { if (MSU.langsview) MSU.langsview.open(); } }, 'Get languages… (' + toGet.length + ' to get)'));
-    btns.appendChild(el('button', { class: 'btn small', id: 'map-area-genelang', title: 'Charts → Genes vs languages with Area: West Africa (Nigeria in two areas)', onclick: function () {
+    if (A.genelang) btns.appendChild(el('button', { class: 'btn small', id: 'map-area-genelang', title: 'Charts → Genes vs languages with Area: West Africa (Nigeria in two areas)', onclick: function () {
       MSU.shell.open('charts');
       if (!MSU.charts) return;
       MSU.charts.choose('genelang');
-      MSU.charts.setOption('area', 'west_africa', 'genelang');
+      MSU.charts.setOption('area', A.genelang, 'genelang');
       MSU.charts.refresh();
     } }, 'Genes vs languages: West Africa'));
     box.appendChild(btns);
+    // v21: the DNA side of the forest peoples - only what the ancient DNA list really has (checked here, not assumed)
+    if (A.dna) {
+      const fs = forestSamples();
+      const keys = fs ? Object.keys(fs).sort() : [];
+      box.appendChild(el('div', { class: 'muted', id: 'map-area-dna', style: 'font-size:11.5px' }, !fs ? 'DNA: the ancient DNA samples are not downloaded on this PC.'
+        : keys.length ? 'DNA: present-day reference samples in the ancient DNA list - ' + keys.map(function (k) { return k + ' ' + fs[k]; }).join(', ') + ' (Layers → Samples; click a dot for its record). Genes and languages are separate layers.'
+          : 'DNA: no samples named for these peoples in this copy of the ancient DNA list.'));
+    }
     box.appendChild(el('div', { class: 'muted', style: 'font-size:11.5px' }, '◉ = a ringed dot on the map. The small dots are all of Glottolog\'s languages there, coloured by family.'));
   }
 
@@ -1132,7 +1152,7 @@
       kvRow(tbl, 'Area', dash(o.macroarea));
       kvRow(tbl, 'Countries', dash(o.countries));
       kvRow(tbl, 'Lat / lon', dash(o.lat) + ', ' + dash(o.lon));
-      kvRow(tbl, 'Words', p1 ? fmtNum(words) + ' in MeeStory U\'s word lists' : 'none yet (Phase 1 has Japanese, Hebrew, Yoruba, Igbo, Hausa)');
+      kvRow(tbl, 'Words', p1 ? fmtNum(words) + ' in MeeStory U\'s word lists' : 'none yet (built in: ' + (MSU.langs ? MSU.langs.builtIn().map(function (d) { return d.name; }).join(', ') : 'Japanese, Hebrew, Yoruba, Igbo, Hausa, Tagalog') + '; more with Get languages)');
       box.appendChild(tbl);
       box.appendChild(el('p', { class: 'muted mr-note' }, 'The dot is where the language is spoken today (Glottolog). It does not move with the time slider.'));
     }
@@ -1292,6 +1312,9 @@
     body.appendChild(el('div', { class: 'ml-layer' },
       el('div', { class: 'ml-brow' }, el('span', null, 'Nigeria\'s languages'),
         el('button', { class: 'btn small', id: 'map-nigeria', title: 'Zoom to Nigeria with its languages: Yoruba, Igbo, Hausa (built in) and the packs Kanuri, Efik, Tiv, Izon, Fulfulde, Edo', onclick: function () { showArea('nigeria'); } }, 'Show')),
+      // v21: the Central African forest peoples (the same list box below)
+      el('div', { class: 'ml-brow' }, el('span', null, 'Central African forest peoples'),
+        el('button', { class: 'btn small', id: 'map-forest', title: 'Zoom to the Congo basin forest with the forest peoples\' languages: Baka, Efe, Bila (Mbuti), Gyele (Bagyeli) and Lese to compare', onclick: function () { showArea('forest'); } }, 'Show')),
       el('div', { class: 'ml-region', id: 'map-area-list', hidden: true })));
 
     const cbP = el('input', { type: 'checkbox', id: 'map-layer-pies', onchange: function () { setOpt('pies', cbP.checked); refilter(); } });
@@ -1845,6 +1868,7 @@
     areaLanguages: areaLanguages,
     showArea: showArea,
     closeArea: closeArea,
+    forestSamples: forestSamples, // v21: { Mbuti: n, Biaka: n … } from the ancient DNA list (null = not downloaded)
     redraw: function () { scheduleDraw(); },
     // v12 (notebook + saved views): find / show a sample by its id; take the map's settings again (a saved view put them back)
     findSample: function (id) {

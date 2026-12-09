@@ -1,13 +1,14 @@
 {
  "format": "meestory-language-catalog",
  "formatVersion": 1,
- "note": "MeeStory U v19. builtIn = the five Phase 1 languages (their words ship in web\\data\\words.json). languages = the ones you can download (packs). tools\\make_packs.js makes the packs from this list. branch = the line below the family (the Language tree chart); parent = the MeeStory U language it comes from (Latin -> Romance). A from entry with borrowings: true also reads the list's borrowings.csv (WOLD: borrowed from which language). v18: a from entry may list doculects (the word list's own Language_IDs to take, when its Glottocodes are dialects or it has several lists of one language); romanize = \"pinyin\" (Mandarin: a roman column made with the pack) or \"rr\" (Korean: Revised Romanization made from the Hangul in the app); fontFile.subsets = a CJK font that comes in pieces (only the pieces the pack's characters need go in). v19: groups = the button lists a language joins in Get languages besides its family (\"Nigeria\": \"Download all of Nigeria\"); the six v19 Nigerian packs (Kanuri = WOLD with its loanword labels; Efik, Tiv, Izon, Fulfulde, Edo = ASJP's 40-word lists, short lists).",
+ "note": "MeeStory U v21. builtIn = the six built-in languages (the five Phase 1 languages + Tagalog, v21) (their words ship in web\\data\\words.json). languages = the ones you can download (packs). tools\\make_packs.js makes the packs from this list. branch = the line below the family (the Language tree chart); parent = the MeeStory U language it comes from (Latin -> Romance). A from entry with borrowings: true also reads the list's borrowings.csv (WOLD: borrowed from which language). v18: a from entry may list doculects (the word list's own Language_IDs to take, when its Glottocodes are dialects or it has several lists of one language); romanize = \"pinyin\" (Mandarin: a roman column made with the pack) or \"rr\" (Korean: Revised Romanization made from the Hangul in the app); fontFile.subsets = a CJK font that comes in pieces (only the pieces the pack's characters need go in). v19: groups = the button lists a language joins in Get languages besides its family (\"Nigeria\": \"Download all of Nigeria\"); the six v19 Nigerian packs (Kanuri = WOLD with its loanword labels; Efik, Tiv, Izon, Fulfulde, Edo = ASJP's 40-word lists, short lists). v21: Tagalog moved to builtIn (web\\data\\languages\\tagalog.json; its ABVD + ASJP words ship in words.json). The group \"Central African forest peoples\": Baka, Efe, Bila (Mbuti), Gyele (Bagyeli) + Lese to compare (compare: true) - ASJP short lists; people = who speaks it (Get languages, Help); groupNotes = one line shown under a group in Get languages.",
  "builtIn": [
   "japanese",
   "hebrew",
   "yoruba",
   "igbo",
-  "hausa"
+  "hausa",
+  "tagalog"
  ],
  "parts": {
   "northeuralex": {
@@ -2403,84 +2404,6 @@
    "formatVersion": 1,
    "branch": [
     "Malayo-Polynesian",
-    "Philippine"
-   ],
-   "parent": "",
-   "rtl": false,
-   "font": "Noto Sans",
-   "transcription": "ipa",
-   "letters": [],
-   "lettersNote": "ABVD writes Tagalog's glottal stop as q (or '). Typed: ng = ŋ, q and ' = ʔ, y = j; accents are only stress.",
-   "soundClasses": {},
-   "id": "tagalog",
-   "name": "Tagalog",
-   "glottocode": "taga1270",
-   "iso": "tgl",
-   "family": "Austronesian",
-   "familyAtom": "austronesian",
-   "countries": [
-    "philippines"
-   ],
-   "place": [
-    121.0,
-    14.6
-   ],
-   "scripts": [
-    "latin"
-   ],
-   "htmlLang": "tl",
-   "editor": {
-    "script": "matá",
-    "scriptHint": "Tagalog spelling",
-    "translit": "matá"
-   },
-   "typing": {
-    "fromKana": false,
-    "scriptLetters": {},
-    "scriptStrip": "",
-    "replace": [
-     [
-      "ng",
-      "ŋ"
-     ],
-     [
-      "q",
-      "ʔ"
-     ],
-     [
-      "['’-]",
-      "ʔ"
-     ],
-     [
-      "y",
-      "j"
-     ]
-    ]
-   },
-   "words": {
-    "lists": [
-     "ABVD"
-    ],
-    "spellingFrom": [
-     "abvd"
-    ]
-   },
-   "from": [
-    {
-     "part": "abvd",
-     "primary": true,
-     "doculects": [
-      "277"
-     ]
-    }
-   ],
-   "approxWords": 240
-  },
-  {
-   "format": "meestory-language",
-   "formatVersion": 1,
-   "branch": [
-    "Malayo-Polynesian",
     "Malayic"
    ],
    "parent": "",
@@ -3554,6 +3477,457 @@
      "primary": true
     }
    ]
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "baka",
+   "name": "Baka",
+   "glottocode": "baka1272",
+   "iso": "bkc",
+   "family": "Atlantic-Congo",
+   "familyAtom": "niger_congo",
+   "branch": [
+    "Ubangian",
+    "Mundu-Baka"
+   ],
+   "parent": "",
+   "countries": [
+    "cameroon",
+    "gabon",
+    "congo"
+   ],
+   "place": [
+    15.2,
+    2.05
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "rtl": false,
+   "htmlLang": "bkc",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "ɛ",
+    "Ɛ",
+    "ɔ",
+    "Ɔ",
+    "ŋ",
+    "ɓ",
+    "ɗ",
+    "́",
+    "̀",
+    "̂",
+    "̄"
+   ],
+   "lettersNote": "Baka spelling: ɛ ɔ open e / o, ŋ = ng, ɓ ɗ the implosives, kp gb, ny = ɲ, ' = a glottal stop; tone marks if you have them. ASJP's own spelling is in the list (5 = ɲ, N = ŋ, 7 = ʔ, E = ɛ).",
+   "editor": {
+    "script": "ŋgɔ",
+    "scriptHint": "Baka spelling, with ɛ ɔ ŋ if you have them",
+    "translit": "ngo"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ny",
+      "ɲ"
+     ],
+     [
+      "ng",
+      "ŋg"
+     ],
+     [
+      "['’]",
+      "ʔ"
+     ],
+     [
+      "y",
+      "j"
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "ASJP"
+    ],
+    "spellingFrom": []
+   },
+   "groups": [
+    "Central African forest peoples"
+   ],
+   "people": "The Baka people (Cameroon, Gabon, Congo)",
+   "approxWords": 40,
+   "from": [
+    {
+     "part": "asjp",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "efe",
+   "name": "Efe",
+   "glottocode": "efee1239",
+   "iso": "efe",
+   "family": "Central Sudanic",
+   "familyAtom": "central_sudanic",
+   "branch": [
+    "Mangbutu-Efe",
+    "Lese-Efe"
+   ],
+   "parent": "",
+   "countries": [
+    "dr_congo"
+   ],
+   "place": [
+    29.29,
+    1.88
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "rtl": false,
+   "htmlLang": "efe",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "ɛ",
+    "ɔ",
+    "ɨ",
+    "ʉ",
+    "ŋ",
+    "ʔ",
+    "́",
+    "̀",
+    "̂",
+    "̄"
+   ],
+   "lettersNote": "Efe is little written: plain Latin letters, ɛ ɔ open e / o, ɨ ʉ, ny = ɲ, ' = a glottal stop; tone marks if you have them. ASJP's own spelling is in the list.",
+   "editor": {
+    "script": "okpi",
+    "scriptHint": "Efe in plain Latin letters",
+    "translit": "okpi"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ny",
+      "ɲ"
+     ],
+     [
+      "ch",
+      "tʃ"
+     ],
+     [
+      "sh",
+      "ʃ"
+     ],
+     [
+      "['’]",
+      "ʔ"
+     ],
+     [
+      "y",
+      "j"
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "ASJP"
+    ],
+    "spellingFrom": []
+   },
+   "groups": [
+    "Central African forest peoples"
+   ],
+   "people": "The Efe people of the Ituri forest (DR Congo) - one of the groups often called Mbuti",
+   "approxWords": 40,
+   "from": [
+    {
+     "part": "asjp",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "bila",
+   "name": "Bila (Mbuti)",
+   "glottocode": "bila1255",
+   "iso": "bip",
+   "family": "Atlantic-Congo",
+   "familyAtom": "niger_congo",
+   "branch": [
+    "Benue-Congo",
+    "Bantu"
+   ],
+   "parent": "",
+   "countries": [
+    "dr_congo"
+   ],
+   "place": [
+    28.75,
+    1.0
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "rtl": false,
+   "htmlLang": "bip",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "ɛ",
+    "ɔ",
+    "ŋ",
+    "́",
+    "̀",
+    "̂",
+    "̄"
+   ],
+   "lettersNote": "Bila (spoken by Mbuti of the Ituri forest): Bantu spelling - ny = ɲ, ng' = ŋ, ch = tʃ, sh = ʃ, ɛ ɔ open e / o; tone marks if you have them.",
+   "editor": {
+    "script": "so",
+    "scriptHint": "Bila spelling",
+    "translit": "so"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ng['’]",
+      "ŋ"
+     ],
+     [
+      "ny",
+      "ɲ"
+     ],
+     [
+      "ch",
+      "tʃ"
+     ],
+     [
+      "sh",
+      "ʃ"
+     ],
+     [
+      "y",
+      "j"
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "ASJP"
+    ],
+    "spellingFrom": []
+   },
+   "groups": [
+    "Central African forest peoples"
+   ],
+   "people": "Mbuti groups of the Ituri forest (DR Congo) who speak Bila, the language of their Bila farming neighbours",
+   "approxWords": 40,
+   "from": [
+    {
+     "part": "asjp",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "gyele",
+   "name": "Gyele (Bagyeli)",
+   "glottocode": "gyel1242",
+   "iso": "gyi",
+   "family": "Atlantic-Congo",
+   "familyAtom": "niger_congo",
+   "branch": [
+    "Benue-Congo",
+    "Bantu"
+   ],
+   "parent": "",
+   "countries": [
+    "cameroon",
+    "equatorial_guinea"
+   ],
+   "place": [
+    10.25,
+    2.47
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "rtl": false,
+   "htmlLang": "gyi",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "ɛ",
+    "ɔ",
+    "ə",
+    "ŋ",
+    "́",
+    "̀",
+    "̂",
+    "̄"
+   ],
+   "lettersNote": "Gyele (the Bagyeli's language): Bantu spelling - ny = ɲ, ɛ ɔ ə, ŋ, ' = a glottal stop; tone marks if you have them.",
+   "editor": {
+    "script": "ise",
+    "scriptHint": "Gyele spelling",
+    "translit": "ise"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ny",
+      "ɲ"
+     ],
+     [
+      "['’]",
+      "ʔ"
+     ],
+     [
+      "y",
+      "j"
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "ASJP"
+    ],
+    "spellingFrom": []
+   },
+   "groups": [
+    "Central African forest peoples"
+   ],
+   "people": "The Bagyeli (Bakola) people of southern Cameroon",
+   "approxWords": 40,
+   "from": [
+    {
+     "part": "asjp",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "lese",
+   "name": "Lese",
+   "glottocode": "lese1243",
+   "iso": "les",
+   "family": "Central Sudanic",
+   "familyAtom": "central_sudanic",
+   "branch": [
+    "Mangbutu-Efe",
+    "Lese-Efe"
+   ],
+   "parent": "",
+   "countries": [
+    "dr_congo"
+   ],
+   "place": [
+    29.0,
+    2.0
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "rtl": false,
+   "htmlLang": "les",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "ɛ",
+    "ɔ",
+    "ɨ",
+    "ʉ",
+    "ŋ",
+    "ʔ",
+    "́",
+    "̀",
+    "̂",
+    "̄"
+   ],
+   "lettersNote": "Lese (the Efe's farming neighbours - not a forest people, here to compare): plain Latin letters, ɛ ɔ, ɨ ʉ, ny = ɲ, ' = a glottal stop.",
+   "editor": {
+    "script": "uwɛ",
+    "scriptHint": "Lese in plain Latin letters",
+    "translit": "uwe"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ny",
+      "ɲ"
+     ],
+     [
+      "ch",
+      "tʃ"
+     ],
+     [
+      "sh",
+      "ʃ"
+     ],
+     [
+      "['’]",
+      "ʔ"
+     ],
+     [
+      "y",
+      "j"
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "ASJP"
+    ],
+    "spellingFrom": []
+   },
+   "groups": [
+    "Central African forest peoples"
+   ],
+   "people": "The Lese, farmers of the Ituri forest - the Efe's neighbours (for comparison)",
+   "approxWords": 40,
+   "from": [
+    {
+     "part": "asjp",
+     "primary": true
+    }
+   ],
+   "compare": true
   }
- ]
+ ],
+ "groupNotes": {
+  "Central African forest peoples": "Often called \"Pygmies\" - an outsiders' word many of them dislike, so MeeStory U uses each people's own name. Each people speaks a language of its farming neighbours' family (Baka: Ubangian; Efe: Central Sudanic, like the Lese; Mbuti groups: Bila, Bantu; Bagyeli: Gyele, Bantu). Lese is here to compare. All are ASJP short lists (about 40 words). BaAka (Aka) is missing: there is no CC BY word list for it in Lexibank."
+ }
 }

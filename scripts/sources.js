@@ -16,11 +16,12 @@
   // 2 = MeeStory U v14 (the events list)
   // 3 = MeeStory U v16 (languages as data: the word data is per language - words.json keeps the five built-in ones,
   //     more come as language packs, see web\data\languages\ + langs.js)
-  const SOURCES_VERSION = 3;
+  // 4 = MeeStory U v21 (Tagalog built in: words.json gets its ABVD list + its ASJP list)
+  const SOURCES_VERSION = 4;
   const DATA_FORMAT = 'meestory-data';
   const DATA_FORMAT_VERSION = 1;
 
-  // The five Phase 1 languages. id = MeeStory U's own short name (also the Prolog atom).
+  // The built-in languages: the five Phase 1 languages + Tagalog (v21). id = MeeStory U's own short name (also the Prolog atom).
   // v16: in the app, langs.js turns LANGUAGES / language(id) into the live list (built-in + language packs) and the full
   // descriptions live in web\data\languages\<id>.json. This short list is what tools\fetch_sources.js uses for words.json.
   const LANGUAGES = [
@@ -29,6 +30,7 @@
     { id: 'yoruba', name: 'Yoruba', glottocode: 'yoru1245', iso: 'yor' },
     { id: 'igbo', name: 'Igbo', glottocode: 'nucl1417', iso: 'ibo' },
     { id: 'hausa', name: 'Hausa', glottocode: 'haus1257', iso: 'hau' },
+    { id: 'tagalog', name: 'Tagalog', glottocode: 'taga1270', iso: 'tgl' }, // v21: built in (was a v18 pack)
   ];
 
   const CC_BY = { licence: 'CC BY 4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0/' };
@@ -44,18 +46,21 @@
     },
     {
       id: 'words', name: 'Word lists', kind: 'table', file: 'words.json', shipped: true,
-      what: 'Words for Japanese, Hebrew, Yoruba, Igbo and Hausa, each with its concept (Concepticon), form, sounds and source.',
-      // Best list per language first (primary = true); ASJP's 40-word list is kept for all five as the common baseline.
+      what: 'Words for Japanese, Hebrew, Yoruba, Igbo, Hausa and Tagalog, each with its concept (Concepticon), form, sounds and source.',
+      // Best list per language first (primary = true); ASJP's 40-word list is kept for all six as the common baseline.
       parts: [
         { id: 'northeuralex', name: 'NorthEuraLex', repo: 'lexibank/northeuralex', langs: ['japanese', 'hebrew'], primary: true,
           citation: 'Dellert, J., Daneyko, T., Münch, A. et al (2020). NorthEuraLex (Version 0.9). Language Resources and Evaluation. https://doi.org/10.1007/s10579-019-09480-6' },
         { id: 'wold', name: 'World Loanword Database (WOLD)', repo: 'lexibank/wold', langs: ['hausa'], primary: true,
           citation: 'Haspelmath, Martin & Tadmor, Uri (eds.) 2009. World Loanword Database. Leipzig: Max Planck Institute for Evolutionary Anthropology. https://wold.clld.org' },
-        { id: 'asjp', name: 'ASJP Database', repo: 'lexibank/asjp', langs: ['japanese', 'hebrew', 'yoruba', 'igbo', 'hausa'], primary: false, primaryFor: ['yoruba', 'igbo'],
+        // v21: Tagalog from ABVD (its list 277 - the same list as the v18 Tagalog pack; spelling, not IPA: tagalog.json spellingFrom)
+        { id: 'abvd', name: 'Austronesian Basic Vocabulary Database (ABVD)', repo: 'lexibank/abvd', langs: ['tagalog'], primary: true, doculects: ['277'],
+          citation: 'Greenhill, S.J., Blust, R. & Gray, R.D. (2008). The Austronesian Basic Vocabulary Database: From Bioinformatics to Lexomics. Evolutionary Bioinformatics 4: 271-283.' },
+        { id: 'asjp', name: 'ASJP Database', repo: 'lexibank/asjp', langs: ['japanese', 'hebrew', 'yoruba', 'igbo', 'hausa', 'tagalog'], primary: false, primaryFor: ['yoruba', 'igbo'],
           citation: 'Wichmann, Søren, Eric W. Holman, Cecil H. Brown, Matthew S. Dryer, and Qibin Ran (eds.). The ASJP Database. https://asjp.clld.org' },
       ],
       homepage: 'https://lexibank.clld.org', licence: CC_BY.licence + ' (each list)', licenceUrl: CC_BY.licenceUrl,
-      citation: 'NorthEuraLex (Dellert et al. 2020), WOLD (Haspelmath & Tadmor 2009), ASJP (Wichmann et al.), via the Lexibank CLDF releases.',
+      citation: 'NorthEuraLex (Dellert et al. 2020), WOLD (Haspelmath & Tadmor 2009), ABVD (Greenhill, Blust & Gray 2008), ASJP (Wichmann et al.), via the Lexibank CLDF releases.',
       expect: { min: 1500, max: 20000 },
     },
     {

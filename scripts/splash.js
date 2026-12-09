@@ -16,7 +16,7 @@
   const END = 8.0;
   const STILL_MS = 2000;
 
-  // The word for "story" (key words) plus "water" and "mother" in the five Phase 1 languages.
+  // The word for "story" (key words) plus "water" and "mother" in the built-in languages (v21: + Tagalog salaysay, tubig, ina).
   // The arcs in scene 5 join words with the SAME MEANING - they do not claim the words are related.
   // v16: from the built-in languages' descriptions ("splash": key word, two more words, the key word's pixel offset so the
   // three Nigerian words do not sit on top of each other, and the arcs [to, order]) - MSU.langs.builtIn()

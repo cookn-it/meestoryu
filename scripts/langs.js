@@ -1,7 +1,7 @@
 // MeeStory U - langs.js (v16): languages as data.
 //   Every language has a description (web\data\languages\<id>.json: name, Glottocode, ISO, family, scripts, right-to-left,
-//   font, transcription, letter buttons, typing rules, sound classes, word source). The five Phase 1 languages are built
-//   in (their words ship in web\data\words.json); more come as packs ("Get languages", langsview.js).
+//   font, transcription, letter buttons, typing rules, sound classes, word source). Six languages are built in - the five
+//   Phase 1 languages + Tagalog (v21) - their words ship in web\data\words.json; more come as packs ("Get languages", langsview.js).
 //   tools\vendor.js puts the descriptions + the catalog into scripts\generated\languages.js (window.MSU_LANGUAGE_FILES),
 //   so they are there at once (the splash and the scope need them before anything is read from disk).
 //
@@ -24,7 +24,7 @@
   const SOURCE_MODES = ['site', 'lexibank'];
 
   const S = {
-    builtIn: [],          // descriptions, in the Phase 1 order
+    builtIn: [],          // descriptions, in the catalog's builtIn order (Phase 1 order, then Tagalog)
     packs: new Map(),     // id -> pack (words + description)
     record: { format: 'meestory-installed-languages', formatVersion: 1, packs: {} },
     errors: {},           // id -> why an installed pack could not be read
@@ -40,6 +40,11 @@
     S.builtIn = (MSU.sources.LANGUAGES || []).map(function (l) { return Object.assign({ family: '', typing: {}, letters: [] }, l); });
   }
   const BUILT_IN_IDS = S.builtIn.map(function (d) { return d.id; });
+  // v21: languages that became built in after v20 (they were packs before). A PC that has one as a pack: the pack is taken
+  // over quietly at start-up (file + record removed - the built-in words are the same list, ABVD 277), and the language
+  // joins your saved scope once (a new PC has every built-in language in its first scope anyway).
+  const PHASE1_IDS = ['japanese', 'hebrew', 'yoruba', 'igbo', 'hausa'];
+  const S_TAKEN = []; // ids taken over at this start-up (for the status line / self test)
   const staticLanguage = MSU.sources.language;
 
   function rebuild() {
@@ -230,6 +235,38 @@
     MSU.emit('data', { id: 'languages', langs: true });
   }
 
+  // v21: a pack of a language that is built in now (Tagalog) - not an error: its file and record go, quietly
+  async function takeOverBuiltIns() {
+    const ids = Object.keys(S.record.packs).filter(function (id) { return BUILT_IN_IDS.indexOf(id) >= 0; });
+    if (!ids.length) return [];
+    for (const id of ids) {
+      try { await MSU.host.deleteText('languages/' + id + '.json'); } catch (e) { /* gone already */ }
+      delete S.record.packs[id];
+      delete S.errors[id];
+      S.packs.delete(id);
+      if (S_TAKEN.indexOf(id) < 0) S_TAKEN.push(id);
+    }
+    try { await writeRecord(); } catch (e) { console.warn('[MSU] languages/installed.json', e); }
+    saveSettingsIds();
+    console.info('[MSU] built in now, the pack was taken over: ' + ids.join(', '));
+    return ids;
+  }
+  // v21: a language that became built in joins your saved scope once (settings languages.builtInSeen remembers it)
+  function joinNewBuiltIns() {
+    const o = Object.assign({}, MSU.settings.get('languages') || {});
+    const seen = Array.isArray(o.builtInSeen) ? o.builtInSeen : PHASE1_IDS;
+    const fresh = BUILT_IN_IDS.filter(function (id) { return seen.indexOf(id) < 0; });
+    if (!fresh.length && Array.isArray(o.builtInSeen)) return [];
+    if (fresh.length && MSU.scope) {
+      const sc = MSU.scope.get();
+      const add = fresh.filter(function (id) { return sc.languages.indexOf(id) < 0; });
+      if (add.length) MSU.scope.set({ languages: sc.languages.concat(add) });
+    }
+    o.builtInSeen = BUILT_IN_IDS.slice();
+    MSU.settings.set('languages', o);
+    return fresh;
+  }
+
   // At start-up (main.js): read the packs kept on this PC.
   async function loadInstalled() {
     S.errors = {};
@@ -237,14 +274,16 @@
       const t = await MSU.host.readText(RECORD);
       if (t) { const j = JSON.parse(t); if (j && j.packs) S.record = j; }
     } catch (e) { console.warn('[MSU] languages/installed.json', e); }
+    try { await takeOverBuiltIns(); } catch (e) { console.warn('[MSU] taking over a built-in pack', e); }
+    try { joinNewBuiltIns(); } catch (e) { console.warn('[MSU] new built-in language into the scope', e); }
     for (const id of Object.keys(S.record.packs)) {
+      if (BUILT_IN_IDS.indexOf(id) >= 0) continue; // built in (the take-over above could not finish): never a second copy
       try {
         const text = await MSU.host.readText('languages/' + id + '.json');
         if (text === null || text === undefined) throw new Error('the file is missing');
         const p = JSON.parse(text);
         const problem = MSU.convert.checkPack(p, id);
         if (problem) throw new Error(problem);
-        if (BUILT_IN_IDS.indexOf(id) >= 0) throw new Error('a built-in language');
         register(p);
       } catch (e) { S.errors[id] = String(e && e.message || e); }
     }
@@ -409,7 +448,7 @@
   }
 
   // ---------------------------------------------------------------- the self test sets your packs aside (the older
-  // checks count 5 languages) and puts them back at the end. Nothing on disk changes.
+  // checks count the built-in languages only) and puts them back at the end. Nothing on disk changes.
   function setAside() {
     if (S.aside) return;
     S.aside = new Map(S.packs);
@@ -457,6 +496,9 @@
     get: get,
     name: name,
     isBuiltIn: function (id) { return BUILT_IN_IDS.indexOf(id) >= 0; },
+    takenOver: function () { return S_TAKEN.slice(); }, // v21: built-in languages whose old pack was taken over at start-up
+    takeOverBuiltIns: takeOverBuiltIns, joinNewBuiltIns: joinNewBuiltIns, // v21 (the self test runs them on a pretend record)
+    test: { putRecord: function (id, r) { S.record.packs[id] = r; } }, // v21: the self test's pretend old Tagalog pack
     isInstalled: function (id) { return S.packs.has(id); },
     // ids the scope may keep while they are not loaded (a pack set aside by the self test, or not read yet at start-up)
     knownIds: function () {
@@ -504,5 +546,5 @@
   // every older page reads MSU.sources.LANGUAGES / MSU.sources.language(id): they now follow this list
   Object.defineProperty(MSU.sources, 'LANGUAGES', { get: function () { return S.list; }, configurable: true, enumerable: true });
   MSU.sources.language = function (id) { return get(id) || null; };
-  MSU.sources.staticLanguage = staticLanguage; // the five as tools\fetch_sources.js knows them
+  MSU.sources.staticLanguage = staticLanguage; // the built-in six as tools\fetch_sources.js knows them
 })();

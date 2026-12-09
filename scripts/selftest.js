@@ -170,7 +170,8 @@
     if (!check(S, !!(window.pl && window.pl.create), 'Tau Prolog engine loaded', 'Tau Prolog not loaded (web\\vendor\\tau-prolog missing)')) return;
     if (!check(S, MSU.prolog.ready, 'rules.pl loads (' + MSU.prolog.clauseCount + ' clauses, ' + MSU.prolog.rulesSource + ')', 'Prolog not ready: ' + MSU.prolog.lastError)) return;
     const langs = await MSU.prolog.query('language(X)');
-    check(S, langs.length === 5, 'auto-made facts: 5 languages', 'auto-made facts: ' + langs.length + ' languages (want 5)');
+    const nB = MSU.langs ? MSU.langs.builtIn().length : 6; // v21: 6 built-in languages (+ Tagalog)
+    check(S, langs.length === nB, 'auto-made facts: ' + nB + ' languages', 'auto-made facts: ' + langs.length + ' languages (want ' + nB + ', the built-in ones)');
     const t0 = performance.now();
     const yes = await MSU.prolog.ask('same_family(hausa, hebrew)');
     check(S, yes, 'rule same_family(hausa, hebrew) answers yes', 'same_family(hausa, hebrew) answered no');
@@ -220,10 +221,10 @@
     }
     // the five languages
     const missingG = MSU.sources.LANGUAGES.filter(function (l) { return !D.glottolog(l.glottocode); }).map(function (l) { return l.name; });
-    check(S, D.ready('glottolog') && !missingG.length, '5 languages in Glottolog', 'not in Glottolog: ' + (missingG.join(', ') || 'Glottolog not loaded'));
+    check(S, D.ready('glottolog') && !missingG.length, MSU.sources.LANGUAGES.length + ' languages in Glottolog', 'not in Glottolog: ' + (missingG.join(', ') || 'Glottolog not loaded'));
     const counts = MSU.sources.LANGUAGES.map(function (l) { return { n: l.name, c: D.wordCount(l.id) }; });
     const few = counts.filter(function (x) { return x.c < 30; });
-    check(S, D.ready('words') && !few.length, '5 languages have words (' + counts.map(function (x) { return x.n + ' ' + x.c; }).join(', ') + ')',
+    check(S, D.ready('words') && !few.length, counts.length + ' languages have words (' + counts.map(function (x) { return x.n + ' ' + x.c; }).join(', ') + ')',
       'too few words: ' + few.map(function (x) { return x.n + ' ' + x.c; }).join(', '));
     // trees: one root each
     ['mt_tree', 'y_tree'].forEach(function (id) {
@@ -728,7 +729,7 @@
     if (!check(S, !!m, 'word model', 'word model not made - word lists not loaded (' + (MSU.data.errors.words || MSU.data.status.words) + ')')) return;
     const per = MSU.sources.LANGUAGES.map(function (l) { return { n: l.name, c: m.words.filter(function (w) { return w.lang === l.id; }).length }; });
     check(S, m.words.length === MSU.data.rowCount('words') && per.every(function (x) { return x.c > 0; }),
-      'word model: ' + nf(m.words.length) + ' words, ' + nf(m.concepts.length) + ' concepts, all 5 languages (built in ' + Math.round(ms) + ' ms)',
+      'word model: ' + nf(m.words.length) + ' words, ' + nf(m.concepts.length) + ' concepts, all ' + per.length + ' languages (built in ' + Math.round(ms) + ' ms)',
       'word model: ' + m.words.length + ' words (data has ' + MSU.data.rowCount('words') + '), ' + per.map(function (x) { return x.n + ' ' + x.c; }).join(', '));
 
     // a known concept in each language: EYE (Concepticon 1248)
@@ -736,6 +737,7 @@
     const want = {
       japanese: function (w) { return w.script === '目'; }, hebrew: function (w) { return w.script === 'עין'; },
       yoruba: function (w) { return bare(w.form) === 'oju'; }, igbo: function (w) { return /ɲ/.test(w.ipa); }, hausa: function (w) { return bare(w.form) === 'idoo' || bare(w.form) === 'ido'; },
+      tagalog: function (w) { return bare(w.form) === 'mata'; }, // v21: built in (ABVD matá, ASJP mata)
     };
     const found = [], bad = [];
     Object.keys(want).forEach(function (l) {
@@ -3452,7 +3454,8 @@
       const data = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
       for (let i = 3; i < data.length; i += 4 * 97) if (data[i] > 0) lit++;
     } catch (e) { lit = -1; }
-    check(S, lit > 50 && st.hasMap && st.words === 15, 'reduced-motion still picture draws (map, ' + st.parts + ' people + words, ' + Math.round(st.ms) + ' ms)',
+    const wantWords = MSU.langs ? MSU.langs.builtIn().length * 3 : 18; // v21: 3 words per built-in language (6 x 3)
+    check(S, lit > 50 && st.hasMap && st.words === wantWords, 'reduced-motion still picture draws (map, ' + st.parts + ' people + words, ' + Math.round(st.ms) + ' ms)',
       'reduced-motion still picture is empty or incomplete (lit=' + lit + ', map=' + st.hasMap + ', words=' + st.words + ')');
     check(S, MSU.splash.STILL_MS === 2000, 'reduced-motion still shows for 2.0 s', 'still shows for ' + MSU.splash.STILL_MS + ' ms');
     info(S, 'Windows reduce motion is ' + (MSU.splash.prefersReducedMotion() ? 'ON' : 'off') + ' on this PC; splash setting is ' + (MSU.settings.get('splash') ? 'on' : 'off'));
@@ -3538,6 +3541,56 @@
     }
   }
 
+  // ---------------- v21: Tagalog built in (the 6th built-in language) ----------------
+  async function testTagalogBuiltIn(S, LG, WD, cat) {
+    const tg = LG.get('tagalog');
+    const inCat = cat.languages.some(function (c) { return c.id === 'tagalog'; });
+    const m = WD.model();
+    const tw = m ? m.words.filter(function (w) { return w.lang === 'tagalog'; }) : [];
+    const abvd = tw.filter(function (w) { return /^abvd/.test(w.source); }).length, asjp = tw.filter(function (w) { return /^asjp/.test(w.source); }).length;
+    check(S, !!tg && LG.isBuiltIn('tagalog') && !LG.isInstalled('tagalog') && !inCat && abvd >= 150 && asjp >= 20 && MSU.scope.defaults().languages.indexOf('tagalog') >= 0,
+      'Tagalog is built in (the ' + LG.builtIn().length + 'th language): ' + nf(tw.length) + ' words in words.json (ABVD ' + abvd + ' + ASJP ' + asjp + '), not in the download list, in a new scope',
+      'Tagalog: description ' + !!tg + ', built in ' + LG.isBuiltIn('tagalog') + ', a pack ' + LG.isInstalled('tagalog') + ', in the download list ' + inCat + ', words ABVD ' + abvd + ' / ASJP ' + asjp +
+        (abvd ? '' : ' - words.json is older than v21: run build-EXE.bat (SOURCES_VERSION 4 fetches the word lists again)'));
+    const TYPED = [['tubig', 'tubig'], ['ngipin', 'ŋipin'], ["bata'", 'bataʔ'], ['batà', 'batà'], ['bahay', 'bahaj'], ['aqaw', 'aʔaw']];
+    const bad = TYPED.filter(function (x) { return WD.soundsOf('tagalog', x[0]) !== x[1]; }).map(function (x) { return x[0] + ' -> ' + WD.soundsOf('tagalog', x[0]) + ' (want ' + x[1] + ')'; });
+    const cl = WD.classify('tagalog', 'ngipin');
+    check(S, !bad.length && cl.classes === 'NVPVN', 'Tagalog typing rules (built in): ng = ŋ, q and \' = ʔ, y = j; ngipin = NVPVN', 'Tagalog typing: ' + bad.join('; ') + ' - ngipin ' + cl.classes);
+    // a PC that had the v18 Tagalog pack: the pack is taken over quietly (file + record go; Tagalog stays, built in)
+    const n0 = MSU.sources.LANGUAGES.length;
+    let taken = [], gone = 'x', rec = 'x';
+    try {
+      await MSU.host.writeText('languages/tagalog.json', '{"selftest":"a pretend old Tagalog pack"}');
+      LG.test.putRecord('tagalog', { name: 'Tagalog', sha256: '', bytes: 1, words: 1, concepts: 1, how: 'test', from: 'self test', version: '', installed: '2026-12-08' });
+      taken = await LG.takeOverBuiltIns();
+      gone = await MSU.host.readText('languages/tagalog.json');
+      rec = LG.record('tagalog');
+    } catch (e) { taken = ['error: ' + (e && e.message || e)]; }
+    check(S, taken.join() === 'tagalog' && (gone === null || gone === undefined) && !rec && LG.isBuiltIn('tagalog') && !LG.isInstalled('tagalog') && MSU.sources.LANGUAGES.length === n0 && !LG.errors().tagalog,
+      'an old Tagalog pack on this PC is taken over quietly: its file and record are gone, no error, Tagalog stays (built in, once)',
+      'take-over: ' + taken.join(', ') + ', file left ' + (gone !== null && gone !== undefined) + ', record left ' + !!rec + ', languages ' + MSU.sources.LANGUAGES.length + ' (want ' + n0 + ')');
+    // and it joins a saved scope from v20 once (that scope had only the five Phase 1 languages)
+    const scopeBefore = MSU.scope.get(), langsBefore = MSU.settings.get('languages');
+    try {
+      const o = Object.assign({}, langsBefore || {});
+      delete o.builtInSeen;
+      MSU.settings.set('languages', o);
+      MSU.scope.set({ languages: ['japanese', 'hebrew'] });
+      const fresh = LG.joinNewBuiltIns();
+      const sc1 = MSU.scope.get().languages.slice();
+      const seen = (MSU.settings.get('languages') || {}).builtInSeen || [];
+      MSU.scope.set({ languages: ['japanese'] });
+      const again = LG.joinNewBuiltIns();
+      const sc2 = MSU.scope.get().languages.slice();
+      check(S, fresh.join() === 'tagalog' && sc1.join() === 'japanese,hebrew,tagalog' && seen.indexOf('tagalog') >= 0 && !again.length && sc2.join() === 'japanese',
+        'a scope saved before v21 gets Tagalog once (japanese,hebrew -> ' + sc1.join(',') + '); taking it out again is kept',
+        'scope join: new ' + fresh.join(',') + ', scope ' + sc1.join(',') + ', seen ' + seen.join(',') + ', second time ' + again.join(',') + ' / ' + sc2.join(','));
+    } finally {
+      MSU.settings.set('languages', langsBefore === undefined ? null : langsBefore);
+      MSU.scope.set(scopeBefore);
+    }
+  }
+
   // ---------------- v16: languages as data + language packs ----------------
   async function testLanguages() {
     const S = 'Languages';
@@ -3567,17 +3620,22 @@
         return s.replace(/sh/g, 'ʃ').replace(/c/g, 'tʃ').replace(/j/g, 'dʒ').replace(/['’]y|ƴ/g, 'ʔj').replace(/y/g, 'j').replace(/r̃/g, 'r');
       },
     };
-    // 1. the five built-in descriptions
-    const want = ['japanese', 'hebrew', 'yoruba', 'igbo', 'hausa'];
+    // 1. the built-in descriptions (v21: the five Phase 1 languages + Tagalog)
+    const want = ['japanese', 'hebrew', 'yoruba', 'igbo', 'hausa', 'tagalog'];
+    const V15 = ['japanese', 'hebrew', 'yoruba', 'igbo', 'hausa']; // the languages v15's typing rules knew
     const B = LG.builtIn();
+    const NB = B.length;
     const badDesc = B.filter(function (d) { return !(d.name && d.glottocode && d.family && d.familyAtom && d.typing && Array.isArray(d.letters) && d.place && d.splash); }).map(function (d) { return d.id; });
     check(S, B.map(function (d) { return d.id; }).join() === want.join() && !badDesc.length,
-      'the 5 built-in descriptions load (' + B.map(function (d) { return d.name + ' ' + d.family; }).join(', ') + ')',
+      'the ' + NB + ' built-in descriptions load (' + B.map(function (d) { return d.name + ' ' + d.family; }).join(', ') + ')',
       'built-in descriptions: ' + B.map(function (d) { return d.id; }).join(', ') + (badDesc.length ? ' - incomplete: ' + badDesc.join(', ') : ''));
     const cat = LG.catalog();
     const noFrom = cat.languages.filter(function (c) { return !(c.from && c.from.length && c.from.every(function (f) { return cat.parts[f.part]; })); }).map(function (c) { return c.id; });
     check(S, cat.languages.length >= 1 && !noFrom.length, 'catalog: ' + cat.languages.length + ' languages to download (' + cat.languages.map(function (c) { return c.name; }).join(', ') + ') from ' + Object.keys(cat.parts).length + ' Lexibank lists',
       'catalog: ' + cat.languages.length + ' languages' + (noFrom.length ? ', no word list: ' + noFrom.join(', ') : ''));
+
+    // 1b. v21: Tagalog is built in - not a pack any more, its words ship in words.json (ABVD + ASJP), an old pack is taken over
+    await testTagalogBuiltIn(S, LG, WD, cat);
 
     // 2. typing rules = v15's, for typed words and for every word of the lists
     const TYPED = [['japanese', 'kuchi'], ['japanese', 'shinjū'], ['japanese', 'くち'], ['japanese', 'きょう'], ['japanese', "kin'en"], ['japanese', 'fuyu'],
@@ -3597,7 +3655,7 @@
       const diff = [];
       let n = 0;
       m.words.forEach(function (w) {
-        if (want.indexOf(w.lang) < 0) return;
+        if (V15.indexOf(w.lang) < 0) return;
         n++;
         const ref = w.lang === 'hausa' && /^wold/.test(w.source) ? V15_SOUNDS.hausa(String(w.form).normalize('NFC').trim().toLowerCase())
           : w.ipa || V15_SOUNDS[w.lang](String(w.form).normalize('NFC').trim().toLowerCase());
@@ -3662,8 +3720,8 @@
       const d = LG.get(ID);
       const sc = MSU.scope.get();
       const fams = LG.families().map(function (g) { return g.family; });
-      check(S, !!d && MSU.sources.language(ID) === d && MSU.sources.LANGUAGES.length === 6 && sc.languages.indexOf(ID) >= 0 && sc.languages.length === scopeBefore.languages.length + 1 && fams.indexOf('Made-up (self test)') >= 0,
-        'the scope with 6 languages: the new one is in the list + the scope by itself, the picker groups ' + fams.length + ' families (' + fams.join(', ') + ')',
+      check(S, !!d && MSU.sources.language(ID) === d && MSU.sources.LANGUAGES.length === NB + 1 && sc.languages.indexOf(ID) >= 0 && sc.languages.length === scopeBefore.languages.length + 1 && fams.indexOf('Made-up (self test)') >= 0,
+        'the scope with ' + (NB + 1) + ' languages: the new one is in the list + the scope by itself, the picker groups ' + fams.length + ' families (' + fams.join(', ') + ')',
         'after install: description ' + !!d + ', languages ' + MSU.sources.LANGUAGES.length + ', scope ' + sc.languages.join(',') + ', families ' + fams.join(', '));
       const m2 = WD.model();
       const tw2 = m2 ? m2.words.filter(function (w) { return w.lang === ID; }) : [];
@@ -3694,15 +3752,15 @@
       const glRow = LV.test.rowEl(ID);
       const builtRows = LG.builtIn().filter(function (b) { return LV.test.rowEl(b.id); }).length;
       const catRows = cat.languages.filter(function (c) { return LV.test.rowEl(c.id); }).length;
-      check(S, MSU.shell.current === 'sources' && !!glRow && !!MSU.$('[data-act="remove"]', glRow) && builtRows === 5 && catRows === cat.languages.length && !!MSU.$('[data-from="lexibank"]'),
+      check(S, MSU.shell.current === 'sources' && !!glRow && !!MSU.$('[data-act="remove"]', glRow) && builtRows === NB && catRows === cat.languages.length && !!MSU.$('[data-from="lexibank"]'),
         'Get languages (Sources page tab): ' + builtRows + ' built in + ' + catRows + ' to download + the pack with Remove; Download from: website or Lexibank',
         'Get languages screen: page ' + MSU.shell.current + ', pack row ' + !!glRow + ', built-in rows ' + builtRows + ', catalog rows ' + catRows);
       // remove
       await LG.remove(ID);
       const gone = await MSU.host.readText('languages/' + ID + '.json');
-      check(S, !LG.isInstalled(ID) && !LG.get(ID) && (gone === null || gone === undefined) && MSU.scope.get().languages.indexOf(ID) < 0 && MSU.sources.LANGUAGES.length === 5 &&
+      check(S, !LG.isInstalled(ID) && !LG.get(ID) && (gone === null || gone === undefined) && MSU.scope.get().languages.indexOf(ID) < 0 && MSU.sources.LANGUAGES.length === NB &&
         !(WD.model() && WD.model().words.some(function (w) { return w.lang === ID; })),
-        'Remove: the pack, its file, its words and its place in the scope are gone (5 languages again)', 'after Remove: installed ' + LG.isInstalled(ID) + ', file left ' + (gone !== null && gone !== undefined) + ', languages ' + MSU.sources.LANGUAGES.length);
+        'Remove: the pack, its file, its words and its place in the scope are gone (' + NB + ' languages again)', 'after Remove: installed ' + LG.isInstalled(ID) + ', file left ' + (gone !== null && gone !== undefined) + ', languages ' + MSU.sources.LANGUAGES.length);
       // "Load a pack file" = the same install from a file
       const r3 = await LG.install(text, { how: 'file', from: 'file: msu_testlang.json' });
       const fileOk = r3 && r3.how === 'file' && LG.isInstalled(ID);
@@ -3927,6 +3985,9 @@
     const IDS = ['mandarin', 'korean', 'ainu', 'okinawan', 'amami', 'miyako', 'yaeyama', 'yonaguni', 'tagalog', 'indonesian', 'malagasy', 'hawaiian', 'maori', 'amis'];
     const RYU = ['okinawan', 'amami', 'miyako', 'yaeyama', 'yonaguni'];
     const AN = ['tagalog', 'indonesian', 'malagasy', 'hawaiian', 'maori', 'amis'];
+    // v21: Tagalog is built in now - not in the catalog's download list, and its sample pack is left out (no second copy)
+    const AN_PACKS = AN.filter(function (id) { return !LG.isBuiltIn(id); });
+    const PACK_IDS = IDS.filter(function (id) { return !LG.isBuiltIn(id); });
     const text = (window.MSU_TESTPACKS || {})['asia_sample.json'];
     if (!check(S, !!text && !!LG.useTemp && !!C.controlJaponic && !!WD.hangulRoman && !!MSU.convert.pinyinMarks,
       'Asia sample + modules ready (tools\\testpacks\\asia_sample.json, real NorthEuraLex + WOLD + Lee & Hasegawa + ABVD words)',
@@ -3937,7 +3998,7 @@
     const fam = { mandarin: 'Sino-Tibetan', korean: 'Koreanic', ainu: 'Ainu' };
     RYU.forEach(function (id) { fam[id] = 'Japonic'; });
     AN.forEach(function (id) { fam[id] = 'Austronesian'; });
-    const bad = IDS.filter(function (id) {
+    const bad = PACK_IDS.filter(function (id) {
       const c = entry(id);
       if (!c || c.family !== fam[id] || !c.typing || !(c.from || []).length) return true;
       if (RYU.indexOf(id) >= 0) return c.branch[0] !== 'Ryukyuan' || c.from[0].part !== 'leejaponic' || !(c.from[0].doculects || []).length;
@@ -3947,7 +4008,7 @@
     const md = entry('mandarin'), ko = entry('korean');
     const extras = md && md.romanize === 'pinyin' && md.fontFile && md.fontFile.subsets && md.from.some(function (f) { return f.part === 'wold' && f.borrowings; }) &&
       ko && ko.romanize === 'rr' && ko.fontFile && ko.fontFile.subsets && !!cat.parts.leejaponic && !!cat.parts.abvd;
-    check(S, !bad.length && extras, 'catalog: 14 Asian languages - Mandarin (NorthEuraLex + WOLD, pinyin, Noto Sans SC), Korean (Hangul + RR, Noto Sans KR), Ainu, 5 Ryukyuan (Lee & Hasegawa), 6 Austronesian (ABVD)',
+    check(S, !bad.length && extras && LG.isBuiltIn('tagalog') && !entry('tagalog'), 'catalog: ' + PACK_IDS.length + ' Asian packs - Mandarin (NorthEuraLex + WOLD, pinyin, Noto Sans SC), Korean (Hangul + RR, Noto Sans KR), Ainu, 5 Ryukyuan (Lee & Hasegawa), ' + AN_PACKS.length + ' Austronesian (ABVD; Tagalog built in since v21)',
       'catalog entries wrong: ' + bad.join(', ') + (extras ? '' : ' - Mandarin / Korean romanize, fonts or the new word lists missing'));
     // 2. pinyin + Hangul
     const pm = MSU.convert.pinyinMarks('shi4jie4') + ' ' + MSU.convert.pinyinMarks('lü4 nv3') + ' ' + MSU.convert.pinyinMarks('yan3jing');
@@ -3964,7 +4025,7 @@
       const btnJ = document.querySelector('.gl-lineall [data-act="line"][data-line="Japonic"]');
       const btnA = document.querySelector('.gl-lineall [data-act="line"][data-line="Austronesian"]');
       const heads = document.querySelectorAll('.gl-fam .lp-foldbtn');
-      const nA = AN.filter(function (id) { return !LG.isInstalled(id); }).length;
+      const nA = AN_PACKS.filter(function (id) { return !LG.isInstalled(id); }).length;
       check(S, heads.length >= 8 && (nA < 3 || (!!btnA && new RegExp('\\(' + nA + '\\)').test(btnA.textContent))) && (!!btnJ || RYU.every(function (id) { return LG.isInstalled(id); })),
         'Get languages: ' + heads.length + ' families fold open / closed; "' + (btnA ? btnA.textContent : 'Download all of Austronesian') + '", "' + (btnJ ? btnJ.textContent : 'Download all of Japonic') + '"',
         'Get languages: ' + heads.length + ' fold buttons, Austronesian button ' + !!btnA + ', Japonic button ' + !!btnJ);
@@ -3974,6 +4035,7 @@
     let packs;
     try { packs = JSON.parse(text).packs; } catch (e) { packs = null; }
     if (!check(S, Array.isArray(packs) && packs.length === 14, 'sample read: ' + (packs ? packs.length : 0) + ' packs', 'asia_sample.json is broken')) return;
+    packs = packs.filter(function (p) { return !LG.isBuiltIn(p.id); }); // v21: Tagalog's words come from words.json now
     packs.forEach(function (p) { const c = entry(p.id); if (c) p.language = MSU.convert.packDescription(c); });
     const problems = packs.map(function (p) { const e = MSU.convert.checkPack(p, p.id); return e ? p.id + ': ' + e : ''; }).filter(Boolean);
     const scopeBefore = MSU.scope.get(), wordsBefore = MSU.wordsview.test.options(), mapBefore = MSU.settings.get('map');
@@ -3982,9 +4044,9 @@
       LG.useTemp(packs);
       MSU.scope.reset();
       const m = WD.model();
-      check(S, !problems.length && m && IDS.every(function (id) { return !!LG.get(id) && m.words.some(function (w) { return w.lang === id; }); }),
-        '14 packs load and join the word model (' + IDS.map(function (id) { return LG.name(id) + ' ' + nf(LG.stats(id).words); }).join(', ') + ')',
-        '14 packs: ' + (problems.join('; ') || IDS.filter(function (id) { return !LG.get(id); }).join(', ') + ' missing'));
+      check(S, !problems.length && m && packs.length === PACK_IDS.length && IDS.every(function (id) { return !!LG.get(id) && m.words.some(function (w) { return w.lang === id; }); }),
+        packs.length + ' packs load and join the word model, + Tagalog built in (' + IDS.map(function (id) { return LG.name(id) + ' ' + nf(LG.stats(id).words); }).join(', ') + ')',
+        packs.length + ' packs: ' + (problems.join('; ') || IDS.filter(function (id) { return !LG.get(id); }).join(', ') + ' missing'));
       // a known word: eye
       const eye = m.concepts.find(function (c) { return c.id === '1248'; });
       const first = function (id) { const l = eye && eye.byLang[id]; return l ? l.find(function (w) { return /^northeuralex|^leejaponic|^abvd/.test(w.source); }) || l[0] : null; };
@@ -4058,6 +4120,145 @@
       MSU.settings.set('map', mapBefore);
       if (MSU.map && MSU.map.test) { try { MSU.map.test.reset(); } catch (e) { /* not important */ } }
       if (CT && chartsBefore) CT.restore(chartsBefore);
+      MSU.shell.open('map');
+      await Promise.race([LG.prologSettled(), MSU.sleep(5000)]);
+    }
+  }
+
+  // ================================================================ v21: the Central African forest peoples (ASJP short lists)
+  async function testForest() {
+    const S = 'Forest peoples';
+    const LG = MSU.langs, WD = MSU.words, C = MSU.chance;
+    const G = 'Central African forest peoples';
+    const IDS = ['baka', 'efe', 'bila', 'gyele', 'lese'];
+    const text = (window.MSU_TESTPACKS || {})['forest_sample.json'];
+    if (!check(S, !!text && !!LG.useTemp && !!C.cantTell && !!(MSU.map && MSU.map.AREAS && MSU.map.AREAS.forest) && !!(MSU.langsview && MSU.langsview.test.groupsOf),
+      'forest sample + modules ready (tools\\testpacks\\forest_sample.json, real ASJP words)',
+      'forest_sample.json missing (scripts\\generated\\testpacks.js) or map.js / langsview.js too old')) return;
+    // 1. the catalog: five descriptions in the group, each people by its own name; no BaAka list (none with CC BY)
+    const cat = LG.catalog();
+    const entry = function (id) { return cat.languages.find(function (c) { return c.id === id; }); };
+    const FAM = { baka: 'Atlantic-Congo', efe: 'Central Sudanic', bila: 'Atlantic-Congo', gyele: 'Atlantic-Congo', lese: 'Central Sudanic' };
+    const bad = IDS.filter(function (id) {
+      const c = entry(id);
+      return !c || c.family !== FAM[id] || (c.groups || []).indexOf(G) < 0 || !c.people || !c.from || !c.from[0] || c.from[0].part !== 'asjp' || !(c.typing && (c.typing.replace || []).length) ||
+        (c.letters || []).indexOf('ɛ') < 0 || (c.letters || []).indexOf('ŋ') < 0;
+    });
+    const note = (cat.groupNotes || {})[G] || '';
+    const aka = cat.languages.some(function (c) { return c.id === 'aka' || c.id === 'baaka' || c.glottocode === 'akaa1240'; });
+    check(S, !bad.length && /Pygmies/.test(note) && /BaAka/.test(note) && !aka && entry('lese') && entry('lese').compare === true && !/pygm/i.test(IDS.map(function (id) { return entry(id).name; }).join(' ')),
+      'catalog: Baka, Efe, Bila (Mbuti), Gyele (Bagyeli) + Lese to compare - ASJP, the group "' + G + '", each people by its own name; the note says "often called Pygmies" once and why BaAka is missing',
+      'catalog: wrong ' + bad.join(', ') + (note ? '' : ' - no groupNotes') + (aka ? ' - an Aka entry is there' : ''));
+
+    // 2. Get languages: "Download all of Central African forest peoples" + the note under it
+    const tabBefore = MSU.settings.get('sourcesTab'), foldBefore = MSU.settings.get('langFold');
+    try {
+      MSU.langsview.open();
+      await frames(2);
+      const grp = document.querySelector('.gl-group[data-group="' + G + '"]');
+      const btn = grp ? grp.querySelector('[data-act="line"]') : null;
+      const gn = grp ? grp.querySelector('.gl-groupnote') : null;
+      const nAvail = IDS.filter(function (id) { return !LG.isInstalled(id); }).length;
+      const rowB = MSU.langsview.test.rowEl('baka');
+      check(S, !!grp && (nAvail < 2 || (!!btn && new RegExp('\\(' + nAvail + '\\)').test(btn.textContent))) && !!gn && /Pygmies/.test(gn.textContent) && !!rowB && /Spoken by: The Baka people/.test(rowB.textContent),
+        'Get languages: "' + (btn ? btn.textContent : 'Download all of ' + G) + '", the note under it, and "Spoken by" on each row',
+        'Get languages: group box ' + !!grp + ', button ' + (btn ? btn.textContent : 'none') + ' (want ' + nAvail + '), note ' + !!gn + ', Baka row ' + (rowB ? rowB.textContent.slice(0, 80) : 'none'));
+    } finally { MSU.settings.set('sourcesTab', tabBefore || 'datasets'); MSU.settings.set('langFold', foldBefore || null); MSU.shell.open('map'); }
+
+    // 3. the five packs, in memory
+    let packs;
+    try { packs = JSON.parse(text).packs; } catch (e) { packs = null; }
+    if (!check(S, Array.isArray(packs) && packs.length === 5, 'sample read: ' + (packs ? packs.length : 0) + ' packs', 'forest_sample.json is broken')) return;
+    packs.forEach(function (p) { const c = entry(p.id); if (c) p.language = MSU.convert.packDescription(c); }); // today's descriptions
+    const problems = packs.map(function (p) { const e = MSU.convert.checkPack(p, p.id); return e ? p.id + ': ' + e : ''; }).filter(Boolean);
+    const scopeBefore = MSU.scope.get(), wordsBefore = MSU.wordsview.test.options(), mapBefore = MSU.settings.get('map');
+    try {
+      LG.useTemp(packs);
+      MSU.scope.reset();
+      const m = WD.model();
+      check(S, !problems.length && m && IDS.every(function (id) { return !!LG.get(id) && m.words.some(function (w) { return w.lang === id; }); }) &&
+        MSU.scope.get().languages.filter(function (l) { return IDS.indexOf(l) >= 0; }).length === 5,
+        '5 packs load and join the word model + the scope (' + IDS.map(function (id) { return LG.name(id) + ' ' + nf(LG.stats(id).words); }).join(', ') + ')',
+        '5 packs: ' + (problems.join('; ') || IDS.filter(function (id) { return !LG.get(id); }).join(', ') + ' missing'));
+      // a known word in each: eye (ASJP's own spelling: E = ɛ / a, ~ = the two letters before are one sound)
+      const eye = m.concepts.find(function (c) { return c.id === '1248'; });
+      const EYE = { baka: 'la', efe: 'wykkiki', bila: 'sx~o', gyele: 'ise', lese: 'uwE' };
+      const got = IDS.map(function (id) { const w = eye && eye.byLang[id] && eye.byLang[id][0]; return w ? String(w.form) : '-'; });
+      check(S, IDS.every(function (id, i) { return got[i] === EYE[id]; }), 'a known word in each: eye = ' + got.join(', '),
+        'eye: ' + got.join(', ') + ' (want ' + IDS.map(function (id) { return EYE[id]; }).join(', ') + ')');
+      // typing -> sounds + sound classes
+      const TYPED = [['baka', 'nyama', 'ɲama'], ['baka', 'ngo', 'ŋgo'], ['baka', 'ŋgɔ', 'ŋgɔ'], ['efe', "a'a", 'aʔa'], ['bila', "ng'ombe", 'ŋombe'], ['bila', 'chui', 'tʃui'],
+        ['gyele', 'nyɔ', 'ɲɔ'], ['lese', 'chu', 'tʃu'], ['lese', 'yɨ', 'jɨ']];
+      const tw = TYPED.filter(function (x) { return WD.soundsOf(x[0], x[1]) !== x[2]; }).map(function (x) { return x[1] + ' -> ' + WD.soundsOf(x[0], x[1]) + ' (want ' + x[2] + ')'; });
+      const CL = [['bila', "ng'ombe", 'NVMPV'], ['baka', 'kpɔ', 'KV'], ['lese', 'chu', 'KV'], ['gyele', 'nyɔ', 'NV']];
+      const cw = CL.filter(function (x) { return WD.classify(x[0], x[1]).classes !== x[2]; }).map(function (x) { return x[1] + ' = ' + WD.classify(x[0], x[1]).classes + ' (want ' + x[2] + ')'; });
+      check(S, !tw.length && !cw.length, 'typing -> sounds for ' + TYPED.length + ' words (ny = ɲ, Baka ng = ŋg, \' = ʔ, Bila ng\' = ŋ, ch = tʃ) + sound classes (ng\'ombe NVMPV, kpɔ KV)',
+        'typing: ' + tw.concat(cw).slice(0, 5).join('; '));
+
+      // 4. all five are short lists: Baka ⇄ Efe says "can't tell" (the "older forest words" idea cannot be tested with 40 words)
+      const shortOk = IDS.every(function (id) { return LG.isShort(id); }) && /Baka/.test(LG.shortNote(['baka', 'efe']));
+      const be = C.checkPair('baka', 'efe', { runs: 1000, seed: 1 });
+      const plain = !!be.short && (be.verdict.level === 'high' || (!!be.verdict.cantTell && /^Can't tell/.test(be.verdict.text)));
+      check(S, shortOk && plain, 'short lists on all 5; Baka ⇄ Efe: ' + be.observed + ' of ' + be.n + ' meanings, chance about ' + be.mean.toFixed(1) + ' - "' + be.verdict.text.slice(0, 40) + '…"',
+        'short lists: ' + IDS.map(function (id) { return id + ' ' + LG.isShort(id); }).join(', ') + '; Baka - Efe verdict "' + be.verdict.text.slice(0, 60) + '" (short ' + !!be.short + ')');
+      [['baka', 'efe'], ['efe', 'lese'], ['bila', 'gyele'], ['baka', 'gyele']].forEach(function (p) {
+        const r = C.checkPair(p[0], p[1], { runs: 1000, seed: 1 });
+        info(S, LG.name(p[0]) + ' ⇄ ' + LG.name(p[1]) + ': ' + r.observed + ' of ' + nf(r.n) + ' meanings match, chance about ' + r.mean.toFixed(1) + ' (' + Math.round(r.p * 1000) / 10 + '% of shuffles as good)' + (r.verdict.cantTell ? ' - can\'t tell (short list)' : ''));
+      });
+      MSU.shell.open('words');
+      await frames(2);
+      MSU.wordsview.test.setPair('baka', 'efe');
+      await frames(3);
+      const vEl = document.querySelector('.ck-verdict');
+      const swEl = document.querySelector('.ck-card .short-warn');
+      check(S, !!vEl && /^(Can't tell|Well above chance)/.test(vEl.textContent) && !!swEl,
+        'Words → Check: Baka ⇄ Efe shows the short-list warning and "' + (vEl ? vEl.textContent.slice(0, 30) : '') + '…"', 'Words → Check: verdict "' + (vEl ? vEl.textContent.slice(0, 60) : 'none') + '", warning ' + !!swEl);
+
+      // 5. the map: the forest area, all five as ringed dots on screen, the list, and what the DNA list really has
+      MSU.settings.set('map', Object.assign({}, mapBefore || {}, { languages: true, hex: false }));
+      MSU.shell.open('map');
+      await frames(3);
+      MSU.map.test.reset();
+      MSU.map.test.ready();
+      const zoomed = MSU.map.showArea('forest', false);
+      MSU.map.test.drawNow();
+      await frames(2);
+      const ms = MSU.map.state();
+      const onScreen = IDS.filter(function (id) { const p = MSU.map.test.languageXY(id); return p && p[0] >= 0 && p[0] <= ms.w && p[1] >= 0 && p[1] <= ms.h; });
+      const lis = MSU.$$('#map-area-list li');
+      const dnaEl = MSU.$('#map-area-dna');
+      check(S, zoomed && ms.area === 'forest' && ms.k > 2 && onScreen.length === 5 && lis.length === 5 && lis.every(function (li) { return li.dataset.state === 'pack'; }) && !!dnaEl && !MSU.$('#map-area-genelang'),
+        'the forest peoples\' map: zoomed in (×' + ms.k.toFixed(1) + '), all 5 languages as ringed dots on screen, the list (5 packs) + the DNA line',
+        'forest map: zoomed ' + zoomed + ' (×' + ms.k.toFixed(1) + '), on screen ' + onScreen.join(', ') + ', list ' + lis.length + ', DNA line ' + !!dnaEl);
+      const fs = MSU.map.forestSamples();
+      info(S, fs === null ? 'DNA side: the ancient DNA samples are not downloaded on this PC' : 'DNA side: samples named for forest peoples in the ancient DNA list - ' + (Object.keys(fs).map(function (k) { return k + ' ' + fs[k]; }).join(', ') || 'none'));
+      MSU.map.closeArea();
+
+      // 6. Prolog knows them
+      await Promise.race([LG.prologSettled(), MSU.sleep(5000)]);
+      if (MSU.prolog && MSU.prolog.ready) {
+        const a1 = await MSU.prolog.query('family(efe, F)', 3000);
+        const a2 = await MSU.prolog.query('spoken_in(baka, cameroon)', 3000);
+        const a3 = await MSU.prolog.query('same_family(efe, lese)', 3000);
+        check(S, a1.length === 1 && MSU.trees.unquote(a1[0].F) === 'central_sudanic' && a2.length >= 1 && a3.length >= 1,
+          'Prolog: family(efe, central_sudanic), spoken_in(baka, cameroon), same_family(efe, lese)',
+          'Prolog: family(efe) ' + JSON.stringify(a1) + ', spoken_in(baka, cameroon) ' + a2.length + ', same_family(efe, lese) ' + a3.length);
+      } else info(S, 'Prolog not ready - the forest facts not checked');
+
+      // 7. Help says it plainly
+      MSU.shell.open('help');
+      MSU.help.tab('help');
+      await frames(1);
+      const helpText = MSU.$('#help-body').textContent;
+      check(S, /forest peoples/.test(helpText) && /Pygmies/.test(helpText) && /cannot be tested/.test(helpText) && /BaAka/.test(helpText),
+        'Help: the forest peoples, "often called Pygmies" once, their neighbours\' languages, why "older forest words" cannot be tested with 40 words, why BaAka is missing',
+        'Help text is missing the forest peoples part');
+    } finally {
+      LG.dropTemp();
+      MSU.scope.set(scopeBefore);
+      MSU.wordsview.test.restore(wordsBefore);
+      MSU.settings.set('map', mapBefore);
+      if (MSU.map && MSU.map.test) { try { MSU.map.test.reset(); } catch (e) { /* not important */ } }
       MSU.shell.open('map');
       await Promise.race([LG.prologSettled(), MSU.sleep(5000)]);
     }
@@ -4621,7 +4822,7 @@
       // v10: E may have left the density layer or the flows on - the older map checks count dots (put back at the end)
       const mapKeep = MSU.settings.get('map'), flowsKeep = MSU.settings.get('flows');
       // v15: what you were tracking is set aside too (a lit branch would change the older map checks); put back at the end
-      // v16: your language packs are set aside (the older checks count the 5 built-in languages); put back at the end
+      // v16: your language packs are set aside (the older checks count the built-in languages only - 6 since v21); put back at the end
       if (MSU.langs) MSU.langs.setAside();
       if (MSU.glow) MSU.glow.setAside(); // v18: your glows are set aside (the older checks count colours and dots); put back at the end
       const trackKeep = MSU.settings.get('track');
@@ -4656,6 +4857,7 @@
         await step('Romance', testRomance); // v17
         await step('Asia', testAsia); // v18
         await step('Nigeria', testNigeria); // v19
+        await step('Forest peoples', testForest); // v21
         await step('Website address', testSiteAddress); // v20
         await step('Language lists', testLangPick); // v18
         await step('Y-DNA vs mtDNA', testYvsMt); // v18

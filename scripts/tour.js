@@ -14,7 +14,7 @@
     { target: '.navbtn[data-page="trees"]', page: 'trees', title: 'Map and haplogroup trees',
       text: 'The Map shows ancient DNA samples and languages with a time slider: ▶ Play, ◀ Reverse, speed down to 0.09×, and , . to step (Shift+Space plays back). The "What happened" box shows the events of that time. On Trees, click a branch: its samples light up on the map, with its journey through time. ⌖ Track (Layers → Track…) follows one haplogroup, one ancient person or your own line back to the roots.' },
     { target: '.navbtn[data-page="words"]', page: 'words', title: 'Words, claims and the chance check',
-      text: 'Words lists the same meanings in Japanese, Hebrew, Yoruba, Igbo and Hausa - ＋ Get languages adds more as packs (Romance, Asian, Nigerian …). A claim keeps its source, label and confidence, and Check compares any look-alikes with what chance alone gives. Nothing is shown as proof.' },
+      text: 'Words lists the same meanings in Japanese, Hebrew, Yoruba, Igbo, Hausa and Tagalog - ＋ Get languages adds more as packs (Romance, Asian, Nigerian, the Central African forest peoples …). A claim keeps its source, label and confidence, and Check compares any look-alikes with what chance alone gives. Nothing is shown as proof.' },
     { target: '.navbtn[data-page="charts"]', page: 'charts', title: 'Charts, Notebook and Help',
       text: 'Charts draws everything (☆ Save view keeps one), Notebook keeps notes and makes reports, My DNA reads your own file on this PC only. Help (F1) has the keys and this tour again.' },
   ];

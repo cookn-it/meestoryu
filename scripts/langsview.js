@@ -106,7 +106,9 @@
           (d.rtl ? ' · right-to-left' : '') + (d.font && d.font !== 'Noto Sans' ? ' · font ' + d.font : '')),
         // v17: where it sits in its family (the Language tree chart) and the language it comes from
         Array.isArray(d.branch) && d.branch.length ? el('div', { class: 'gl-line' }, 'Line: ' + (d.family || '') + ' › ' + d.branch.join(' › ') +
-          (d.parent ? ' · comes from ' + MSU.langs.name(d.parent) : '')) : null),
+          (d.parent ? ' · comes from ' + MSU.langs.name(d.parent) : '')) : null,
+        // v21: who speaks it (the forest peoples group: each people by its own name)
+        d.people ? el('div', { class: 'gl-line' }, 'Spoken by: ' + d.people) : null),
       btns, bar, st);
     V.rows[e.id] = { st: st, bar: bar, btns: btns };
     return r;
@@ -156,6 +158,7 @@
   }
   // v19: the groups (catalog "groups": ["Nigeria"]) and their languages - the packs that name the group + the languages
   // (built in or packs) spoken in the country of that name (Nigeria: Yoruba, Igbo, Hausa)
+  function groupNote(g) { const n = (MSU.langs.catalog() || {}).groupNotes; return n && typeof n[g] === 'string' ? n[g] : ''; }
   function groupKey(g) { return String(g || '').toLowerCase().replace(/[^a-z0-9]+/g, '_'); }
   function groupsOf(list) {
     const by = new Map();
@@ -234,7 +237,7 @@
     V.box.innerHTML = '';
     V.rows = {};
     const top = el('div', { class: 'card' }, el('h2', null, 'Get languages'),
-      el('p', { class: 'muted', style: 'margin:-4px 0 10px' }, 'The five Phase 1 languages are built in. More come as language packs: one language each, with its word list, letters, typing rules and sources. ' +
+      el('p', { class: 'muted', style: 'margin:-4px 0 10px' }, MSU.langs.builtIn().length + ' languages are built in (' + MSU.langs.builtIn().map(function (d) { return d.name; }).join(', ') + '). More come as language packs: one language each, with its word list, letters, typing rules and sources. ' +
         'A pack with only ASJP\'s 40 words is marked "short list" - the chance check can only say "can\'t tell" with so few words.'),
       sourceBox());
     V.box.appendChild(top);
@@ -257,7 +260,9 @@
           title: ids.map(MSU.langs.name).join(', '), onclick: function () { getMany(ids).then(render); } }, 'Download all of ' + G.name + ' (' + ids.length + ')')
           : el('strong', null, G.name + ':'),
         el('span', { class: 'muted', style: 'font-size:12px' }, ' ' + (ids.length ? 'to get: ' + ids.map(MSU.langs.name).join(', ') : 'all of its packs are on this PC') +
-          (have.length ? ' · here already: ' + have.join(', ') : ''))));
+          (have.length ? ' · here already: ' + have.join(', ') : '')),
+        // v21: the catalog's "groupNotes" (Central African forest peoples: the name, whose languages, what is missing)
+        groupNote(G.name) ? el('div', { class: 'muted gl-groupnote', style: 'font-size:12px;margin-top:3px' }, groupNote(G.name)) : null));
     });
     famKeys.forEach(function (f) {
       const body = el('div', { class: 'gl-fambody' });

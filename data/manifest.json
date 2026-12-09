@@ -1,8 +1,8 @@
 {
   "format": "meestory-manifest",
   "formatVersion": 1,
-  "sourcesVersion": 3,
-  "made": "2026-12-09T07:21:10.989Z",
+  "sourcesVersion": 4,
+  "made": "2026-12-09T17:33:52.450Z",
   "by": "tools/fetch_sources.js",
   "languages": [
     {
@@ -34,6 +34,12 @@
       "name": "Hausa",
       "glottocode": "haus1257",
       "iso": "hau"
+    },
+    {
+      "id": "tagalog",
+      "name": "Tagalog",
+      "glottocode": "taga1270",
+      "iso": "tgl"
     }
   ],
   "datasets": [
@@ -55,7 +61,7 @@
       "version": "glottolog/glottolog: Glottolog database 5.4 as CLDF",
       "date": "2026-11-10",
       "sourceUrl": "https://github.com/glottolog/glottolog-cldf/releases/tag/v5.4",
-      "sha256": "7e546cb4b8e793fe6d67affe84d960ee89f777a5fc35b07efee10ecae4231e26",
+      "sha256": "0145a58ab2321ba083116923ca9217d9193cce70a6f70e0f5c389a9e424a78ee",
       "bytes": 2421995,
       "rows": 27275,
       "skipped": 0,
@@ -64,24 +70,24 @@
     {
       "id": "words",
       "name": "Word lists",
-      "what": "Words for Japanese, Hebrew, Yoruba, Igbo and Hausa, each with its concept (Concepticon), form, sounds and source.",
+      "what": "Words for Japanese, Hebrew, Yoruba, Igbo, Hausa and Tagalog, each with its concept (Concepticon), form, sounds and source.",
       "kind": "table",
       "file": "words.json",
       "shipped": true,
       "licence": "CC BY 4.0 (each list)",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "homepage": "https://lexibank.clld.org",
-      "citation": "Dellert, J., Daneyko, T., Münch, A. et al (2020). NorthEuraLex (Version 0.9). Lang Resources and Evaluation. https://doi.org/10.1007/s10579-019-09480-6 | Haspelmath, Martin & Tadmor, Uri (eds.) 2009. World Loanword Database. Leipzig: Max Planck Institute for Evolutionary Anthropology. (Available online at http://wold.clld.org) | Wichmann, Søren, Eric W. Holman, Cecil H. Brown, Matthew S. Dryer, and Qibin Ran (eds.). 2025. The ASJP Database (version 21).",
+      "citation": "Dellert, J., Daneyko, T., Münch, A. et al (2020). NorthEuraLex (Version 0.9). Lang Resources and Evaluation. https://doi.org/10.1007/s10579-019-09480-6 | Haspelmath, Martin & Tadmor, Uri (eds.) 2009. World Loanword Database. Leipzig: Max Planck Institute for Evolutionary Anthropology. (Available online at http://wold.clld.org) | Greenhill, S.J., Blust. R, & Gray, R.D. (2008). The Austronesian Basic Vocabulary Database: From Bioinformatics to Lexomics. Evolutionary Bioinformatics, 4:271-283. | Wichmann, Søren, Eric W. Holman, Cecil H. Brown, Matthew S. Dryer, and Qibin Ran (eds.). 2025. The ASJP Database (version 21).",
       "expect": {
         "min": 1500,
         "max": 20000
       },
-      "version": "NorthEuraLex v4.1; World Loanword Database (WOLD) v4.2; ASJP Database v21.1",
+      "version": "NorthEuraLex v4.1; World Loanword Database (WOLD) v4.2; Austronesian Basic Vocabulary Database (ABVD) v1.0; ASJP Database v21.1",
       "date": "2026-12-09",
-      "sourceUrl": "https://github.com/lexibank/northeuralex https://github.com/lexibank/wold https://github.com/lexibank/asjp",
-      "sha256": "38c9879c7d063b72d4797ef52f6034593f08d6e73a86b929c237684a9c4ffb5c",
-      "bytes": 546280,
-      "rows": 4351,
+      "sourceUrl": "https://github.com/lexibank/northeuralex https://github.com/lexibank/wold https://github.com/lexibank/abvd https://github.com/lexibank/asjp",
+      "sha256": "b6e8b33872c289019a3177ddad0e1e4135f4491b3a9c3f1832b84265eb9e2953",
+      "bytes": 603802,
+      "rows": 4927,
       "skipped": 0,
       "fetched": "2026-12-09"
     },
@@ -103,7 +109,7 @@
       "version": "PhyloTree 17.2 - mtDNA tree Build 17 including 5,435 haplogroups (18 Feb 2016)",
       "date": "2016-02-18",
       "sourceUrl": "https://github.com/genepi/phylotree-rsrs-17/releases/download/17.2/phylotree-rsrs-17.2.zip",
-      "sha256": "a79f1744190d98718392a492e023f4b7716dd9859ea8781f27ab0d3fbcb650d2",
+      "sha256": "7281368c5ec5dfa7263a6369cbbd80d2acc286666ef7ebebbfbb1e70b0dbbb9a",
       "bytes": 196024,
       "rows": 5435,
       "skipped": 0,
@@ -127,7 +133,7 @@
       "version": "world-atlas 2.0.2 (Natural Earth 1:110m)",
       "date": "2026-12-09",
       "sourceUrl": "https://github.com/topojson/world-atlas",
-      "sha256": "0e53a5d1d66628d49ba6a461b8cc1e0d0200ff2215c8879c93c1d980d24fa9c2",
+      "sha256": "97e9b39a11b8c7a8db914e42bf5c5c218d538c48197082f7e38cbd19bfc0f723",
       "bytes": 111352,
       "rows": 177,
       "skipped": 0,
@@ -199,7 +205,7 @@
       "version": "225 events (source 4232c0d5739c)",
       "date": "2026-12-09",
       "sourceUrl": "",
-      "sha256": "1fbcd835a73602a78b35b64e0e3c4b44dd249607b21c8497f157c4a016ed9401",
+      "sha256": "99296849c5169194cf0dac7f396518303a216ceee3dba96dc5cce0420025c098",
       "bytes": 64266,
       "rows": 225,
       "skipped": 0,
