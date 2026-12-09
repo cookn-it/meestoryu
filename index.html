@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MeeStory U - trace peoples with ancient DNA and haplogroup trees, compare words across languages, keep the evidence. Works offline.">
+  <meta name="theme-color" content="#11141b">
+  <title>MeeStory U</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="styles/app.css">
+  <link rel="stylesheet" href="styles/splash.css">
+</head>
+<body>
+  <!-- the app window (built by scripts/shell.js) -->
+  <div id="app" aria-hidden="false">
+    <aside id="leftbar" aria-label="Pages"></aside>
+    <header id="topbar"></header>
+    <main id="pages"></main>
+    <footer id="statusbar" role="status"></footer>
+  </div>
+
+  <!-- the animated splash (scripts/splash.js) -->
+  <div id="splash" hidden>
+    <canvas id="splash-canvas"></canvas>
+    <div id="splash-title" aria-hidden="true">
+      <div class="splash-name">MeeStory U</div>
+      <div class="splash-tagline">Trace peoples &middot; Compare words &middot; Keep the evidence</div>
+    </div>
+    <div id="splash-caption" aria-hidden="true"></div>
+    <ol id="splash-steps" aria-live="polite"></ol>
+    <div id="splash-skip">click or press any key to skip</div>
+  </div>
+
+  <!-- website self test results (index.html?selftest=1) -->
+  <div id="selftest-panel" hidden></div>
+
+  <!-- fatal start-up error -->
+  <div id="fatal" hidden></div>
+
+  <!-- libraries (classic scripts: no bundler, and the website also works from a zip / file://) -->
+  <script src="version.js"></script>
+  <script src="vendor/d3.min.js"></script>
+  <script src="vendor/d3-sankey.min.js"></script>
+  <script src="vendor/topojson-client.min.js"></script>
+  <script src="vendor/world-land-110m.js"></script>
+  <script src="vendor/tau-prolog/core.js"></script>
+  <script src="vendor/tau-prolog/lists.js"></script>
+  <script src="scripts/generated/rules_default.js"></script>
+  <script src="scripts/generated/credits.js"></script>
+  <script src="scripts/generated/examples.js"></script>
+  <script src="scripts/generated/testkits.js"></script>
+  <script src="scripts/generated/languages.js"></script>
+  <script src="scripts/generated/testpacks.js"></script>
+
+  <!-- MeeStory U -->
+  <script src="scripts/core.js"></script>
+  <script src="scripts/host.js"></script>
+  <script src="scripts/a11y.js"></script>
+  <script src="scripts/knob.js"></script>
+  <script src="scripts/settings.js"></script>
+  <script src="scripts/sources.js"></script>
+  <script src="scripts/convert.js"></script>
+  <script src="scripts/data.js"></script>
+  <script src="scripts/langs.js"></script>
+  <script src="scripts/langpick.js"></script>
+  <script src="scripts/store.js"></script>
+  <script src="scripts/scope.js"></script>
+  <script src="scripts/glow.js"></script>
+  <script src="scripts/palettes.js"></script>
+  <script src="scripts/sunburst.js"></script>
+  <script src="scripts/facts.js"></script>
+  <script src="scripts/prolog.js"></script>
+  <script src="scripts/shell.js"></script>
+  <script src="scripts/map.js"></script>
+  <script src="scripts/trees.js"></script>
+  <script src="scripts/treeview.js"></script>
+  <script src="scripts/words.js"></script>
+  <script src="scripts/wordsview.js"></script>
+  <script src="scripts/chance.js"></script>
+  <script src="scripts/journey.js"></script>
+  <script src="scripts/events.js"></script>
+  <script src="scripts/track.js"></script>
+  <script src="scripts/chartdata.js"></script>
+  <script src="scripts/charts.js"></script>
+  <script src="scripts/charts_compare.js"></script>
+  <script src="scripts/hierdata.js"></script>
+  <script src="scripts/charts_hierarchy.js"></script>
+  <script src="scripts/charts_time.js"></script>
+  <script src="scripts/ancestry.js"></script>
+  <script src="scripts/charts_ancestry.js"></script>
+  <script src="scripts/connections.js"></script>
+  <script src="scripts/charts_connections.js"></script>
+  <script src="scripts/yvsmt.js"></script>
+  <script src="scripts/mydna.js"></script>
+  <script src="scripts/mydnaview.js"></script>
+  <script src="scripts/notebook.js"></script>
+  <script src="scripts/views.js"></script>
+  <script src="scripts/report.js"></script>
+  <script src="scripts/notebookview.js"></script>
+  <script src="scripts/tour.js"></script>
+  <script src="scripts/help.js"></script>
+  <script src="scripts/downloads.js"></script>
+  <script src="scripts/langsview.js"></script>
+  <script src="scripts/splash.js"></script>
+  <script src="scripts/selftest.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>

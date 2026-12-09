@@ -1,0 +1,8 @@
+# source: a broken file for the MeeStory U self test - 3 good rows and 3 bad rows (line 5: not a number, line 7: below 0, line 8: adds up to 0.7)
+sample,population,K1,K2,K3
+BR101,Test A,0.50,0.30,0.20
+BR102,Test A,0.40,0.40,0.20
+BR103,Test A,abc,0.40,0.20
+BR104,Test B,0.10,0.10,0.80
+BR105,Test B,-0.10,0.30,0.80
+BR106,Test B,0.30,0.20,0.20

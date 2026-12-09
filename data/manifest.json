@@ -1,0 +1,234 @@
+{
+  "format": "meestory-manifest",
+  "formatVersion": 1,
+  "sourcesVersion": 3,
+  "made": "2026-12-09T07:21:10.989Z",
+  "by": "tools/fetch_sources.js",
+  "languages": [
+    {
+      "id": "japanese",
+      "name": "Japanese",
+      "glottocode": "nucl1643",
+      "iso": "jpn"
+    },
+    {
+      "id": "hebrew",
+      "name": "Hebrew",
+      "glottocode": "hebr1245",
+      "iso": "heb"
+    },
+    {
+      "id": "yoruba",
+      "name": "Yoruba",
+      "glottocode": "yoru1245",
+      "iso": "yor"
+    },
+    {
+      "id": "igbo",
+      "name": "Igbo",
+      "glottocode": "nucl1417",
+      "iso": "ibo"
+    },
+    {
+      "id": "hausa",
+      "name": "Hausa",
+      "glottocode": "haus1257",
+      "iso": "hau"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "glottolog",
+      "name": "Glottolog",
+      "what": "Every language, dialect and family: names, places, families (from the Glottolog CLDF release).",
+      "kind": "table",
+      "file": "glottolog.json",
+      "shipped": true,
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "homepage": "https://glottolog.org",
+      "citation": "Hammarström, Harald & Forkel, Robert & Haspelmath, Martin & Bank, Sebastian. 2026. Glottolog 5.4. Leipzig: Max Planck Institute for Evolutionary Anthropology. (Available online at https://glottolog.org)",
+      "expect": {
+        "min": 20000,
+        "max": 45000
+      },
+      "version": "glottolog/glottolog: Glottolog database 5.4 as CLDF",
+      "date": "2026-11-10",
+      "sourceUrl": "https://github.com/glottolog/glottolog-cldf/releases/tag/v5.4",
+      "sha256": "7e546cb4b8e793fe6d67affe84d960ee89f777a5fc35b07efee10ecae4231e26",
+      "bytes": 2421995,
+      "rows": 27275,
+      "skipped": 0,
+      "fetched": "2026-12-09"
+    },
+    {
+      "id": "words",
+      "name": "Word lists",
+      "what": "Words for Japanese, Hebrew, Yoruba, Igbo and Hausa, each with its concept (Concepticon), form, sounds and source.",
+      "kind": "table",
+      "file": "words.json",
+      "shipped": true,
+      "licence": "CC BY 4.0 (each list)",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "homepage": "https://lexibank.clld.org",
+      "citation": "Dellert, J., Daneyko, T., Münch, A. et al (2020). NorthEuraLex (Version 0.9). Lang Resources and Evaluation. https://doi.org/10.1007/s10579-019-09480-6 | Haspelmath, Martin & Tadmor, Uri (eds.) 2009. World Loanword Database. Leipzig: Max Planck Institute for Evolutionary Anthropology. (Available online at http://wold.clld.org) | Wichmann, Søren, Eric W. Holman, Cecil H. Brown, Matthew S. Dryer, and Qibin Ran (eds.). 2025. The ASJP Database (version 21).",
+      "expect": {
+        "min": 1500,
+        "max": 20000
+      },
+      "version": "NorthEuraLex v4.1; World Loanword Database (WOLD) v4.2; ASJP Database v21.1",
+      "date": "2026-12-09",
+      "sourceUrl": "https://github.com/lexibank/northeuralex https://github.com/lexibank/wold https://github.com/lexibank/asjp",
+      "sha256": "38c9879c7d063b72d4797ef52f6034593f08d6e73a86b929c237684a9c4ffb5c",
+      "bytes": 546280,
+      "rows": 4351,
+      "skipped": 0,
+      "fetched": "2026-12-09"
+    },
+    {
+      "id": "mt_tree",
+      "name": "mtDNA tree (PhyloTree Build 17)",
+      "what": "The mtDNA haplogroup tree with the mutations of each branch, rooted at the mtDNA common ancestor (RSRS).",
+      "kind": "tree",
+      "file": "mt_tree.json",
+      "shipped": true,
+      "licence": "Free to use with citation; machine-readable copy from Haplogrep (MIT)",
+      "licenceUrl": "https://github.com/genepi/phylotree-rsrs-17",
+      "homepage": "https://www.phylotree.org",
+      "citation": "van Oven M, Kayser M. 2009. Updated comprehensive phylogenetic tree of global human mitochondrial DNA variation. Hum Mutat 30(2):E386-E394. http://www.phylotree.org (Build 17, 18 Feb 2016). File: genepi/phylotree-rsrs-17 (Haplogrep).",
+      "expect": {
+        "min": 4000,
+        "max": 8000
+      },
+      "version": "PhyloTree 17.2 - mtDNA tree Build 17 including 5,435 haplogroups (18 Feb 2016)",
+      "date": "2016-02-18",
+      "sourceUrl": "https://github.com/genepi/phylotree-rsrs-17/releases/download/17.2/phylotree-rsrs-17.2.zip",
+      "sha256": "a79f1744190d98718392a492e023f4b7716dd9859ea8781f27ab0d3fbcb650d2",
+      "bytes": 196024,
+      "rows": 5435,
+      "skipped": 0,
+      "fetched": "2026-12-09"
+    },
+    {
+      "id": "world",
+      "name": "World map (Natural Earth)",
+      "what": "Country shapes for the map (Natural Earth 1:110m, via the world-atlas package).",
+      "kind": "topojson",
+      "file": "world_countries_110m.json",
+      "shipped": true,
+      "licence": "Public domain (Natural Earth); world-atlas: ISC",
+      "licenceUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "homepage": "https://www.naturalearthdata.com",
+      "citation": "Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com. TopoJSON: world-atlas by Mike Bostock.",
+      "expect": {
+        "min": 150,
+        "max": 260
+      },
+      "version": "world-atlas 2.0.2 (Natural Earth 1:110m)",
+      "date": "2026-12-09",
+      "sourceUrl": "https://github.com/topojson/world-atlas",
+      "sha256": "0e53a5d1d66628d49ba6a461b8cc1e0d0200ff2215c8879c93c1d980d24fa9c2",
+      "bytes": 111352,
+      "rows": 177,
+      "skipped": 0,
+      "fetched": "2026-12-09"
+    },
+    {
+      "id": "y_tree",
+      "name": "Y-DNA tree (YFull YTree)",
+      "what": "The Y-DNA haplogroup tree with SNPs and age estimates (formed / TMRCA, years ago).",
+      "kind": "tree",
+      "file": "y_tree.json",
+      "shipped": false,
+      "licence": "No open licence stated - downloaded on your PC, not shipped",
+      "licenceUrl": "https://github.com/YFullTeam/YTree",
+      "homepage": "https://www.yfull.com/tree/",
+      "citation": "YFull YTree (https://www.yfull.com/tree/). Age estimates: Adamov D, et al. 2015. Defining a New Rate Constant for Y-Chromosome SNPs based on Full Sequencing Data. Russian Journal of Genetic Genealogy 7(1):68-89.",
+      "expect": {
+        "min": 10000,
+        "max": 400000
+      },
+      "version": null,
+      "date": null,
+      "sourceUrl": "https://raw.githubusercontent.com/YFullTeam/YTree/master/current_tree.json",
+      "sha256": null,
+      "rows": null,
+      "skipped": null,
+      "approxMB": 15,
+      "note": "Downloaded once by the app on the user's PC (not shipped)."
+    },
+    {
+      "id": "aadr",
+      "name": "Ancient DNA samples (AADR)",
+      "what": "Ancient (and some modern) people with genome-wide data: place, date, Y and mt haplogroups, publication.",
+      "kind": "table",
+      "file": "aadr.json",
+      "shipped": false,
+      "licence": "Harvard Dataverse terms - downloaded on your PC, not shipped",
+      "licenceUrl": "https://doi.org/10.7910/DVN/FFIDCW",
+      "homepage": "https://reich.hms.harvard.edu/allen-ancient-dna-resource-aadr-downloadable-genotypes-present-day-and-ancient-dna-data",
+      "citation": "Mallick S, Micco A, Mah M, et al. 2024. The Allen Ancient DNA Resource (AADR) a curated compendium of ancient human genomes. Sci Data 11:182. https://doi.org/10.1038/s41597-024-03031-7. Data: Harvard Dataverse https://doi.org/10.7910/DVN/FFIDCW",
+      "expect": {
+        "min": 5000,
+        "max": 250000
+      },
+      "version": null,
+      "date": null,
+      "sourceUrl": "https://doi.org/10.7910/DVN/FFIDCW",
+      "sha256": null,
+      "rows": null,
+      "skipped": null,
+      "approxMB": 30,
+      "note": "Downloaded once by the app on the user's PC (not shipped)."
+    },
+    {
+      "id": "events",
+      "name": "What happened (events list)",
+      "what": "Events from 60,000 years ago to today for the Map's \"What happened\" box: migrations, peoples, languages and writing, climate, history. Each has a date, a place, how sure it is and its own source. Context, not proof.",
+      "kind": "table",
+      "file": "events.json",
+      "shipped": true,
+      "licence": "MeeStory U's own text (© Cook'N-IT, same terms as the app - LICENSES\\meestoryu.txt); every event names its own source",
+      "licenceUrl": "",
+      "homepage": "",
+      "citation": "MeeStory U events list (Cook'N-IT, 2026). Each event cites its own source (paper DOI or reference page) - cite those for the facts.",
+      "expect": {
+        "min": 100,
+        "max": 2000
+      },
+      "version": "225 events (source 4232c0d5739c)",
+      "date": "2026-12-09",
+      "sourceUrl": "",
+      "sha256": "1fbcd835a73602a78b35b64e0e3c4b44dd249607b21c8497f157c4a016ed9401",
+      "bytes": 64266,
+      "rows": 225,
+      "skipped": 0,
+      "fetched": "2026-12-09",
+      "srcSha": "4232c0d5739ca6dda8782d91be377f653741dfc3a6618b8fc05c1e5359e8192c"
+    },
+    {
+      "id": "y_snps",
+      "name": "Y-DNA marker positions (Yleaf, hg19)",
+      "what": "Where each Y-DNA SNP sits on the Y chromosome (build 37 / hg19), its two bases and its YFull branch. Only My DNA uses it (your Y-DNA result).",
+      "kind": "table",
+      "file": "y_snps.json",
+      "shipped": false,
+      "licence": "Yleaf repository (GPL-3.0 licence file; MIT in its setup file) - not clear for re-sharing, so downloaded on your PC, not shipped",
+      "licenceUrl": "https://github.com/genid/Yleaf",
+      "homepage": "https://github.com/genid/Yleaf",
+      "citation": "Ralf A, Montiel González D, Zhong K, Kayser M. 2018. Yleaf: Software for Human Y-Chromosomal Haplogroup Inference from Next-Generation Sequencing Data. Mol Biol Evol 35(5):1291-1294. https://doi.org/10.1093/molbev/msy032. Positions file: github.com/genid/Yleaf (yleaf/data/hg19/new_positions.txt, YFull branch names).",
+      "expect": {
+        "min": 100000,
+        "max": 1000000
+      },
+      "version": null,
+      "date": null,
+      "sourceUrl": "https://raw.githubusercontent.com/genid/Yleaf/master/yleaf/data/hg19/new_positions.txt",
+      "sha256": null,
+      "rows": null,
+      "skipped": null,
+      "approxMB": 10,
+      "note": "Downloaded once by the app on the user's PC (not shipped)."
+    }
+  ]
+}

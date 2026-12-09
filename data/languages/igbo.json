@@ -1,0 +1,109 @@
+{
+ "format": "meestory-language",
+ "formatVersion": 1,
+ "id": "igbo",
+ "name": "Igbo",
+ "glottocode": "nucl1417",
+ "iso": "ibo",
+ "family": "Atlantic-Congo",
+ "familyAtom": "niger_congo",
+ "countries": [
+  "nigeria"
+ ],
+ "place": [
+  7.5,
+  6.4
+ ],
+ "scripts": [
+  "latin"
+ ],
+ "rtl": false,
+ "htmlLang": "ig",
+ "font": "Noto Sans",
+ "transcription": "ipa",
+ "letters": [
+  "ị",
+  "ọ",
+  "ụ",
+  "ṅ",
+  "Ị",
+  "Ọ",
+  "Ụ",
+  "Ṅ",
+  "́",
+  "̀",
+  "̄"
+ ],
+ "lettersNote": "",
+ "editor": {
+  "script": "ọ̀rọ̀",
+  "scriptHint": "with tone marks and dots if you have them",
+  "translit": "oro"
+ },
+ "typing": {
+  "fromKana": false,
+  "scriptLetters": {},
+  "scriptStrip": "",
+  "replace": [
+   [
+    "ch",
+    "tʃ"
+   ],
+   [
+    "sh",
+    "ʃ"
+   ],
+   [
+    "gh",
+    "ɣ"
+   ],
+   [
+    "gw",
+    "gʷ"
+   ],
+   [
+    "kw",
+    "kʷ"
+   ],
+   [
+    "nw",
+    "ŋʷ"
+   ],
+   [
+    "ny",
+    "ɲ"
+   ],
+   [
+    "ṅ",
+    "ŋ"
+   ],
+   [
+    "j",
+    "dʒ"
+   ],
+   [
+    "y",
+    "j"
+   ]
+  ]
+ },
+ "soundClasses": {},
+ "words": {
+  "lists": [
+   "ASJP"
+  ],
+  "spellingFrom": []
+ },
+ "splash": {
+  "key": "akụkọ",
+  "words": [
+   "mmiri",
+   "nne"
+  ],
+  "offset": [
+   48,
+   22
+  ],
+  "arcs": []
+ }
+}

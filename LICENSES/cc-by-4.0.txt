@@ -1,0 +1,13 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/   (full legal text: https://creativecommons.org/licenses/by/4.0/legalcode)
+
+Used by these datasets shipped inside MeeStory U (converted into MeeStory U's data format - the values are not changed,
+only the layout; rows that could not be read are listed as "skipped" on the Sources page):
+- Glottolog (CLDF) - Hammarström, Forkel, Haspelmath & Bank, Max Planck Institute for Evolutionary Anthropology. https://glottolog.org
+- NorthEuraLex (Lexibank CLDF) - Dellert et al. 2020. https://doi.org/10.1007/s10579-019-09480-6
+- World Loanword Database / WOLD (Lexibank CLDF) - Haspelmath & Tadmor (eds.) 2009. https://wold.clld.org
+- ASJP Database (Lexibank CLDF) - Wichmann, Holman, Brown, Dryer & Ran (eds.). https://asjp.clld.org
+
+You are free to share and adapt the material for any purpose, even commercially, as long as you give appropriate
+credit, provide a link to the licence, and indicate if changes were made. The exact version, source and citation of
+each dataset are on MeeStory U's Sources page and in web\data\manifest.json.

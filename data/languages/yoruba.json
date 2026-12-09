@@ -1,0 +1,91 @@
+{
+ "format": "meestory-language",
+ "formatVersion": 1,
+ "id": "yoruba",
+ "name": "Yoruba",
+ "glottocode": "yoru1245",
+ "iso": "yor",
+ "family": "Atlantic-Congo",
+ "familyAtom": "niger_congo",
+ "countries": [
+  "nigeria",
+  "benin"
+ ],
+ "place": [
+  3.9,
+  7.4
+ ],
+ "scripts": [
+  "latin"
+ ],
+ "rtl": false,
+ "htmlLang": "yo",
+ "font": "Noto Sans",
+ "transcription": "ipa",
+ "letters": [
+  "ẹ",
+  "ọ",
+  "ṣ",
+  "Ẹ",
+  "Ọ",
+  "Ṣ",
+  "́",
+  "̀",
+  "̄",
+  "ń",
+  "ǹ"
+ ],
+ "lettersNote": "",
+ "editor": {
+  "script": "ọ̀rọ̀",
+  "scriptHint": "with tone marks and dots if you have them",
+  "translit": "oro"
+ },
+ "typing": {
+  "fromKana": false,
+  "scriptLetters": {},
+  "scriptStrip": "",
+  "replace": [
+   [
+    "ṣ",
+    "ʃ"
+   ],
+   [
+    "p",
+    "kp"
+   ],
+   [
+    "j",
+    "dʒ"
+   ],
+   [
+    "y",
+    "j"
+   ]
+  ]
+ },
+ "soundClasses": {},
+ "words": {
+  "lists": [
+   "ASJP"
+  ],
+  "spellingFrom": []
+ },
+ "splash": {
+  "key": "ìtàn",
+  "words": [
+   "omi",
+   "ìyá"
+  ],
+  "offset": [
+   -50,
+   18
+  ],
+  "arcs": [
+   [
+    "igbo",
+    4
+   ]
+  ]
+ }
+}

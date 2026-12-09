@@ -1,0 +1,118 @@
+{
+ "format": "meestory-language",
+ "formatVersion": 1,
+ "id": "japanese",
+ "name": "Japanese",
+ "glottocode": "nucl1643",
+ "iso": "jpn",
+ "family": "Japonic",
+ "familyAtom": "japonic",
+ "countries": [
+  "japan"
+ ],
+ "place": [
+  139.7,
+  35.7
+ ],
+ "scripts": [
+  "kana",
+  "kanji"
+ ],
+ "rtl": false,
+ "htmlLang": "ja",
+ "font": "Noto Sans JP",
+ "transcription": "romaji",
+ "letters": [
+  "ā",
+  "ī",
+  "ū",
+  "ē",
+  "ō"
+ ],
+ "lettersNote": "",
+ "editor": {
+  "script": "目 / め",
+  "scriptHint": "kanji or kana",
+  "translit": "me (romaji)"
+ },
+ "typing": {
+  "fromKana": true,
+  "scriptLetters": {},
+  "scriptStrip": "",
+  "replace": [
+   [
+    "ā",
+    "aa"
+   ],
+   [
+    "ī",
+    "ii"
+   ],
+   [
+    "ū",
+    "uu"
+   ],
+   [
+    "ē",
+    "ee"
+   ],
+   [
+    "ō",
+    "oo"
+   ],
+   [
+    "n'",
+    "n"
+   ],
+   [
+    "ch",
+    "tɕ"
+   ],
+   [
+    "sh",
+    "ɕ"
+   ],
+   [
+    "j",
+    "dʑ"
+   ],
+   [
+    "y",
+    "j"
+   ],
+   [
+    "f",
+    "ɸ"
+   ],
+   [
+    "r",
+    "ɾ"
+   ]
+  ]
+ },
+ "soundClasses": {},
+ "words": {
+  "lists": [
+   "NorthEuraLex",
+   "ASJP"
+  ],
+  "spellingFrom": []
+ },
+ "splash": {
+  "key": "ものがたり",
+  "words": [
+   "みず",
+   "はは"
+  ],
+  "offset": [
+   0,
+   -24
+  ],
+  "arcs": [
+   [
+    "hebrew",
+    0
+   ]
+  ]
+ }
+}

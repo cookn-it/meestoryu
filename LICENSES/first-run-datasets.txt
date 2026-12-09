@@ -1,0 +1,16 @@
+Datasets MeeStory U downloads once on the user's PC (NOT shipped inside the app)
+
+These have no licence that clearly allows sharing copies, so MeeStory U never ships them. On first run it downloads
+them straight from the source, converts them on the user's PC and keeps them in the data folder.
+
+- YFull YTree (Y-DNA haplogroup tree). https://www.yfull.com/tree/  File: github.com/YFullTeam/YTree current_tree.json
+  Age estimates: Adamov D, et al. 2015. Russian Journal of Genetic Genealogy 7(1):68-89.
+- Allen Ancient DNA Resource (AADR) - sample annotations (.anno). Harvard Dataverse https://doi.org/10.7910/DVN/FFIDCW
+  Cite: Mallick S, et al. 2024. The Allen Ancient DNA Resource (AADR) a curated compendium of ancient human genomes.
+  Sci Data 11:182. https://doi.org/10.1038/s41597-024-03031-7 - plus the original publication of each sample
+  (shown with every sample).
+- Yleaf Y-DNA marker positions (hg19), for My DNA (MeeStory U v11). Downloaded only when the user asks (My DNA page).
+  File: github.com/genid/Yleaf  yleaf/data/hg19/new_positions.txt (the repository has a GPL-3.0 licence file and says MIT
+  in its setup file - not clear enough to share copies). Cite: Ralf A, Montiel Gonzalez D, Zhong K, Kayser M. 2018.
+  Yleaf: Software for Human Y-Chromosomal Haplogroup Inference from Next-Generation Sequencing Data.
+  Mol Biol Evol 35(5):1291-1294. https://doi.org/10.1093/molbev/msy032

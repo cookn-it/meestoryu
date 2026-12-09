@@ -1,0 +1,3559 @@
+{
+ "format": "meestory-language-catalog",
+ "formatVersion": 1,
+ "note": "MeeStory U v19. builtIn = the five Phase 1 languages (their words ship in web\\data\\words.json). languages = the ones you can download (packs). tools\\make_packs.js makes the packs from this list. branch = the line below the family (the Language tree chart); parent = the MeeStory U language it comes from (Latin -> Romance). A from entry with borrowings: true also reads the list's borrowings.csv (WOLD: borrowed from which language). v18: a from entry may list doculects (the word list's own Language_IDs to take, when its Glottocodes are dialects or it has several lists of one language); romanize = \"pinyin\" (Mandarin: a roman column made with the pack) or \"rr\" (Korean: Revised Romanization made from the Hangul in the app); fontFile.subsets = a CJK font that comes in pieces (only the pieces the pack's characters need go in). v19: groups = the button lists a language joins in Get languages besides its family (\"Nigeria\": \"Download all of Nigeria\"); the six v19 Nigerian packs (Kanuri = WOLD with its loanword labels; Efik, Tiv, Izon, Fulfulde, Edo = ASJP's 40-word lists, short lists).",
+ "builtIn": [
+  "japanese",
+  "hebrew",
+  "yoruba",
+  "igbo",
+  "hausa"
+ ],
+ "parts": {
+  "northeuralex": {
+   "name": "NorthEuraLex",
+   "repo": "lexibank/northeuralex",
+   "approxMB": 13.5,
+   "homepage": "http://northeuralex.org",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "citation": "Dellert, J., Daneyko, T., Münch, A. et al (2020). NorthEuraLex (Version 0.9). Language Resources and Evaluation. https://doi.org/10.1007/s10579-019-09480-6"
+  },
+  "wold": {
+   "name": "World Loanword Database (WOLD)",
+   "repo": "lexibank/wold",
+   "approxMB": 17.5,
+   "homepage": "https://wold.clld.org",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "citation": "Haspelmath, Martin & Tadmor, Uri (eds.) 2009. World Loanword Database. Leipzig: Max Planck Institute for Evolutionary Anthropology. https://wold.clld.org",
+   "borrowingsMB": 1.7
+  },
+  "asjp": {
+   "name": "ASJP Database",
+   "repo": "lexibank/asjp",
+   "approxMB": 55,
+   "homepage": "https://asjp.clld.org",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "citation": "Wichmann, Søren, Eric W. Holman, Cecil H. Brown, Matthew S. Dryer, and Qibin Ran (eds.). The ASJP Database. https://asjp.clld.org"
+  },
+  "leejaponic": {
+   "name": "Lee & Hasegawa Japonic",
+   "repo": "lexibank/leejaponic",
+   "approxMB": 1.1,
+   "homepage": "https://github.com/lexibank/leejaponic",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "citation": "Lee, Sean and Hasegawa, Toshikazu (2011). Bayesian phylogenetic analysis supports an agricultural origin of Japonic languages. Proceedings of the Royal Society B 278(1725): 3662-3669. https://doi.org/10.1098/rspb.2011.0518"
+  },
+  "abvd": {
+   "name": "Austronesian Basic Vocabulary Database (ABVD)",
+   "repo": "lexibank/abvd",
+   "approxMB": 25.7,
+   "homepage": "https://abvd.eva.mpg.de",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "citation": "Greenhill, S.J., Blust, R. & Gray, R.D. (2008). The Austronesian Basic Vocabulary Database: From Bioinformatics to Lexomics. Evolutionary Bioinformatics 4: 271-283."
+  }
+ },
+ "languages": [
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "english",
+   "name": "English",
+   "glottocode": "stan1293",
+   "iso": "eng",
+   "family": "Indo-European",
+   "familyAtom": "indo_european",
+   "branch": [
+    "Germanic"
+   ],
+   "parent": "",
+   "countries": [
+    "united_kingdom",
+    "united_states",
+    "ireland",
+    "australia"
+   ],
+   "place": [
+    -1,
+    53
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "rtl": false,
+   "htmlLang": "en",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [],
+   "lettersNote": "English uses plain Latin letters. The sounds come from the IPA in the list; for what you type, sh ch th ng j y are read as sounds.",
+   "editor": {
+    "script": "eye",
+    "scriptHint": "the usual spelling",
+    "translit": "ai (rough sounds)"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "sh",
+      "ʃ"
+     ],
+     [
+      "ch",
+      "tʃ"
+     ],
+     [
+      "th",
+      "θ"
+     ],
+     [
+      "ng",
+      "ŋ"
+     ],
+     [
+      "j",
+      "dʒ"
+     ],
+     [
+      "y",
+      "j"
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "NorthEuraLex"
+    ],
+    "spellingFrom": []
+   },
+   "from": [
+    {
+     "part": "northeuralex",
+     "primary": true
+    }
+   ],
+   "approxWords": 1000
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "arabic",
+   "name": "Arabic (Standard)",
+   "glottocode": "stan1318",
+   "iso": "arb",
+   "family": "Afro-Asiatic",
+   "familyAtom": "afroasiatic",
+   "countries": [
+    "egypt",
+    "saudi_arabia",
+    "iraq",
+    "morocco"
+   ],
+   "place": [
+    43.85,
+    27.96
+   ],
+   "scripts": [
+    "arabic"
+   ],
+   "rtl": true,
+   "htmlLang": "ar",
+   "font": "Noto Sans Arabic",
+   "transcription": "ipa",
+   "letters": [
+    "ʔ",
+    "ʕ",
+    "ħ",
+    "θ",
+    "ð",
+    "ɣ",
+    "ā",
+    "ī",
+    "ū"
+   ],
+   "lettersNote": "Arabic script: type with the Windows Arabic keyboard (or paste). Latin: kh gh sh th dh, ' = hamza, ` = ayn.",
+   "editor": {
+    "script": "عين",
+    "scriptHint": "Arabic letters show right-to-left",
+    "translit": "ʕayn"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {
+     "ا": "a",
+     "أ": "ʔ",
+     "إ": "ʔ",
+     "آ": "ʔa",
+     "ء": "ʔ",
+     "ؤ": "ʔ",
+     "ئ": "ʔ",
+     "ب": "b",
+     "ت": "t",
+     "ث": "θ",
+     "ج": "dʒ",
+     "ح": "ħ",
+     "خ": "x",
+     "د": "d",
+     "ذ": "ð",
+     "ر": "r",
+     "ز": "z",
+     "س": "s",
+     "ش": "ʃ",
+     "ص": "s",
+     "ض": "d",
+     "ط": "t",
+     "ظ": "ð",
+     "ع": "ʕ",
+     "غ": "ɣ",
+     "ف": "f",
+     "ق": "q",
+     "ك": "k",
+     "ل": "l",
+     "م": "m",
+     "ن": "n",
+     "ه": "h",
+     "ة": "a",
+     "و": "w",
+     "ي": "j",
+     "ى": "a"
+    },
+    "scriptStrip": "[ً-ٰٟـ]",
+    "replace": [
+     [
+      "ā",
+      "aa"
+     ],
+     [
+      "ī",
+      "ii"
+     ],
+     [
+      "ū",
+      "uu"
+     ],
+     [
+      "kh",
+      "x"
+     ],
+     [
+      "gh",
+      "ɣ"
+     ],
+     [
+      "sh",
+      "ʃ"
+     ],
+     [
+      "th",
+      "θ"
+     ],
+     [
+      "dh",
+      "ð"
+     ],
+     [
+      "['’]",
+      "ʔ"
+     ],
+     [
+      "`",
+      "ʕ"
+     ],
+     [
+      "j",
+      "dʒ"
+     ],
+     [
+      "y",
+      "j"
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "NorthEuraLex"
+    ],
+    "spellingFrom": []
+   },
+   "from": [
+    {
+     "part": "northeuralex",
+     "primary": true
+    }
+   ],
+   "approxWords": 1140,
+   "fontFile": {
+    "family": "Noto Sans Arabic",
+    "pkg": "noto-sans-arabic",
+    "file": "noto-sans-arabic-arabic-400-normal.woff2",
+    "licence": "OFL-1.1"
+   }
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "turkish",
+   "name": "Turkish",
+   "glottocode": "nucl1301",
+   "iso": "tur",
+   "family": "Turkic",
+   "familyAtom": "turkic",
+   "countries": [
+    "turkey",
+    "cyprus"
+   ],
+   "place": [
+    32.87,
+    39.87
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "rtl": false,
+   "htmlLang": "tr",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "ç",
+    "ğ",
+    "ı",
+    "İ",
+    "ö",
+    "ş",
+    "ü",
+    "Ç",
+    "Ğ",
+    "Ö",
+    "Ş",
+    "Ü"
+   ],
+   "lettersNote": "",
+   "editor": {
+    "script": "göz",
+    "scriptHint": "Turkish spelling",
+    "translit": "göz"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "j",
+      "ʒ"
+     ],
+     [
+      "y",
+      "j"
+     ],
+     [
+      "ü",
+      "y"
+     ],
+     [
+      "ö",
+      "ø"
+     ],
+     [
+      "ı",
+      "ɯ"
+     ],
+     [
+      "ç",
+      "tʃ"
+     ],
+     [
+      "ş",
+      "ʃ"
+     ],
+     [
+      "c",
+      "dʒ"
+     ],
+     [
+      "ğ",
+      ""
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "NorthEuraLex"
+    ],
+    "spellingFrom": []
+   },
+   "from": [
+    {
+     "part": "northeuralex",
+     "primary": true
+    }
+   ],
+   "approxWords": 1250
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "swahili",
+   "name": "Swahili",
+   "glottocode": "swah1253",
+   "iso": "swh",
+   "family": "Atlantic-Congo",
+   "familyAtom": "niger_congo",
+   "countries": [
+    "tanzania",
+    "kenya",
+    "uganda",
+    "dr_congo"
+   ],
+   "place": [
+    39,
+    -6.5
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "rtl": false,
+   "htmlLang": "sw",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [],
+   "lettersNote": "Swahili uses plain Latin letters (ng' = ŋ, ny = ɲ).",
+   "editor": {
+    "script": "jicho",
+    "scriptHint": "Swahili spelling",
+    "translit": "jicho"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ng['’]",
+      "ŋ"
+     ],
+     [
+      "ny",
+      "ɲ"
+     ],
+     [
+      "ch",
+      "tʃ"
+     ],
+     [
+      "sh",
+      "ʃ"
+     ],
+     [
+      "th",
+      "θ"
+     ],
+     [
+      "dh",
+      "ð"
+     ],
+     [
+      "gh",
+      "ɣ"
+     ],
+     [
+      "j",
+      "dʒ"
+     ],
+     [
+      "y",
+      "j"
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "WOLD"
+    ],
+    "spellingFrom": [
+     "wold"
+    ]
+   },
+   "from": [
+    {
+     "part": "wold",
+     "primary": true
+    }
+   ],
+   "approxWords": 1830
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "ewe",
+   "name": "Ewe",
+   "glottocode": "ewee1241",
+   "iso": "ewe",
+   "family": "Atlantic-Congo",
+   "familyAtom": "niger_congo",
+   "countries": [
+    "ghana",
+    "togo"
+   ],
+   "place": [
+    0.42,
+    6.33
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "rtl": false,
+   "htmlLang": "ee",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "ɖ",
+    "ƒ",
+    "ɣ",
+    "ŋ",
+    "ɔ",
+    "ɛ",
+    "ʋ",
+    "Ɖ",
+    "Ƒ",
+    "Ɣ",
+    "Ŋ",
+    "Ɔ",
+    "Ɛ",
+    "Ʋ",
+    "́",
+    "̀",
+    "̄"
+   ],
+   "lettersNote": "",
+   "editor": {
+    "script": "ŋkú",
+    "scriptHint": "with tone marks if you have them",
+    "translit": "nku"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ny",
+      "ɲ"
+     ],
+     [
+      "ƒ",
+      "ɸ"
+     ],
+     [
+      "y",
+      "j"
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "ASJP"
+    ],
+    "spellingFrom": []
+   },
+   "from": [
+    {
+     "part": "asjp",
+     "primary": true
+    }
+   ],
+   "approxWords": 40
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "latin",
+   "name": "Latin",
+   "glottocode": "lati1261",
+   "iso": "lat",
+   "family": "Indo-European",
+   "familyAtom": "indo_european",
+   "branch": [
+    "Italic",
+    "Latin → Romance"
+   ],
+   "parent": "",
+   "countries": [],
+   "place": [
+    12.45,
+    41.9
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "rtl": false,
+   "htmlLang": "la",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "ā",
+    "ē",
+    "ī",
+    "ō",
+    "ū",
+    "ȳ",
+    "Ā",
+    "Ē",
+    "Ī",
+    "Ō",
+    "Ū"
+   ],
+   "lettersNote": "Classical Latin as NorthEuraLex writes it (long vowels with a line: ā ē ī ō ū). Typed: c = k, v = w, qu = kw, ae = ai.",
+   "editor": {
+    "script": "oculus",
+    "scriptHint": "Latin spelling (long vowels ā ē ī ō ū if you have them)",
+    "translit": "oculus"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ā",
+      "aː"
+     ],
+     [
+      "ē",
+      "eː"
+     ],
+     [
+      "ī",
+      "iː"
+     ],
+     [
+      "ō",
+      "oː"
+     ],
+     [
+      "ū",
+      "uː"
+     ],
+     [
+      "ȳ",
+      "yː"
+     ],
+     [
+      "qu",
+      "kw"
+     ],
+     [
+      "ph",
+      "f"
+     ],
+     [
+      "th",
+      "t"
+     ],
+     [
+      "ch",
+      "k"
+     ],
+     [
+      "rh",
+      "r"
+     ],
+     [
+      "ae",
+      "ai"
+     ],
+     [
+      "oe",
+      "oi"
+     ],
+     [
+      "gn",
+      "ŋn"
+     ],
+     [
+      "x",
+      "ks"
+     ],
+     [
+      "c",
+      "k"
+     ],
+     [
+      "(^|\\s)i(?=[aeiou])",
+      "$1j"
+     ],
+     [
+      "v",
+      "w"
+     ],
+     [
+      "y",
+      "i"
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "NorthEuraLex"
+    ],
+    "spellingFrom": []
+   },
+   "from": [
+    {
+     "part": "northeuralex",
+     "primary": true
+    }
+   ],
+   "approxWords": 1095
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "spanish",
+   "name": "Spanish",
+   "glottocode": "stan1288",
+   "iso": "spa",
+   "family": "Indo-European",
+   "familyAtom": "indo_european",
+   "branch": [
+    "Italic",
+    "Latin → Romance",
+    "Romance",
+    "Ibero-Romance"
+   ],
+   "parent": "latin",
+   "countries": [
+    "spain",
+    "mexico",
+    "argentina",
+    "colombia"
+   ],
+   "place": [
+    -3.7,
+    40.4
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "rtl": false,
+   "htmlLang": "es",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "á",
+    "é",
+    "í",
+    "ó",
+    "ú",
+    "ñ",
+    "ü",
+    "Á",
+    "É",
+    "Í",
+    "Ó",
+    "Ú",
+    "Ñ"
+   ],
+   "lettersNote": "Typed (Castilian): ll = ʝ, ñ = ɲ, j and g before e/i = x, c before e/i and z = θ, v = b, h is silent.",
+   "editor": {
+    "script": "ojo",
+    "scriptHint": "Spanish spelling",
+    "translit": "ojo"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "x",
+      "ks"
+     ],
+     [
+      "ch",
+      "tʃ"
+     ],
+     [
+      "ll",
+      "ʝ"
+     ],
+     [
+      "ñ",
+      "ɲ"
+     ],
+     [
+      "qu(?=[eiéí])",
+      "k"
+     ],
+     [
+      "gu(?=[eiéí])",
+      "g"
+     ],
+     [
+      "gü",
+      "gw"
+     ],
+     [
+      "c(?=[eiéí])",
+      "θ"
+     ],
+     [
+      "z",
+      "θ"
+     ],
+     [
+      "c",
+      "k"
+     ],
+     [
+      "g(?=[eiéí])",
+      "x"
+     ],
+     [
+      "j",
+      "x"
+     ],
+     [
+      "h",
+      ""
+     ],
+     [
+      "rr",
+      "r"
+     ],
+     [
+      "y(?=[aeiouyáéíóúâêôãõàèìòùëïüœăîæ])",
+      "ʝ"
+     ],
+     [
+      "y",
+      "i"
+     ],
+     [
+      "v",
+      "b"
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "NorthEuraLex"
+    ],
+    "spellingFrom": []
+   },
+   "from": [
+    {
+     "part": "northeuralex",
+     "primary": true
+    }
+   ],
+   "approxWords": 1210
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "portuguese",
+   "name": "Portuguese",
+   "glottocode": "port1283",
+   "iso": "por",
+   "family": "Indo-European",
+   "familyAtom": "indo_european",
+   "branch": [
+    "Italic",
+    "Latin → Romance",
+    "Romance",
+    "Ibero-Romance"
+   ],
+   "parent": "latin",
+   "countries": [
+    "portugal",
+    "brazil",
+    "angola",
+    "mozambique"
+   ],
+   "place": [
+    -8.1,
+    39.9
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "rtl": false,
+   "htmlLang": "pt",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "á",
+    "é",
+    "í",
+    "ó",
+    "ú",
+    "â",
+    "ê",
+    "ô",
+    "ã",
+    "õ",
+    "à",
+    "ç",
+    "Á",
+    "É",
+    "Â",
+    "Ê",
+    "Ô",
+    "Ã",
+    "Õ",
+    "Ç"
+   ],
+   "lettersNote": "Typed (European Portuguese): lh = ʎ, nh = ɲ, ch and x = ʃ, j and g before e/i = ʒ, ç = s, rr and a first r = ʁ (counted as an r), h is silent.",
+   "editor": {
+    "script": "olho",
+    "scriptHint": "Portuguese spelling",
+    "translit": "olho"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "lh",
+      "ʎ"
+     ],
+     [
+      "nh",
+      "ɲ"
+     ],
+     [
+      "ch",
+      "ʃ"
+     ],
+     [
+      "rr",
+      "ʁ"
+     ],
+     [
+      "(^|\\s)r",
+      "$1ʁ"
+     ],
+     [
+      "qu(?=[eiéêí])",
+      "k"
+     ],
+     [
+      "gu(?=[eiéêí])",
+      "g"
+     ],
+     [
+      "ç",
+      "s"
+     ],
+     [
+      "c(?=[eiéêí])",
+      "s"
+     ],
+     [
+      "c",
+      "k"
+     ],
+     [
+      "g(?=[eiéêí])",
+      "ʒ"
+     ],
+     [
+      "j",
+      "ʒ"
+     ],
+     [
+      "x",
+      "ʃ"
+     ],
+     [
+      "h",
+      ""
+     ],
+     [
+      "ão",
+      "ɐ̃w"
+     ],
+     [
+      "õe",
+      "õj"
+     ],
+     [
+      "ãe",
+      "ɐ̃j"
+     ],
+     [
+      "([aeiouyáéíóúâêôãõàèìòùëïüœăîæ])s(?=[aeiouyáéíóúâêôãõàèìòùëïüœăîæ])",
+      "$1z"
+     ]
+    ]
+   },
+   "soundClasses": {
+    "ʁ": "R"
+   },
+   "words": {
+    "lists": [
+     "NorthEuraLex"
+    ],
+    "spellingFrom": []
+   },
+   "from": [
+    {
+     "part": "northeuralex",
+     "primary": true
+    }
+   ],
+   "approxWords": 1245
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "french",
+   "name": "French",
+   "glottocode": "stan1290",
+   "iso": "fra",
+   "family": "Indo-European",
+   "familyAtom": "indo_european",
+   "branch": [
+    "Italic",
+    "Latin → Romance",
+    "Romance",
+    "Gallo-Romance"
+   ],
+   "parent": "latin",
+   "countries": [
+    "france",
+    "belgium",
+    "switzerland",
+    "canada"
+   ],
+   "place": [
+    2.0,
+    48.0
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "rtl": false,
+   "htmlLang": "fr",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "é",
+    "è",
+    "ê",
+    "ë",
+    "à",
+    "â",
+    "î",
+    "ï",
+    "ô",
+    "ù",
+    "û",
+    "ü",
+    "ç",
+    "œ",
+    "æ",
+    "É",
+    "È",
+    "À",
+    "Ç",
+    "Œ"
+   ],
+   "lettersNote": "Typed: a rough reading of French spelling - silent last letters dropped, an/en = ɑ̃, on = ɔ̃, in = ɛ̃, ch = ʃ, gn = ɲ, j and g before e/i = ʒ, r = ʁ (counted as an r).",
+   "editor": {
+    "script": "œil",
+    "scriptHint": "French spelling",
+    "translit": "œil"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "eau",
+      "o"
+     ],
+     [
+      "au",
+      "o"
+     ],
+     [
+      "oi",
+      "wa"
+     ],
+     [
+      "ou",
+      "u"
+     ],
+     [
+      "ch",
+      "ʃ"
+     ],
+     [
+      "gn",
+      "ɲ"
+     ],
+     [
+      "ph",
+      "f"
+     ],
+     [
+      "th",
+      "t"
+     ],
+     [
+      "qu",
+      "k"
+     ],
+     [
+      "gu(?=[eiéèêy])",
+      "g"
+     ],
+     [
+      "ç",
+      "s"
+     ],
+     [
+      "c(?=[eiéèêy])",
+      "s"
+     ],
+     [
+      "c",
+      "k"
+     ],
+     [
+      "g(?=[eiéèêy])",
+      "ʒ"
+     ],
+     [
+      "j",
+      "ʒ"
+     ],
+     [
+      "h",
+      ""
+     ],
+     [
+      "([aeouœ])ill?(?=\\s|$)",
+      "$1j"
+     ],
+     [
+      "([aeouœ])ill(?=[aeiouéè])",
+      "$1j"
+     ],
+     [
+      "ill",
+      "ij"
+     ],
+     [
+      "ll",
+      "l"
+     ],
+     [
+      "(?:s|t|d|x|z|p)(?=\\s|$)",
+      ""
+     ],
+     [
+      "(.)e(?=\\s|$)",
+      "$1"
+     ],
+     [
+      "(?:ain|ein|aim)(?![aeiouyéèên])",
+      "ɛ̃"
+     ],
+     [
+      "(?:an|en)(?![aeiouyéèêhn])",
+      "ɑ̃"
+     ],
+     [
+      "(?:am|em)(?=[pb])",
+      "ɑ̃"
+     ],
+     [
+      "on(?![aeiouyéèên])",
+      "ɔ̃"
+     ],
+     [
+      "in(?![aeiouyéèên])",
+      "ɛ̃"
+     ],
+     [
+      "un(?![aeiouyéèên])",
+      "œ̃"
+     ],
+     [
+      "([aeiouyáéíóúâêôãõàèìòùëïüœăîæ])s(?=[aeiouyáéíóúâêôãõàèìòùëïüœăîæ])",
+      "$1z"
+     ],
+     [
+      "r",
+      "ʁ"
+     ],
+     [
+      "y",
+      "i"
+     ]
+    ]
+   },
+   "soundClasses": {
+    "ʁ": "R",
+    "ʀ": "R"
+   },
+   "words": {
+    "lists": [
+     "NorthEuraLex"
+    ],
+    "spellingFrom": []
+   },
+   "from": [
+    {
+     "part": "northeuralex",
+     "primary": true
+    }
+   ],
+   "approxWords": 1224
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "italian",
+   "name": "Italian",
+   "glottocode": "ital1282",
+   "iso": "ita",
+   "family": "Indo-European",
+   "familyAtom": "indo_european",
+   "branch": [
+    "Italic",
+    "Latin → Romance",
+    "Romance",
+    "Italo-Romance"
+   ],
+   "parent": "latin",
+   "countries": [
+    "italy",
+    "switzerland",
+    "san_marino"
+   ],
+   "place": [
+    12.65,
+    43.05
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "rtl": false,
+   "htmlLang": "it",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "à",
+    "è",
+    "é",
+    "ì",
+    "í",
+    "ò",
+    "ó",
+    "ù",
+    "ú",
+    "À",
+    "È",
+    "É",
+    "Ì",
+    "Ò",
+    "Ù"
+   ],
+   "lettersNote": "Typed: c and g before e/i = tʃ dʒ, ch gh = k g, gli = ʎ, gn = ɲ, sc before e/i = ʃ, z = ts, h is silent, a doubled letter counts once.",
+   "editor": {
+    "script": "occhio",
+    "scriptHint": "Italian spelling",
+    "translit": "occhio"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "gli(?=[aeouàèéòù])",
+      "ʎ"
+     ],
+     [
+      "gli",
+      "ʎi"
+     ],
+     [
+      "gn",
+      "ɲ"
+     ],
+     [
+      "sch",
+      "sk"
+     ],
+     [
+      "sci(?=[aouàòù])",
+      "ʃ"
+     ],
+     [
+      "sc(?=[eiéèì])",
+      "ʃ"
+     ],
+     [
+      "ch",
+      "k"
+     ],
+     [
+      "gh",
+      "g"
+     ],
+     [
+      "ci(?=[aouàòù])",
+      "tʃ"
+     ],
+     [
+      "c(?=[eiéèì])",
+      "tʃ"
+     ],
+     [
+      "gi(?=[aouàòù])",
+      "dʒ"
+     ],
+     [
+      "g(?=[eiéèì])",
+      "dʒ"
+     ],
+     [
+      "qu",
+      "kw"
+     ],
+     [
+      "c",
+      "k"
+     ],
+     [
+      "z",
+      "ts"
+     ],
+     [
+      "h",
+      ""
+     ],
+     [
+      "([^aeiouàèéìíòóùú\\s])i(?=[aeouàèéòóù])",
+      "$1j"
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "NorthEuraLex"
+    ],
+    "spellingFrom": []
+   },
+   "from": [
+    {
+     "part": "northeuralex",
+     "primary": true
+    }
+   ],
+   "approxWords": 1256
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "romanian",
+   "name": "Romanian",
+   "glottocode": "roma1327",
+   "iso": "ron",
+   "family": "Indo-European",
+   "familyAtom": "indo_european",
+   "branch": [
+    "Italic",
+    "Latin → Romance",
+    "Romance",
+    "Eastern Romance"
+   ],
+   "parent": "latin",
+   "countries": [
+    "romania",
+    "moldova"
+   ],
+   "place": [
+    24.2,
+    46.4
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "rtl": false,
+   "htmlLang": "ro",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "ă",
+    "â",
+    "î",
+    "ș",
+    "ț",
+    "Ă",
+    "Â",
+    "Î",
+    "Ș",
+    "Ț"
+   ],
+   "lettersNote": "Typed: ă = ə, â and î = ɨ, ș = ʃ, ț = ts, c and g before e/i = tʃ dʒ, ch gh = k g, j = ʒ, a last i after a consonant only softens it (ochi = okʲ). The old cedilla letters ş ţ work too.",
+   "editor": {
+    "script": "ochi",
+    "scriptHint": "Romanian spelling",
+    "translit": "ochi"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ş",
+      "ș"
+     ],
+     [
+      "ţ",
+      "ț"
+     ],
+     [
+      "ă",
+      "ə"
+     ],
+     [
+      "[âî]",
+      "ɨ"
+     ],
+     [
+      "ș",
+      "ʃ"
+     ],
+     [
+      "ț",
+      "ts"
+     ],
+     [
+      "ch(?=[ei])",
+      "k"
+     ],
+     [
+      "gh(?=[ei])",
+      "g"
+     ],
+     [
+      "c(?=[ei])",
+      "tʃ"
+     ],
+     [
+      "g(?=[ei])",
+      "dʒ"
+     ],
+     [
+      "c",
+      "k"
+     ],
+     [
+      "j",
+      "ʒ"
+     ],
+     [
+      "x",
+      "ks"
+     ],
+     [
+      "y",
+      "j"
+     ],
+     [
+      "([^aeiouəɨ\\s])i(?=\\s|$)",
+      "$1ʲ"
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "NorthEuraLex",
+     "WOLD"
+    ],
+    "spellingFrom": [
+     "wold"
+    ]
+   },
+   "from": [
+    {
+     "part": "northeuralex",
+     "primary": true
+    },
+    {
+     "part": "wold",
+     "primary": false,
+     "borrowings": true
+    }
+   ],
+   "approxWords": 3550
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "branch": [
+    "Sinitic"
+   ],
+   "parent": "",
+   "rtl": false,
+   "font": "Noto Sans SC",
+   "transcription": "pinyin",
+   "letters": [
+    "ā",
+    "á",
+    "ǎ",
+    "à",
+    "ē",
+    "é",
+    "ě",
+    "è",
+    "ī",
+    "í",
+    "ǐ",
+    "ì",
+    "ō",
+    "ó",
+    "ǒ",
+    "ò",
+    "ū",
+    "ú",
+    "ǔ",
+    "ù",
+    "ü",
+    "ǖ",
+    "ǘ",
+    "ǚ",
+    "ǜ"
+   ],
+   "lettersNote": "Type pinyin - with tone marks or numbers (yǎn = yan3); the tones are left out of the sound classes. Chinese characters you type are looked up in the pack's own words.",
+   "soundClasses": {},
+   "id": "mandarin",
+   "name": "Mandarin Chinese",
+   "glottocode": "mand1415",
+   "iso": "cmn",
+   "family": "Sino-Tibetan",
+   "familyAtom": "sino_tibetan",
+   "countries": [
+    "china",
+    "taiwan",
+    "singapore"
+   ],
+   "place": [
+    116.4,
+    39.9
+   ],
+   "scripts": [
+    "han"
+   ],
+   "htmlLang": "zh",
+   "romanize": "pinyin",
+   "editor": {
+    "script": "眼睛",
+    "scriptHint": "Chinese characters",
+    "translit": "yǎnjing (pinyin)"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "[āáǎà]",
+      "a"
+     ],
+     [
+      "[ēéěè]",
+      "e"
+     ],
+     [
+      "[īíǐì]",
+      "i"
+     ],
+     [
+      "[ōóǒò]",
+      "o"
+     ],
+     [
+      "[ūúǔù]",
+      "u"
+     ],
+     [
+      "[ǖǘǚǜ]",
+      "ü"
+     ],
+     [
+      "[1-5]",
+      ""
+     ],
+     [
+      "zh",
+      "ʈʂ"
+     ],
+     [
+      "ch",
+      "ʈʂʰ"
+     ],
+     [
+      "sh",
+      "ʂ"
+     ],
+     [
+      "c",
+      "tsʰ"
+     ],
+     [
+      "z",
+      "ts"
+     ],
+     [
+      "q",
+      "tɕʰ"
+     ],
+     [
+      "x",
+      "ɕ"
+     ],
+     [
+      "j",
+      "tɕ"
+     ],
+     [
+      "r",
+      "ʐ"
+     ],
+     [
+      "ng",
+      "ŋ"
+     ],
+     [
+      "h",
+      "x"
+     ],
+     [
+      "y",
+      "j"
+     ],
+     [
+      "[üv]",
+      "y"
+     ]
+    ],
+    "fromHanzi": true
+   },
+   "words": {
+    "lists": [
+     "NorthEuraLex",
+     "WOLD"
+    ],
+    "spellingFrom": [
+     "wold"
+    ]
+   },
+   "from": [
+    {
+     "part": "northeuralex",
+     "primary": true
+    },
+    {
+     "part": "wold",
+     "primary": false,
+     "borrowings": true
+    }
+   ],
+   "approxWords": 3140,
+   "fontFile": {
+    "family": "Noto Sans SC",
+    "pkg": "noto-sans-sc",
+    "subsets": true,
+    "licence": "OFL-1.1"
+   }
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "branch": [],
+   "parent": "",
+   "rtl": false,
+   "font": "Noto Sans KR",
+   "transcription": "ipa",
+   "letters": [],
+   "lettersNote": "Hangul: type with the Windows Korean keyboard (or paste) - it is read letter by letter (jamo). Latin: Revised Romanization (eo = ʌ, eu = ɯ, ae = ɛ).",
+   "soundClasses": {},
+   "id": "korean",
+   "name": "Korean",
+   "glottocode": "kore1280",
+   "iso": "kor",
+   "family": "Koreanic",
+   "familyAtom": "koreanic",
+   "countries": [
+    "south_korea",
+    "north_korea"
+   ],
+   "place": [
+    126.98,
+    37.54
+   ],
+   "scripts": [
+    "hangul"
+   ],
+   "htmlLang": "ko",
+   "romanize": "rr",
+   "editor": {
+    "script": "눈",
+    "scriptHint": "Hangul",
+    "translit": "nun (Revised Romanization)"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "eo",
+      "ʌ"
+     ],
+     [
+      "eu",
+      "ɯ"
+     ],
+     [
+      "ae",
+      "ɛ"
+     ],
+     [
+      "oe",
+      "ø"
+     ],
+     [
+      "ng",
+      "ŋ"
+     ],
+     [
+      "ch",
+      "tɕʰ"
+     ],
+     [
+      "j",
+      "tɕ"
+     ],
+     [
+      "y",
+      "j"
+     ]
+    ],
+    "fromHangul": true
+   },
+   "words": {
+    "lists": [
+     "NorthEuraLex"
+    ],
+    "spellingFrom": []
+   },
+   "from": [
+    {
+     "part": "northeuralex",
+     "primary": true
+    }
+   ],
+   "approxWords": 1030,
+   "fontFile": {
+    "family": "Noto Sans KR",
+    "pkg": "noto-sans-kr",
+    "subsets": true,
+    "licence": "OFL-1.1"
+   }
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "branch": [],
+   "parent": "",
+   "rtl": false,
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [],
+   "lettersNote": "NorthEuraLex writes Hokkaido Ainu in Latin letters. Typed: sh = ʃ, ch = tʃ, y = j, ' = ʔ.",
+   "soundClasses": {},
+   "id": "ainu",
+   "name": "Ainu (Hokkaido)",
+   "glottocode": "ainu1240",
+   "iso": "ain",
+   "family": "Ainu",
+   "familyAtom": "ainu",
+   "countries": [
+    "japan"
+   ],
+   "place": [
+    142.46,
+    43.63
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "htmlLang": "ain",
+   "editor": {
+    "script": "sik",
+    "scriptHint": "Latin spelling",
+    "translit": "sik"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "sh",
+      "ʃ"
+     ],
+     [
+      "ch",
+      "tʃ"
+     ],
+     [
+      "y",
+      "j"
+     ],
+     [
+      "['’]",
+      "ʔ"
+     ]
+    ]
+   },
+   "words": {
+    "lists": [
+     "NorthEuraLex"
+    ],
+    "spellingFrom": []
+   },
+   "from": [
+    {
+     "part": "northeuralex",
+     "primary": true
+    }
+   ],
+   "approxWords": 970
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "branch": [
+    "Ryukyuan",
+    "Northern Ryukyuan"
+   ],
+   "parent": "",
+   "rtl": false,
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [],
+   "lettersNote": "Lee & Hasegawa (2011) give the words in IPA. Typed: like Japanese romaji (ch sh j y f r), ' = ʔ; kana work too.",
+   "soundClasses": {},
+   "id": "okinawan",
+   "name": "Okinawan (Shuri)",
+   "glottocode": "cent2126",
+   "iso": "ryu",
+   "family": "Japonic",
+   "familyAtom": "japonic",
+   "countries": [
+    "japan"
+   ],
+   "place": [
+    127.72,
+    26.22
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "htmlLang": "ryu",
+   "editor": {
+    "script": "miː",
+    "scriptHint": "IPA or romaji (kana work too)",
+    "translit": "mi"
+   },
+   "typing": {
+    "fromKana": true,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ā",
+      "aa"
+     ],
+     [
+      "ī",
+      "ii"
+     ],
+     [
+      "ū",
+      "uu"
+     ],
+     [
+      "ē",
+      "ee"
+     ],
+     [
+      "ō",
+      "oo"
+     ],
+     [
+      "ch",
+      "tɕ"
+     ],
+     [
+      "sh",
+      "ɕ"
+     ],
+     [
+      "j",
+      "dʑ"
+     ],
+     [
+      "y",
+      "j"
+     ],
+     [
+      "f",
+      "ɸ"
+     ],
+     [
+      "r",
+      "ɾ"
+     ],
+     [
+      "['’]",
+      "ʔ"
+     ]
+    ]
+   },
+   "words": {
+    "lists": [
+     "Lee & Hasegawa 2011"
+    ],
+    "spellingFrom": []
+   },
+   "from": [
+    {
+     "part": "leejaponic",
+     "primary": true,
+     "doculects": [
+      "Okinawa"
+     ]
+    }
+   ],
+   "approxWords": 190
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "branch": [
+    "Ryukyuan",
+    "Northern Ryukyuan"
+   ],
+   "parent": "",
+   "rtl": false,
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [],
+   "lettersNote": "Lee & Hasegawa (2011) give the words in IPA. Typed: like Japanese romaji (ch sh j y f r), ' = ʔ; kana work too.",
+   "soundClasses": {},
+   "id": "amami",
+   "name": "Amami (Naze)",
+   "glottocode": "nort2935",
+   "iso": "ryn",
+   "family": "Japonic",
+   "familyAtom": "japonic",
+   "countries": [
+    "japan"
+   ],
+   "place": [
+    129.49,
+    28.38
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "htmlLang": "ryn",
+   "editor": {
+    "script": "mɨː",
+    "scriptHint": "IPA or romaji (kana work too)",
+    "translit": "mi"
+   },
+   "typing": {
+    "fromKana": true,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ā",
+      "aa"
+     ],
+     [
+      "ī",
+      "ii"
+     ],
+     [
+      "ū",
+      "uu"
+     ],
+     [
+      "ē",
+      "ee"
+     ],
+     [
+      "ō",
+      "oo"
+     ],
+     [
+      "ch",
+      "tɕ"
+     ],
+     [
+      "sh",
+      "ɕ"
+     ],
+     [
+      "j",
+      "dʑ"
+     ],
+     [
+      "y",
+      "j"
+     ],
+     [
+      "f",
+      "ɸ"
+     ],
+     [
+      "r",
+      "ɾ"
+     ],
+     [
+      "['’]",
+      "ʔ"
+     ]
+    ]
+   },
+   "words": {
+    "lists": [
+     "Lee & Hasegawa 2011"
+    ],
+    "spellingFrom": []
+   },
+   "from": [
+    {
+     "part": "leejaponic",
+     "primary": true,
+     "doculects": [
+      "Naze"
+     ]
+    }
+   ],
+   "approxWords": 190
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "branch": [
+    "Ryukyuan",
+    "Southern Ryukyuan"
+   ],
+   "parent": "",
+   "rtl": false,
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [],
+   "lettersNote": "Lee & Hasegawa (2011) give the words in IPA. Typed: like Japanese romaji (ch sh j y f r), ' = ʔ; kana work too.",
+   "soundClasses": {},
+   "id": "miyako",
+   "name": "Miyako (Hirara)",
+   "glottocode": "miya1259",
+   "iso": "mvi",
+   "family": "Japonic",
+   "familyAtom": "japonic",
+   "countries": [
+    "japan"
+   ],
+   "place": [
+    125.28,
+    24.8
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "htmlLang": "mvi",
+   "editor": {
+    "script": "miː",
+    "scriptHint": "IPA or romaji (kana work too)",
+    "translit": "mi"
+   },
+   "typing": {
+    "fromKana": true,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ā",
+      "aa"
+     ],
+     [
+      "ī",
+      "ii"
+     ],
+     [
+      "ū",
+      "uu"
+     ],
+     [
+      "ē",
+      "ee"
+     ],
+     [
+      "ō",
+      "oo"
+     ],
+     [
+      "ch",
+      "tɕ"
+     ],
+     [
+      "sh",
+      "ɕ"
+     ],
+     [
+      "j",
+      "dʑ"
+     ],
+     [
+      "y",
+      "j"
+     ],
+     [
+      "f",
+      "ɸ"
+     ],
+     [
+      "r",
+      "ɾ"
+     ],
+     [
+      "['’]",
+      "ʔ"
+     ]
+    ]
+   },
+   "words": {
+    "lists": [
+     "Lee & Hasegawa 2011"
+    ],
+    "spellingFrom": []
+   },
+   "from": [
+    {
+     "part": "leejaponic",
+     "primary": true,
+     "doculects": [
+      "Hirara"
+     ]
+    }
+   ],
+   "approxWords": 190
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "branch": [
+    "Ryukyuan",
+    "Southern Ryukyuan"
+   ],
+   "parent": "",
+   "rtl": false,
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [],
+   "lettersNote": "Lee & Hasegawa (2011) give the words in IPA. Typed: like Japanese romaji (ch sh j y f r), ' = ʔ; kana work too.",
+   "soundClasses": {},
+   "id": "yaeyama",
+   "name": "Yaeyama (Ishigaki)",
+   "glottocode": "yaey1239",
+   "iso": "rys",
+   "family": "Japonic",
+   "familyAtom": "japonic",
+   "countries": [
+    "japan"
+   ],
+   "place": [
+    124.16,
+    24.34
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "htmlLang": "rys",
+   "editor": {
+    "script": "miː",
+    "scriptHint": "IPA or romaji (kana work too)",
+    "translit": "mi"
+   },
+   "typing": {
+    "fromKana": true,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ā",
+      "aa"
+     ],
+     [
+      "ī",
+      "ii"
+     ],
+     [
+      "ū",
+      "uu"
+     ],
+     [
+      "ē",
+      "ee"
+     ],
+     [
+      "ō",
+      "oo"
+     ],
+     [
+      "ch",
+      "tɕ"
+     ],
+     [
+      "sh",
+      "ɕ"
+     ],
+     [
+      "j",
+      "dʑ"
+     ],
+     [
+      "y",
+      "j"
+     ],
+     [
+      "f",
+      "ɸ"
+     ],
+     [
+      "r",
+      "ɾ"
+     ],
+     [
+      "['’]",
+      "ʔ"
+     ]
+    ]
+   },
+   "words": {
+    "lists": [
+     "Lee & Hasegawa 2011"
+    ],
+    "spellingFrom": []
+   },
+   "from": [
+    {
+     "part": "leejaponic",
+     "primary": true,
+     "doculects": [
+      "Ishigaki"
+     ]
+    }
+   ],
+   "approxWords": 190
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "branch": [
+    "Ryukyuan",
+    "Southern Ryukyuan"
+   ],
+   "parent": "",
+   "rtl": false,
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [],
+   "lettersNote": "Lee & Hasegawa (2011) give the words in IPA. Typed: like Japanese romaji (ch sh j y f r), ' = ʔ; kana work too.",
+   "soundClasses": {},
+   "id": "yonaguni",
+   "name": "Yonaguni",
+   "glottocode": "yona1241",
+   "iso": "yoi",
+   "family": "Japonic",
+   "familyAtom": "japonic",
+   "countries": [
+    "japan"
+   ],
+   "place": [
+    122.99,
+    24.45
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "htmlLang": "yoi",
+   "editor": {
+    "script": "mi",
+    "scriptHint": "IPA or romaji (kana work too)",
+    "translit": "mi"
+   },
+   "typing": {
+    "fromKana": true,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ā",
+      "aa"
+     ],
+     [
+      "ī",
+      "ii"
+     ],
+     [
+      "ū",
+      "uu"
+     ],
+     [
+      "ē",
+      "ee"
+     ],
+     [
+      "ō",
+      "oo"
+     ],
+     [
+      "ch",
+      "tɕ"
+     ],
+     [
+      "sh",
+      "ɕ"
+     ],
+     [
+      "j",
+      "dʑ"
+     ],
+     [
+      "y",
+      "j"
+     ],
+     [
+      "f",
+      "ɸ"
+     ],
+     [
+      "r",
+      "ɾ"
+     ],
+     [
+      "['’]",
+      "ʔ"
+     ]
+    ]
+   },
+   "words": {
+    "lists": [
+     "Lee & Hasegawa 2011"
+    ],
+    "spellingFrom": []
+   },
+   "from": [
+    {
+     "part": "leejaponic",
+     "primary": true,
+     "doculects": [
+      "Yonaguni"
+     ]
+    }
+   ],
+   "approxWords": 190
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "branch": [
+    "Malayo-Polynesian",
+    "Philippine"
+   ],
+   "parent": "",
+   "rtl": false,
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [],
+   "lettersNote": "ABVD writes Tagalog's glottal stop as q (or '). Typed: ng = ŋ, q and ' = ʔ, y = j; accents are only stress.",
+   "soundClasses": {},
+   "id": "tagalog",
+   "name": "Tagalog",
+   "glottocode": "taga1270",
+   "iso": "tgl",
+   "family": "Austronesian",
+   "familyAtom": "austronesian",
+   "countries": [
+    "philippines"
+   ],
+   "place": [
+    121.0,
+    14.6
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "htmlLang": "tl",
+   "editor": {
+    "script": "matá",
+    "scriptHint": "Tagalog spelling",
+    "translit": "matá"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ng",
+      "ŋ"
+     ],
+     [
+      "q",
+      "ʔ"
+     ],
+     [
+      "['’-]",
+      "ʔ"
+     ],
+     [
+      "y",
+      "j"
+     ]
+    ]
+   },
+   "words": {
+    "lists": [
+     "ABVD"
+    ],
+    "spellingFrom": [
+     "abvd"
+    ]
+   },
+   "from": [
+    {
+     "part": "abvd",
+     "primary": true,
+     "doculects": [
+      "277"
+     ]
+    }
+   ],
+   "approxWords": 240
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "branch": [
+    "Malayo-Polynesian",
+    "Malayic"
+   ],
+   "parent": "",
+   "rtl": false,
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [],
+   "lettersNote": "Typed (Indonesian spelling): ng = ŋ, ny = ɲ, c = tʃ, j = dʒ, y = j, sy = ʃ, kh = x.",
+   "soundClasses": {},
+   "id": "indonesian",
+   "name": "Indonesian (Malay)",
+   "glottocode": "indo1316",
+   "iso": "ind",
+   "family": "Austronesian",
+   "familyAtom": "austronesian",
+   "countries": [
+    "indonesia",
+    "malaysia",
+    "brunei",
+    "singapore"
+   ],
+   "place": [
+    106.8,
+    -6.2
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "htmlLang": "id",
+   "editor": {
+    "script": "mata",
+    "scriptHint": "Indonesian (Malay) spelling",
+    "translit": "mata"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ny",
+      "ɲ"
+     ],
+     [
+      "ñ",
+      "ɲ"
+     ],
+     [
+      "ng",
+      "ŋ"
+     ],
+     [
+      "sy",
+      "ʃ"
+     ],
+     [
+      "kh",
+      "x"
+     ],
+     [
+      "c",
+      "tʃ"
+     ],
+     [
+      "j",
+      "dʒ"
+     ],
+     [
+      "y",
+      "j"
+     ]
+    ]
+   },
+   "words": {
+    "lists": [
+     "ABVD"
+    ],
+    "spellingFrom": [
+     "abvd"
+    ]
+   },
+   "from": [
+    {
+     "part": "abvd",
+     "primary": true,
+     "doculects": [
+      "362"
+     ]
+    }
+   ],
+   "approxWords": 240
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "branch": [
+    "Malayo-Polynesian",
+    "Barito"
+   ],
+   "parent": "",
+   "rtl": false,
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "à",
+    "á",
+    "è",
+    "é",
+    "ì",
+    "ò",
+    "ó",
+    "ô"
+   ],
+   "lettersNote": "Typed (Malagasy spelling): o = u, y = i, j = dz, tr and dr are one sound each; accents are only stress.",
+   "soundClasses": {},
+   "id": "malagasy",
+   "name": "Malagasy (Merina)",
+   "glottocode": "plat1254",
+   "iso": "plt",
+   "family": "Austronesian",
+   "familyAtom": "austronesian",
+   "countries": [
+    "madagascar"
+   ],
+   "place": [
+    47.52,
+    -18.91
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "htmlLang": "mg",
+   "editor": {
+    "script": "máso",
+    "scriptHint": "Malagasy (Merina) spelling",
+    "translit": "máso"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "tr",
+      "ʈʂ"
+     ],
+     [
+      "dr",
+      "ɖʐ"
+     ],
+     [
+      "j",
+      "dz"
+     ],
+     [
+      "y",
+      "i"
+     ],
+     [
+      "o",
+      "u"
+     ]
+    ]
+   },
+   "words": {
+    "lists": [
+     "ABVD"
+    ],
+    "spellingFrom": [
+     "abvd"
+    ]
+   },
+   "from": [
+    {
+     "part": "abvd",
+     "primary": true,
+     "doculects": [
+      "92"
+     ]
+    }
+   ],
+   "approxWords": 240
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "branch": [
+    "Malayo-Polynesian",
+    "Oceanic",
+    "Polynesian"
+   ],
+   "parent": "",
+   "rtl": false,
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "ʻ",
+    "ā",
+    "ē",
+    "ī",
+    "ō",
+    "ū"
+   ],
+   "lettersNote": "Typed: ʻ (ʻokina) or ' = ʔ, a vowel with a line (kahakō) is long.",
+   "soundClasses": {},
+   "id": "hawaiian",
+   "name": "Hawaiian",
+   "glottocode": "hawa1245",
+   "iso": "haw",
+   "family": "Austronesian",
+   "familyAtom": "austronesian",
+   "countries": [
+    "united_states"
+   ],
+   "place": [
+    -155.43,
+    19.63
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "htmlLang": "haw",
+   "editor": {
+    "script": "maka",
+    "scriptHint": "Hawaiian spelling",
+    "translit": "maka"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ā",
+      "aː"
+     ],
+     [
+      "ē",
+      "eː"
+     ],
+     [
+      "ī",
+      "iː"
+     ],
+     [
+      "ō",
+      "oː"
+     ],
+     [
+      "ū",
+      "uː"
+     ],
+     [
+      "[ʻ'’‘]",
+      "ʔ"
+     ]
+    ]
+   },
+   "words": {
+    "lists": [
+     "ABVD"
+    ],
+    "spellingFrom": [
+     "abvd"
+    ]
+   },
+   "from": [
+    {
+     "part": "abvd",
+     "primary": true,
+     "doculects": [
+      "52"
+     ]
+    }
+   ],
+   "approxWords": 240
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "branch": [
+    "Malayo-Polynesian",
+    "Oceanic",
+    "Polynesian"
+   ],
+   "parent": "",
+   "rtl": false,
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "ā",
+    "ē",
+    "ī",
+    "ō",
+    "ū"
+   ],
+   "lettersNote": "Typed: wh = f, ng = ŋ, r = ɾ, a vowel with a line (macron) is long.",
+   "soundClasses": {},
+   "id": "maori",
+   "name": "Māori",
+   "glottocode": "maor1246",
+   "iso": "mri",
+   "family": "Austronesian",
+   "familyAtom": "austronesian",
+   "countries": [
+    "new_zealand"
+   ],
+   "place": [
+    176.25,
+    -38.14
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "htmlLang": "mi",
+   "editor": {
+    "script": "kanohi",
+    "scriptHint": "Māori spelling",
+    "translit": "kanohi"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ā",
+      "aː"
+     ],
+     [
+      "ē",
+      "eː"
+     ],
+     [
+      "ī",
+      "iː"
+     ],
+     [
+      "ō",
+      "oː"
+     ],
+     [
+      "ū",
+      "uː"
+     ],
+     [
+      "wh",
+      "f"
+     ],
+     [
+      "ng",
+      "ŋ"
+     ],
+     [
+      "r",
+      "ɾ"
+     ]
+    ]
+   },
+   "words": {
+    "lists": [
+     "ABVD"
+    ],
+    "spellingFrom": [
+     "abvd"
+    ]
+   },
+   "from": [
+    {
+     "part": "abvd",
+     "primary": true,
+     "doculects": [
+      "85"
+     ]
+    }
+   ],
+   "approxWords": 240
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "branch": [
+    "East Formosan"
+   ],
+   "parent": "",
+   "rtl": false,
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "ʔ",
+    "ʕ",
+    "ŋ",
+    "ɬ"
+   ],
+   "lettersNote": "Amis (Taiwan) - near where the Austronesian family started. Typed: ' and ^ = ʔ, c = ts, e = ə, ng = ŋ.",
+   "soundClasses": {},
+   "id": "amis",
+   "name": "Amis",
+   "glottocode": "amis1246",
+   "iso": "ami",
+   "family": "Austronesian",
+   "familyAtom": "austronesian",
+   "countries": [
+    "taiwan"
+   ],
+   "place": [
+    121.35,
+    23.09
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "htmlLang": "ami",
+   "editor": {
+    "script": "mata",
+    "scriptHint": "Amis spelling",
+    "translit": "mata"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "\\^",
+      "ʔ"
+     ],
+     [
+      "['’]",
+      "ʔ"
+     ],
+     [
+      "ng",
+      "ŋ"
+     ],
+     [
+      "c",
+      "ts"
+     ],
+     [
+      "e",
+      "ə"
+     ]
+    ]
+   },
+   "words": {
+    "lists": [
+     "ABVD"
+    ],
+    "spellingFrom": [
+     "abvd"
+    ]
+   },
+   "from": [
+    {
+     "part": "abvd",
+     "primary": true,
+     "doculects": [
+      "350"
+     ]
+    }
+   ],
+   "approxWords": 240
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "kanuri",
+   "name": "Kanuri",
+   "glottocode": "cent2050",
+   "iso": "knc",
+   "family": "Saharan",
+   "familyAtom": "saharan",
+   "branch": [
+    "Western Saharan",
+    "Kanuri-Kanembu"
+   ],
+   "parent": "",
+   "countries": [
+    "nigeria",
+    "niger",
+    "chad",
+    "cameroon"
+   ],
+   "place": [
+    13.16,
+    11.85
+   ],
+   "scripts": [
+    "latin",
+    "ajami"
+   ],
+   "rtl": false,
+   "htmlLang": "kr",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "ǝ",
+    "Ǝ",
+    "ɍ",
+    "Ɍ",
+    "́",
+    "̀",
+    "̂",
+    "̌"
+   ],
+   "lettersNote": "WOLD writes Kanuri in its own spelling (sh = ʃ, c = tʃ, j = dʒ, ny = ɲ, y = j, ə the short vowel) with tone marks; the sounds come from that spelling. Many words came from Arabic and Hausa - WOLD says which.",
+   "editor": {
+    "script": "shîm",
+    "scriptHint": "Kanuri spelling, tone marks if you have them",
+    "translit": "shim"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "sh",
+      "ʃ"
+     ],
+     [
+      "c",
+      "tʃ"
+     ],
+     [
+      "j",
+      "dʒ"
+     ],
+     [
+      "ny",
+      "ɲ"
+     ],
+     [
+      "ɍ",
+      "ɽ"
+     ],
+     [
+      "ǝ",
+      "ə"
+     ],
+     [
+      "y",
+      "j"
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "WOLD"
+    ],
+    "spellingFrom": [
+     "wold"
+    ]
+   },
+   "groups": [
+    "Nigeria"
+   ],
+   "approxWords": 1590,
+   "from": [
+    {
+     "part": "wold",
+     "primary": true,
+     "borrowings": true
+    }
+   ]
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "efik",
+   "name": "Efik",
+   "glottocode": "efik1245",
+   "iso": "efi",
+   "family": "Atlantic-Congo",
+   "familyAtom": "niger_congo",
+   "branch": [
+    "Benue-Congo",
+    "Cross River",
+    "Lower Cross"
+   ],
+   "parent": "",
+   "countries": [
+    "nigeria",
+    "cameroon"
+   ],
+   "place": [
+    8.33,
+    4.96
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "rtl": false,
+   "htmlLang": "efi",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "ñ",
+    "Ñ",
+    "ọ",
+    "Ọ",
+    "ị",
+    "Ị",
+    "ụ",
+    "Ụ",
+    "́",
+    "̀",
+    "̂",
+    "̌"
+   ],
+   "lettersNote": "Efik spelling: ñ = ŋ, ọ = ɔ (open o), ị and ụ the short i and u; tone marks are often left out.",
+   "editor": {
+    "script": "enyịn",
+    "scriptHint": "Efik spelling, with ñ ọ ị ụ if you have them",
+    "translit": "enyin"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ñ",
+      "ŋ"
+     ],
+     [
+      "ny",
+      "ɲ"
+     ],
+     [
+      "ọ",
+      "ɔ"
+     ],
+     [
+      "ị",
+      "ɪ"
+     ],
+     [
+      "ụ",
+      "ʊ"
+     ],
+     [
+      "y",
+      "j"
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "ASJP"
+    ],
+    "spellingFrom": []
+   },
+   "groups": [
+    "Nigeria"
+   ],
+   "approxWords": 40,
+   "from": [
+    {
+     "part": "asjp",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "tiv",
+   "name": "Tiv",
+   "glottocode": "tivv1240",
+   "iso": "tiv",
+   "family": "Atlantic-Congo",
+   "familyAtom": "niger_congo",
+   "branch": [
+    "Benue-Congo",
+    "Bantoid",
+    "Tivoid"
+   ],
+   "parent": "",
+   "countries": [
+    "nigeria",
+    "cameroon"
+   ],
+   "place": [
+    8.6,
+    7.6
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "rtl": false,
+   "htmlLang": "tiv",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "́",
+    "̀",
+    "̄",
+    "̂"
+   ],
+   "lettersNote": "Tiv spelling uses plain letters (ch = tʃ, sh = ʃ, gh = ɣ, ng = ŋ, kp and gb are one sound each); tone marks are often left out.",
+   "editor": {
+    "script": "ishe",
+    "scriptHint": "Tiv spelling",
+    "translit": "ishe"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ch",
+      "tʃ"
+     ],
+     [
+      "sh",
+      "ʃ"
+     ],
+     [
+      "gh",
+      "ɣ"
+     ],
+     [
+      "ng",
+      "ŋ"
+     ],
+     [
+      "j",
+      "dʒ"
+     ],
+     [
+      "y",
+      "j"
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "ASJP"
+    ],
+    "spellingFrom": []
+   },
+   "groups": [
+    "Nigeria"
+   ],
+   "approxWords": 40,
+   "from": [
+    {
+     "part": "asjp",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "izon",
+   "name": "Izon (Ijaw)",
+   "glottocode": "izon1238",
+   "iso": "ijc",
+   "family": "Ijoid",
+   "familyAtom": "ijoid",
+   "branch": [
+    "Ijo",
+    "Western Ijo"
+   ],
+   "parent": "",
+   "countries": [
+    "nigeria"
+   ],
+   "place": [
+    5.9,
+    5.0
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "rtl": false,
+   "htmlLang": "ijc",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "ẹ",
+    "Ẹ",
+    "ọ",
+    "Ọ",
+    "ị",
+    "Ị",
+    "ụ",
+    "Ụ",
+    "́",
+    "̀",
+    "̂",
+    "̃"
+   ],
+   "lettersNote": "Izon spelling: ẹ ọ ị ụ are the open vowels (ɛ ɔ ɪ ʊ), gh = ɣ; tone marks and the nasal mark (̃) if you have them.",
+   "editor": {
+    "script": "tọbọu",
+    "scriptHint": "Izon spelling, with ẹ ọ ị ụ if you have them",
+    "translit": "tobou"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ẹ",
+      "ɛ"
+     ],
+     [
+      "ọ",
+      "ɔ"
+     ],
+     [
+      "ị",
+      "ɪ"
+     ],
+     [
+      "ụ",
+      "ʊ"
+     ],
+     [
+      "gh",
+      "ɣ"
+     ],
+     [
+      "sh",
+      "ʃ"
+     ],
+     [
+      "j",
+      "dʒ"
+     ],
+     [
+      "y",
+      "j"
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "ASJP"
+    ],
+    "spellingFrom": []
+   },
+   "groups": [
+    "Nigeria"
+   ],
+   "approxWords": 40,
+   "from": [
+    {
+     "part": "asjp",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "fulfulde",
+   "name": "Fulfulde (Nigerian)",
+   "glottocode": "nige1253",
+   "iso": "fuv",
+   "family": "Atlantic-Congo",
+   "familyAtom": "niger_congo",
+   "branch": [
+    "North-Central Atlantic",
+    "Fula"
+   ],
+   "parent": "",
+   "countries": [
+    "nigeria",
+    "niger",
+    "cameroon"
+   ],
+   "place": [
+    9.9,
+    10.4
+   ],
+   "scripts": [
+    "latin",
+    "ajami"
+   ],
+   "rtl": false,
+   "htmlLang": "fuv",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "ɓ",
+    "ɗ",
+    "ŋ",
+    "ƴ",
+    "ñ",
+    "Ɓ",
+    "Ɗ",
+    "Ŋ",
+    "Ƴ",
+    "Ñ",
+    "ʼ"
+   ],
+   "lettersNote": "Fulfulde spelling: ɓ ɗ ƴ are the 'hooked' sounds (ƴ = ʔj), ŋ and ñ (or ny) the nasals, c = tʃ, j = dʒ, y = j; a doubled vowel is a long vowel.",
+   "editor": {
+    "script": "gite",
+    "scriptHint": "Fulfulde spelling, with ɓ ɗ ŋ ƴ if you have them",
+    "translit": "gite"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "sh",
+      "ʃ"
+     ],
+     [
+      "c",
+      "tʃ"
+     ],
+     [
+      "j",
+      "dʒ"
+     ],
+     [
+      "ñ|ny",
+      "ɲ"
+     ],
+     [
+      "['’ʼ]y|ƴ",
+      "ʔj"
+     ],
+     [
+      "y",
+      "j"
+     ],
+     [
+      "['’ʼ]",
+      "ʔ"
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "ASJP"
+    ],
+    "spellingFrom": []
+   },
+   "groups": [
+    "Nigeria"
+   ],
+   "approxWords": 40,
+   "from": [
+    {
+     "part": "asjp",
+     "primary": true
+    }
+   ]
+  },
+  {
+   "format": "meestory-language",
+   "formatVersion": 1,
+   "id": "edo",
+   "name": "Edo (Bini)",
+   "glottocode": "bini1246",
+   "iso": "bin",
+   "family": "Atlantic-Congo",
+   "familyAtom": "niger_congo",
+   "branch": [
+    "Benue-Congo",
+    "Edoid"
+   ],
+   "parent": "",
+   "countries": [
+    "nigeria"
+   ],
+   "place": [
+    5.62,
+    6.34
+   ],
+   "scripts": [
+    "latin"
+   ],
+   "rtl": false,
+   "htmlLang": "bin",
+   "font": "Noto Sans",
+   "transcription": "ipa",
+   "letters": [
+    "ẹ",
+    "Ẹ",
+    "ọ",
+    "Ọ",
+    "́",
+    "̀",
+    "̄"
+   ],
+   "lettersNote": "Edo spelling: ẹ ọ = ɛ ɔ, gh = ɣ, kh = x, vb = ʋ, rh = a breathy r, mw / nw / ny = nasal sounds; tone marks if you have them.",
+   "editor": {
+    "script": "arọ",
+    "scriptHint": "Edo spelling, with ẹ ọ if you have them",
+    "translit": "aro"
+   },
+   "typing": {
+    "fromKana": false,
+    "scriptLetters": {},
+    "scriptStrip": "",
+    "replace": [
+     [
+      "ẹ",
+      "ɛ"
+     ],
+     [
+      "ọ",
+      "ɔ"
+     ],
+     [
+      "gh",
+      "ɣ"
+     ],
+     [
+      "kh",
+      "x"
+     ],
+     [
+      "rh",
+      "ɹ"
+     ],
+     [
+      "vb",
+      "ʋ"
+     ],
+     [
+      "mw",
+      "mʷ"
+     ],
+     [
+      "nw",
+      "ŋʷ"
+     ],
+     [
+      "ny",
+      "ɲ"
+     ],
+     [
+      "y",
+      "j"
+     ]
+    ]
+   },
+   "soundClasses": {},
+   "words": {
+    "lists": [
+     "ASJP"
+    ],
+    "spellingFrom": []
+   },
+   "groups": [
+    "Nigeria"
+   ],
+   "approxWords": 40,
+   "from": [
+    {
+     "part": "asjp",
+     "primary": true
+    }
+   ]
+  }
+ ]
+}

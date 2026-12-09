@@ -1,0 +1,27 @@
+MeeStory U - terms of use
+Copyright (c) 2026 Cook'N-IT. All rights reserved.
+
+MeeStory U (the desktop app and the website) is free to use, for personal, school and research work,
+at no cost.
+
+You may:
+- use MeeStory U as often as you like, on as many computers as you like;
+- share the unchanged setup file, portable zip or website address with others;
+- use, publish and share your own research made with it (notes, claims, charts, reports).
+
+You may not:
+- sell MeeStory U, or charge money for copies of it;
+- change, take apart or re-brand the app and share the changed copy as your own;
+- remove this notice or the credits of the datasets, libraries and fonts.
+
+The datasets, libraries and fonts inside MeeStory U are NOT covered by these terms. Each keeps its own
+licence and citation - see CREDITS.md, the other files in this LICENSES folder, and in the app:
+Sources and Help -> About + credits. When you publish results, cite the datasets you used.
+
+Research note: MeeStory U shows what published data and your own claims say. It does not prove that
+peoples or languages are related, and it is not a medical or genealogy service.
+
+MeeStory U is given "as is", without any warranty. Cook'N-IT is not liable for any loss or harm
+from using it.
+
+(Terms for MeeStory U v1.0. Cook'N-IT may change these terms in a later version.)

@@ -1,0 +1,4 @@
+# source: a broken file for the MeeStory U self test - a PCA file with only one PC column
+sample,population,PC1
+BR201,Test C,0.012
+BR202,Test C,-0.020

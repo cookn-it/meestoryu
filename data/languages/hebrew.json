@@ -1,0 +1,115 @@
+{
+ "format": "meestory-language",
+ "formatVersion": 1,
+ "id": "hebrew",
+ "name": "Hebrew",
+ "glottocode": "hebr1245",
+ "iso": "heb",
+ "family": "Afro-Asiatic",
+ "familyAtom": "afroasiatic",
+ "countries": [
+  "israel"
+ ],
+ "place": [
+  35.2,
+  31.8
+ ],
+ "scripts": [
+  "hebrew"
+ ],
+ "rtl": true,
+ "htmlLang": "he",
+ "font": "Noto Sans Hebrew",
+ "transcription": "ipa",
+ "letters": [],
+ "lettersNote": "Hebrew: type with the Windows Hebrew keyboard (or paste).",
+ "editor": {
+  "script": "עין",
+  "scriptHint": "Hebrew letters show right-to-left",
+  "translit": "ayin"
+ },
+ "typing": {
+  "fromKana": false,
+  "scriptLetters": {
+   "א": "ʔ",
+   "ב": "v",
+   "ג": "g",
+   "ד": "d",
+   "ה": "h",
+   "ו": "w",
+   "ז": "z",
+   "ח": "χ",
+   "ט": "t",
+   "י": "j",
+   "כ": "k",
+   "ך": "k",
+   "ל": "l",
+   "מ": "m",
+   "ם": "m",
+   "נ": "n",
+   "ן": "n",
+   "ס": "s",
+   "ע": "ʕ",
+   "פ": "p",
+   "ף": "p",
+   "צ": "ts",
+   "ץ": "ts",
+   "ק": "k",
+   "ר": "r",
+   "ש": "ʃ",
+   "ת": "t"
+  },
+  "scriptStrip": "[֑-ׇ׳״]",
+  "replace": [
+   [
+    "sh",
+    "ʃ"
+   ],
+   [
+    "kh|ch",
+    "χ"
+   ],
+   [
+    "tz",
+    "ts"
+   ],
+   [
+    "['’]",
+    "ʔ"
+   ],
+   [
+    "`",
+    "ʕ"
+   ],
+   [
+    "y",
+    "j"
+   ]
+  ]
+ },
+ "soundClasses": {},
+ "words": {
+  "lists": [
+   "NorthEuraLex",
+   "ASJP"
+  ],
+  "spellingFrom": []
+ },
+ "splash": {
+  "key": "סיפור",
+  "words": [
+   "מים",
+   "אמא"
+  ],
+  "offset": [
+   0,
+   -24
+  ],
+  "arcs": [
+   [
+    "hausa",
+    1
+   ]
+  ]
+ }
+}

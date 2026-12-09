@@ -1,0 +1,4 @@
+# source: a broken file for the MeeStory U self test - the header has no population column
+sample,K1,K2,K3
+BR001,0.5,0.3,0.2
+BR002,0.1,0.1,0.8

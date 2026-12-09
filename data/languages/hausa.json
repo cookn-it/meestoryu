@@ -1,0 +1,109 @@
+{
+ "format": "meestory-language",
+ "formatVersion": 1,
+ "id": "hausa",
+ "name": "Hausa",
+ "glottocode": "haus1257",
+ "iso": "hau",
+ "family": "Afro-Asiatic",
+ "familyAtom": "afroasiatic",
+ "countries": [
+  "nigeria",
+  "niger"
+ ],
+ "place": [
+  8.5,
+  12
+ ],
+ "scripts": [
+  "latin",
+  "ajami"
+ ],
+ "rtl": false,
+ "htmlLang": "ha",
+ "font": "Noto Sans",
+ "transcription": "ipa",
+ "letters": [
+  "ɓ",
+  "ɗ",
+  "ƙ",
+  "ƴ",
+  "Ɓ",
+  "Ɗ",
+  "Ƙ",
+  "Ƴ",
+  "ʼ",
+  "r̃",
+  "́",
+  "̀",
+  "̂"
+ ],
+ "lettersNote": "",
+ "editor": {
+  "script": "ọ̀rọ̀",
+  "scriptHint": "with tone marks and dots if you have them",
+  "translit": "oro"
+ },
+ "typing": {
+  "fromKana": false,
+  "scriptLetters": {},
+  "scriptStrip": "",
+  "replace": [
+   [
+    "sh",
+    "ʃ"
+   ],
+   [
+    "c",
+    "tʃ"
+   ],
+   [
+    "j",
+    "dʒ"
+   ],
+   [
+    "['’]y|ƴ",
+    "ʔj"
+   ],
+   [
+    "y",
+    "j"
+   ],
+   [
+    "r̃",
+    "r"
+   ]
+  ]
+ },
+ "soundClasses": {},
+ "words": {
+  "lists": [
+   "WOLD",
+   "ASJP"
+  ],
+  "spellingFrom": [
+   "wold"
+  ]
+ },
+ "splash": {
+  "key": "labari",
+  "words": [
+   "ruwa",
+   "uwa"
+  ],
+  "offset": [
+   0,
+   -30
+  ],
+  "arcs": [
+   [
+    "yoruba",
+    2
+   ],
+   [
+    "igbo",
+    3
+   ]
+  ]
+ }
+}
